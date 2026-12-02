@@ -15,11 +15,11 @@ Collected 30,000 completed five-minute candles and trained four CUDA candidates.
 
 | Level | English revision 12 | Same-level Korean source |
 |---|---|---|
-| LEVEL 1 - Beginner | [Details](../../en/12차/docs/details.md#user-content-reading-level-1) | [Korean](../../12차/docs/12차_설명.md#user-content-reading-level-1) |
-| LEVEL 2 - Explorer | [Details](../../en/12차/docs/details.md#user-content-reading-level-2) | [Korean](../../12차/docs/12차_설명.md#user-content-reading-level-2) |
-| LEVEL 3 - Practitioner | [Details](../../en/12차/docs/details.md#user-content-reading-level-3) | [Korean](../../12차/docs/12차_설명.md#user-content-reading-level-3) |
-| LEVEL 4 - Advanced | [Details](../../en/12차/docs/details.md#user-content-reading-level-4) | [Korean](../../12차/docs/12차_설명.md#user-content-reading-level-4) |
-| LEVEL 5 - Expert | [Details](../../en/12차/docs/details.md#user-content-reading-level-5) | [Korean](../../12차/docs/12차_설명.md#user-content-reading-level-5) |
+| LEVEL 1 - Beginner | [Details](../../en/12차/docs/details.md#reading-level-1) | [Korean](../../12차/docs/12차_설명.md#reading-level-1) |
+| LEVEL 2 - Explorer | [Details](../../en/12차/docs/details.md#reading-level-2) | [Korean](../../12차/docs/12차_설명.md#reading-level-2) |
+| LEVEL 3 - Practitioner | [Details](../../en/12차/docs/details.md#reading-level-3) | [Korean](../../12차/docs/12차_설명.md#reading-level-3) |
+| LEVEL 4 - Advanced | [Details](../../en/12차/docs/details.md#reading-level-4) | [Korean](../../12차/docs/12차_설명.md#reading-level-4) |
+| LEVEL 5 - Expert | [Details](../../en/12차/docs/details.md#reading-level-5) | [Korean](../../12차/docs/12차_설명.md#reading-level-5) |
 
 No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
 <!-- revision12-pending:end -->

@@ -56,11 +56,11 @@
 
 | 수준 | 새 12차 상세 | 같은 수준 비교 |
 |---|---|---|
-| LEVEL 1 - Beginner | [설명](../12차/docs/12차_설명.md#user-content-reading-level-1) | [비교](../12차/docs/11차_비교.md#user-content-reading-level-1) |
-| LEVEL 2 - Explorer | [설명](../12차/docs/12차_설명.md#user-content-reading-level-2) | [비교](../12차/docs/11차_비교.md#user-content-reading-level-2) |
-| LEVEL 3 - Practitioner | [설명](../12차/docs/12차_설명.md#user-content-reading-level-3) | [비교](../12차/docs/11차_비교.md#user-content-reading-level-3) |
-| LEVEL 4 - Advanced | [설명](../12차/docs/12차_설명.md#user-content-reading-level-4) | [비교](../12차/docs/11차_비교.md#user-content-reading-level-4) |
-| LEVEL 5 - Expert | [설명](../12차/docs/12차_설명.md#user-content-reading-level-5) | [비교](../12차/docs/11차_비교.md#user-content-reading-level-5) |
+| LEVEL 1 - Beginner | [설명](../12차/docs/12차_설명.md#reading-level-1) | [비교](../12차/docs/11차_비교.md#reading-level-1) |
+| LEVEL 2 - Explorer | [설명](../12차/docs/12차_설명.md#reading-level-2) | [비교](../12차/docs/11차_비교.md#reading-level-2) |
+| LEVEL 3 - Practitioner | [설명](../12차/docs/12차_설명.md#reading-level-3) | [비교](../12차/docs/11차_비교.md#reading-level-3) |
+| LEVEL 4 - Advanced | [설명](../12차/docs/12차_설명.md#reading-level-4) | [비교](../12차/docs/11차_비교.md#reading-level-4) |
+| LEVEL 5 - Expert | [설명](../12차/docs/12차_설명.md#reading-level-5) | [비교](../12차/docs/11차_비교.md#reading-level-5) |
 
 실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
 <!-- revision12-pending:end -->

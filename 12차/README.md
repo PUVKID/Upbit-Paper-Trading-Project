@@ -29,11 +29,11 @@
 
 | 수준 | 설명 | 11차와 비교 |
 |---|---|---|
-| LEVEL 1 - Beginner | [상태와 계좌](docs/12차_설명.md#user-content-reading-level-1) | [핵심 변화](docs/11차_비교.md#user-content-reading-level-1) |
-| LEVEL 2 - Explorer | [자료와 흐름](docs/12차_설명.md#user-content-reading-level-2) | [구성 변화](docs/11차_비교.md#user-content-reading-level-2) |
-| LEVEL 3 - Practitioner | [실행과 중단](docs/12차_설명.md#user-content-reading-level-3) | [운영 차이](docs/11차_비교.md#user-content-reading-level-3) |
-| LEVEL 4 - Advanced | [모델과 위험](docs/12차_설명.md#user-content-reading-level-4) | [검증 차이](docs/11차_비교.md#user-content-reading-level-4) |
-| LEVEL 5 - Expert | [재현과 한계](docs/12차_설명.md#user-content-reading-level-5) | [증거 비교](docs/11차_비교.md#user-content-reading-level-5) |
+| LEVEL 1 - Beginner | [상태와 계좌](docs/12차_설명.md#reading-level-1) | [핵심 변화](docs/11차_비교.md#reading-level-1) |
+| LEVEL 2 - Explorer | [자료와 흐름](docs/12차_설명.md#reading-level-2) | [구성 변화](docs/11차_비교.md#reading-level-2) |
+| LEVEL 3 - Practitioner | [실행과 중단](docs/12차_설명.md#reading-level-3) | [운영 차이](docs/11차_비교.md#reading-level-3) |
+| LEVEL 4 - Advanced | [모델과 위험](docs/12차_설명.md#reading-level-4) | [검증 차이](docs/11차_비교.md#reading-level-4) |
+| LEVEL 5 - Expert | [재현과 한계](docs/12차_설명.md#reading-level-5) | [증거 비교](docs/11차_비교.md#reading-level-5) |
 
 [전체 소스 비교](전체비교.md) · [English](../en/12차/README.md)
 

@@ -3,7 +3,9 @@
 Research completion, model approval, quote observation and continuous operation are different states.
 
 <a id="reading-level-1"></a>
-<details><summary>LEVEL 1 - Beginner · Account and status</summary>
+## LEVEL 1 - Beginner · Account and status
+
+[Same-level guide](../../docs/읽기안내/레벨1.md) · [Same-level comparison](comparison.md#reading-level-1)
 
 | View | Meaning | Caution |
 |---|---|---|
@@ -14,11 +16,13 @@ Research completion, model approval, quote observation and continuous operation 
 
 On December2,2026, completed candles and single actual-quote paper decisions were checked. No model was approved, so the account held cash and had no fills. Continuous launch was blocked. Stale observations are labelled rather than presented as live operation.
 
-[Same-level comparison](comparison.md#user-content-reading-level-1)
-</details>
+[Same-level comparison](comparison.md#reading-level-1)
+
 
 <a id="reading-level-2"></a>
-<details><summary>LEVEL 2 - Explorer · Independent flows</summary>
+## LEVEL 2 - Explorer · Independent flows
+
+[Same-level guide](../../docs/읽기안내/레벨2.md) · [Same-level comparison](comparison.md#reading-level-2)
 
 | Flow | Processing | Dependency |
 |---|---|---|
@@ -30,11 +34,13 @@ The ticker loop uses a ten-second interval. Initial preparation targets6,000 com
 
 Features combine multiple lookback scales, including15/30/60-minute changes, from five-minute candles. This is not a claim that new raw one-minute/15-minute feeds or a50GB external archive were integrated. Each study trains new candidates from retained history; a single neural model is not continually growing in size.
 
-[Same-level comparison](comparison.md#user-content-reading-level-2)
-</details>
+[Same-level comparison](comparison.md#reading-level-2)
+
 
 <a id="reading-level-3"></a>
-<details><summary>LEVEL 3 - Practitioner · Run and stop</summary>
+## LEVEL 3 - Practitioner · Run and stop
+
+[Same-level guide](../../docs/읽기안내/레벨3.md) · [Same-level comparison](comparison.md#reading-level-3)
 
 Python3.12 and a compatible CUDA environment are required. Install `12차/requirements.txt` in a dedicated environment. The read-only dashboard runs independently with `python server.py --port 8765` from the revision12 folder.
 
@@ -49,11 +55,13 @@ Account restoration occurs after exclusive writer-lock acquisition. A `work/runt
 
 The server accepts only loopback hosts with the correct port and permitted Origin. It exposes no order, start, restart or account-mutation API. Windows-native CUDA execution is distinct from Docker; Docker engine connectivity was not restored here.
 
-[Same-level comparison](comparison.md#user-content-reading-level-3)
-</details>
+[Same-level comparison](comparison.md#reading-level-3)
+
 
 <a id="reading-level-4"></a>
-<details><summary>LEVEL 4 - Advanced · Model and risk</summary>
+## LEVEL 4 - Advanced · Model and risk
+
+[Same-level guide](../../docs/읽기안내/레벨4.md) · [Same-level comparison](comparison.md#reading-level-4)
 
 | Item | Contract |
 |---|---|
@@ -77,11 +85,13 @@ I/O and feature preparation use the CPU. CUDA build, warnings and actual booster
 
 Paper and validation use the same decision function and do not re-enter immediately after an exit in the same pass. However, historical five-minute opens cannot reconstruct a live ten-second intrabar path. Liquidity, gaps and actual fill quality are not verified by this simulation.
 
-[Same-level comparison](comparison.md#user-content-reading-level-4)
-</details>
+[Same-level comparison](comparison.md#reading-level-4)
+
 
 <a id="reading-level-5"></a>
-<details><summary>LEVEL 5 - Expert · Evidence and limitations</summary>
+## LEVEL 5 - Expert · Evidence and limitations
+
+[Same-level guide](../../docs/읽기안내/레벨5.md) · [Same-level comparison](comparison.md#reading-level-5)
 
 | Evidence | Observed | Boundary |
 |---|---|---|
@@ -98,5 +108,5 @@ New approved models must match `shared_exit_v1` and their hashes. Prior evaluati
 
 Reproduction needs source, input candle hashes/timestamps, versions, driver, splits, thresholds, costs and model hashes. Raw data, weights, ledger and private instructions are excluded from publication; these aggregate numbers are not sufficient for full reproduction. Original JSON fractions and the pre-repair stage marker are preserved.
 
-[Same-level comparison](comparison.md#user-content-reading-level-5)
-</details>
+[Same-level comparison](comparison.md#reading-level-5)
+

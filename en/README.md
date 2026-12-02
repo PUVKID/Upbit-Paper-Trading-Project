@@ -11,13 +11,13 @@
   <a href="README.md"><img src="../assets/readme/language-en-active.svg" alt="English · current language" width="126" height="32" /></a>
 </p>
 <p align="center">
-  <a href="../docs/읽기안내/레벨1.md"><img src="../assets/readme/level-1.svg" alt="LEVEL 1 - Beginner (Korean source)" width="92" height="32" /></a>
-  <a href="../docs/읽기안내/레벨2.md"><img src="../assets/readme/level-2.svg" alt="LEVEL 2 - Explorer (Korean source)" width="92" height="32" /></a>
-  <a href="../docs/읽기안내/레벨3.md"><img src="../assets/readme/level-3.svg" alt="LEVEL 3 - Practitioner (Korean source)" width="92" height="32" /></a>
-  <a href="../docs/읽기안내/레벨4.md"><img src="../assets/readme/level-4.svg" alt="LEVEL 4 - Advanced (Korean source)" width="92" height="32" /></a>
-  <a href="../docs/읽기안내/레벨5.md"><img src="../assets/readme/level-5.svg" alt="LEVEL 5 - Expert (Korean source)" width="92" height="32" /></a>
+  <a href="docs/읽기안내/레벨1.md"><img src="../assets/readme/level-1.svg" alt="LEVEL 1 - Beginner" width="92" height="32" /></a>
+  <a href="docs/읽기안내/레벨2.md"><img src="../assets/readme/level-2.svg" alt="LEVEL 2 - Explorer" width="92" height="32" /></a>
+  <a href="docs/읽기안내/레벨3.md"><img src="../assets/readme/level-3.svg" alt="LEVEL 3 - Practitioner" width="92" height="32" /></a>
+  <a href="docs/읽기안내/레벨4.md"><img src="../assets/readme/level-4.svg" alt="LEVEL 4 - Advanced" width="92" height="32" /></a>
+  <a href="docs/읽기안내/레벨5.md"><img src="../assets/readme/level-5.svg" alt="LEVEL 5 - Expert" width="92" height="32" /></a>
 </p>
-<p align="center"><small>LEVEL links open the Korean source at the same reading level.</small></p>
+<p align="center"><small>LEVEL links open the English guide at the same reading level.</small></p>
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/readme/flow-en-dark-mobile.svg" />
   <source media="(max-width: 600px)" srcset="../assets/readme/flow-en-light-mobile.svg" />
@@ -36,11 +36,11 @@ See [Windows atomic-save improvements (Korean source)](../11차/Windows_원자�
 
 | Level | What this guide covers |
 | --- | --- |
-| [LEVEL 1 - Beginner (Korean source)](../docs/읽기안내/레벨1.md) | Unfamiliar terms explained with actual behavior, examples, and easily misunderstood limits. |
-| [LEVEL 2 - Explorer (Korean source)](../docs/읽기안내/레벨2.md) | Inputs, processing, outputs, feature connections, and revision changes. |
-| [LEVEL 3 - Practitioner (Korean source)](../docs/읽기안내/레벨3.md) | Prerequisites, usage steps, settings, results, and checking failures. |
-| [LEVEL 4 - Advanced (Korean source)](../docs/읽기안내/레벨4.md) | Module design, state transitions, verification boundaries, and implementation choices. |
-| [LEVEL 5 - Expert (Korean source)](../docs/읽기안내/레벨5.md) | Actual code, protocols, settings, full comparisons, and measurement evidence. |
+| [LEVEL 1 - Beginner](docs/읽기안내/레벨1.md) | Unfamiliar terms explained with actual behavior, examples, and easily misunderstood limits. |
+| [LEVEL 2 - Explorer](docs/읽기안내/레벨2.md) | Inputs, processing, outputs, feature connections, and revision changes. |
+| [LEVEL 3 - Practitioner](docs/읽기안내/레벨3.md) | Prerequisites, usage steps, settings, results, and checking failures. |
+| [LEVEL 4 - Advanced](docs/읽기안내/레벨4.md) | Module design, state transitions, verification boundaries, and implementation choices. |
+| [LEVEL 5 - Expert](docs/읽기안내/레벨5.md) | Actual code, protocols, settings, full comparisons, and measurement evidence. |
 
 All guides cover the same project and all revisions. The existing detailed body remains below.
 <!-- project-levels:end -->
@@ -576,11 +576,11 @@ Collected 30,000 completed five-minute candles and trained four CUDA candidates.
 
 | Level | English revision 12 | Same-level Korean source |
 |---|---|---|
-| LEVEL 1 - Beginner | [Details](../en/12차/docs/details.md#user-content-reading-level-1) | [Korean](../12차/docs/12차_설명.md#user-content-reading-level-1) |
-| LEVEL 2 - Explorer | [Details](../en/12차/docs/details.md#user-content-reading-level-2) | [Korean](../12차/docs/12차_설명.md#user-content-reading-level-2) |
-| LEVEL 3 - Practitioner | [Details](../en/12차/docs/details.md#user-content-reading-level-3) | [Korean](../12차/docs/12차_설명.md#user-content-reading-level-3) |
-| LEVEL 4 - Advanced | [Details](../en/12차/docs/details.md#user-content-reading-level-4) | [Korean](../12차/docs/12차_설명.md#user-content-reading-level-4) |
-| LEVEL 5 - Expert | [Details](../en/12차/docs/details.md#user-content-reading-level-5) | [Korean](../12차/docs/12차_설명.md#user-content-reading-level-5) |
+| LEVEL 1 - Beginner | [Details](../en/12차/docs/details.md#reading-level-1) | [Korean](../12차/docs/12차_설명.md#reading-level-1) |
+| LEVEL 2 - Explorer | [Details](../en/12차/docs/details.md#reading-level-2) | [Korean](../12차/docs/12차_설명.md#reading-level-2) |
+| LEVEL 3 - Practitioner | [Details](../en/12차/docs/details.md#reading-level-3) | [Korean](../12차/docs/12차_설명.md#reading-level-3) |
+| LEVEL 4 - Advanced | [Details](../en/12차/docs/details.md#reading-level-4) | [Korean](../12차/docs/12차_설명.md#reading-level-4) |
+| LEVEL 5 - Expert | [Details](../en/12차/docs/details.md#reading-level-5) | [Korean](../12차/docs/12차_설명.md#reading-level-5) |
 
 No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
 <!-- revision12-pending:end -->

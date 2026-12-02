@@ -3,7 +3,9 @@
 The datasets, targets and periods differ. Accuracy and return figures are not directly comparable rankings. Revision11 is preserved.
 
 <a id="reading-level-1"></a>
-<details><summary>LEVEL 1 - Beginner · Purpose</summary>
+## LEVEL 1 - Beginner · Purpose
+
+[Same-level guide](../../docs/읽기안내/레벨1.md) · [Same-level details](details.md#reading-level-1)
 
 | Area | Revision11 | Revision12 |
 |---|---|---|
@@ -11,11 +13,13 @@ The datasets, targets and periods differ. Accuracy and return figures are not di
 | UI | Earlier status viewer | Assets, learning, data and trade views |
 | Approval | Previous model not adopted | First new candidate also rejected; held cash |
 
-[Same-level details](details.md#user-content-reading-level-1)
-</details>
+[Same-level details](details.md#reading-level-1)
+
 
 <a id="reading-level-2"></a>
-<details><summary>LEVEL 2 - Explorer · Data and state</summary>
+## LEVEL 2 - Explorer · Data and state
+
+[Same-level guide](../../docs/읽기안내/레벨2.md) · [Same-level details](details.md#reading-level-2)
 
 | Area | Preserved11 | New12 |
 |---|---|---|
@@ -24,11 +28,13 @@ The datasets, targets and periods differ. Accuracy and return figures are not di
 | State | Historical observations | Request time, service time, research and approval separated |
 | Operation | Earlier pause preserved | Continuous-launch and Docker failures disclosed |
 
-[Same-level details](details.md#user-content-reading-level-2)
-</details>
+[Same-level details](details.md#reading-level-2)
+
 
 <a id="reading-level-3"></a>
-<details><summary>LEVEL 3 - Practitioner · Boundaries</summary>
+## LEVEL 3 - Practitioner · Boundaries
+
+[Same-level guide](../../docs/읽기안내/레벨3.md) · [Same-level details](details.md#reading-level-3)
 
 | Area | Change | Limit |
 |---|---|---|
@@ -37,11 +43,13 @@ The datasets, targets and periods differ. Accuracy and return figures are not di
 | Account | Restore after lock, persistent decision keys | Verify owner before clearing a stale lock |
 | HTTP | Loopback Host/Origin checks | No order or worker-control API |
 
-[Same-level details](details.md#user-content-reading-level-3)
-</details>
+[Same-level details](details.md#reading-level-3)
+
 
 <a id="reading-level-4"></a>
-<details><summary>LEVEL 4 - Advanced · Validation</summary>
+## LEVEL 4 - Advanced · Validation
+
+[Same-level guide](../../docs/읽기안내/레벨4.md) · [Same-level details](details.md#reading-level-4)
 
 | Area | Revision11 | Repaired12 |
 |---|---|---|
@@ -51,11 +59,13 @@ The datasets, targets and periods differ. Accuracy and return figures are not di
 | Exits/costs | Earlier evaluation/operation rules | Shared stop/take/horizon/risk decisions; exact double-rate costs |
 | Approval | No previous promotion | First candidate rejected; new strategy score unverified |
 
-[Same-level details](details.md#user-content-reading-level-4)
-</details>
+[Same-level details](details.md#reading-level-4)
+
 
 <a id="reading-level-5"></a>
-<details><summary>LEVEL 5 - Expert · Evidence</summary>
+## LEVEL 5 - Expert · Evidence
+
+[Same-level guide](../../docs/읽기안내/레벨5.md) · [Same-level details](details.md#reading-level-5)
 
 | Evidence | Meaning | Limit |
 |---|---|---|
@@ -65,5 +75,5 @@ The datasets, targets and periods differ. Accuracy and return figures are not di
 | Same-quote replay | Matching paper/evaluation decision fills | Does not reconstruct ten-second paths from five-minute bars |
 | Full source comparison | Comments, whitespace and binary hashes | Separate from execution evidence |
 
-[Full comparison](../../../12차/전체비교.md) · [Same-level details](details.md#user-content-reading-level-5)
-</details>
+[Full comparison](../../../12차/전체비교.md) · [Same-level details](details.md#reading-level-5)
+

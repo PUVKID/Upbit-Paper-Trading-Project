@@ -17,11 +17,11 @@ The repaired implementation passed 24 backend and 19 UI-logic tests; the five in
 
 | Level | Details | Comparison |
 |---|---|---|
-| LEVEL 1 - Beginner | [Account and status](docs/details.md#user-content-reading-level-1) | [Purpose](docs/comparison.md#user-content-reading-level-1) |
-| LEVEL 2 - Explorer | [Data flows](docs/details.md#user-content-reading-level-2) | [Architecture](docs/comparison.md#user-content-reading-level-2) |
-| LEVEL 3 - Practitioner | [Operation](docs/details.md#user-content-reading-level-3) | [Boundaries](docs/comparison.md#user-content-reading-level-3) |
-| LEVEL 4 - Advanced | [Model and risk](docs/details.md#user-content-reading-level-4) | [Validation](docs/comparison.md#user-content-reading-level-4) |
-| LEVEL 5 - Expert | [Evidence and limits](docs/details.md#user-content-reading-level-5) | [Reproducibility](docs/comparison.md#user-content-reading-level-5) |
+| LEVEL 1 - Beginner | [Account and status](docs/details.md#reading-level-1) | [Purpose](docs/comparison.md#reading-level-1) |
+| LEVEL 2 - Explorer | [Data flows](docs/details.md#reading-level-2) | [Architecture](docs/comparison.md#reading-level-2) |
+| LEVEL 3 - Practitioner | [Operation](docs/details.md#reading-level-3) | [Boundaries](docs/comparison.md#reading-level-3) |
+| LEVEL 4 - Advanced | [Model and risk](docs/details.md#reading-level-4) | [Validation](docs/comparison.md#reading-level-4) |
+| LEVEL 5 - Expert | [Evidence and limits](docs/details.md#reading-level-5) | [Reproducibility](docs/comparison.md#reading-level-5) |
 
 [Korean](../../12차/README.md) · [Full source comparison](../../12차/전체비교.md)
 
