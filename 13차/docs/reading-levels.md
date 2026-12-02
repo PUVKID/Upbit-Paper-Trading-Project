@@ -1,5 +1,9 @@
 # 13차 읽기 수준
 
+**실행 환경과 공개 코드의 범위**
+
+공개 기준 커밋과 비교하면 12차 `runtime/service.py`의 오류 보고·학습 자식 종료 코드 처리, `runtime/storage.py`의 권한 오류 재시도, `tests/test_recovery.py`가 달라졌습니다. 아래 worker·SHA 보존 설명은 8765 화면 교체 시 실제 실행 중이던 연구 환경에 대한 관측입니다. 공개 코드의 복구 수리를 현재 worker에 재시작·적용했다는 뜻은 아닙니다.
+
 | 수준 | 관점 |
 |---|---|
 | [LEVEL 1 - Beginner](#reading-level-1) | 화면 이해 |

@@ -1,6 +1,8 @@
+diff --git a/12차/runtime/service.py b/12차/runtime/service.py
+index d262e70..e7fc57d 100644
 --- a/12차/runtime/service.py
 +++ b/12차/runtime/service.py
-@@ -76,7 +76,12 @@
+@@ -76,7 +76,12 @@ class Service:
      def error(self, key, error):
          with self.lock:
              self.errors[key] = f'{key}: {type(error).__name__}: {error}'
@@ -14,7 +16,7 @@
  
      def publish(self):
          with self.lock:
-@@ -89,12 +94,13 @@
+@@ -89,12 +94,13 @@ class Service:
              status = dict(revision=12,mode='spot-paper',updated_at=utc(),
                            collection=self.collection,training=read(WORK/'training.json',
                            dict(state='waiting_data',step=0,total_steps=4)),paper=paper,
@@ -29,7 +31,7 @@
  
      def collect(self):
          feed = PublicFeed()
-@@ -205,7 +211,13 @@
+@@ -205,7 +211,13 @@ class Service:
                                      self.child.wait()
                                  break
                              self.publish()
@@ -43,9 +45,11 @@
                          self.publish()
                  self.stop.wait(60)
              except Exception as error:
+diff --git a/12차/runtime/storage.py b/12차/runtime/storage.py
+index c181bf2..4842fc4 100644
 --- a/12차/runtime/storage.py
 +++ b/12차/runtime/storage.py
-@@ -9,7 +9,13 @@
+@@ -9,7 +9,13 @@ def read(path, default=None):
      path = Path(path)
      if not path.exists():
          return default
@@ -60,6 +64,9 @@
  
  
  def atomic(path, value):
+diff --git a/12차/tests/test_recovery.py b/12차/tests/test_recovery.py
+new file mode 100644
+index 0000000..920b6fa
 --- /dev/null
 +++ b/12차/tests/test_recovery.py
 @@ -0,0 +1,61 @@
@@ -124,10 +131,17 @@
 +                    with patch.object(service, 'publish'):
 +                        service.train()
 +                self.assertIn('training', service.errors)
+diff --git a/13차/README.md b/13차/README.md
+new file mode 100644
+index 0000000..4b201bb
 --- /dev/null
 +++ b/13차/README.md
-@@ -0,0 +1,54 @@
+@@ -0,0 +1,58 @@
 +# Upbit 5-Coin Project · 13차
++
++**실행 환경과 공개 코드의 범위**
++
++공개 기준 커밋과 비교하면 12차 `runtime/service.py`의 오류 보고·학습 자식 종료 코드 처리, `runtime/storage.py`의 권한 오류 재시도, `tests/test_recovery.py`가 달라졌습니다. 아래 worker·SHA 보존 설명은 8765 화면 교체 시 실제 실행 중이던 연구 환경에 대한 관측입니다. 공개 코드의 복구 수리를 현재 worker에 재시작·적용했다는 뜻은 아닙니다.
 +
 +| 영역 | 이번 변경 | 현재 경계 |
 +|---|---|---|
@@ -180,7 +194,10 @@
 +| [12차](../12차/) | 연구 서비스와 기존 화면 자산의 원본 | [기존 설명](../12차/docs/12차_설명.md) |
 +| [13차](./) | 원본 자산 읽기 + 운영 게이트웨이·별도 복구 도구 | [상세](docs/details.md) · [변경 비교](docs/comparison.md) |
 +
-+새 연구 논문이 없는 운영 화면 변경이므로 논문·PDF를 만들지 않습니다. 기존 읽기 전용 8765 서버만 교체했고 연구 작업자와 기존 코드·입력은 그대로 유지했습니다.
++새 연구 논문이 없는 운영 화면 변경이므로 논문·PDF를 만들지 않습니다. 기존 읽기 전용 8765 서버만 교체했고 실행 중 연구 작업자·입력은 유지했습니다. 공개 저장소의 12차 복구 보완과 현재 worker 배포 상태는 구분합니다.
+diff --git a/13차/checkpoints.py b/13차/checkpoints.py
+new file mode 100644
+index 0000000..fad5fec
 --- /dev/null
 +++ b/13차/checkpoints.py
 @@ -0,0 +1,193 @@
@@ -377,6 +394,9 @@
 +        if previous is None: return None
 +        directory,receipt=previous
 +        return {filename:(directory/filename).read_bytes() for filename in receipt['artifacts']}
+diff --git a/13차/controls.py b/13차/controls.py
+new file mode 100644
+index 0000000..2a88035
 --- /dev/null
 +++ b/13차/controls.py
 @@ -0,0 +1,256 @@
@@ -636,10 +656,17 @@
 +                            except Exception as error: errors.append(f'{target.pid}: {error}')
 +                        self.failed(intent,cause,errors)
 +            return self.status()
+diff --git a/13차/docs/comparison.md b/13차/docs/comparison.md
+new file mode 100644
+index 0000000..6d62fd7
 --- /dev/null
 +++ b/13차/docs/comparison.md
-@@ -0,0 +1,102 @@
+@@ -0,0 +1,106 @@
 +# 12차 원본과 13차 게이트웨이 비교
++
++**실행 환경과 공개 코드의 범위**
++
++공개 기준 커밋과 비교하면 12차 `runtime/service.py`의 오류 보고·학습 자식 종료 코드 처리, `runtime/storage.py`의 권한 오류 재시도, `tests/test_recovery.py`가 달라졌습니다. 아래 worker·SHA 보존 설명은 8765 화면 교체 시 실제 실행 중이던 연구 환경에 대한 관측입니다. 공개 코드의 복구 수리를 현재 worker에 재시작·적용했다는 뜻은 아닙니다.
 +
 +| 범위 | 보존 | 추가 |
 +|---|---|---|
@@ -726,7 +753,7 @@
 +| 추가 | `switch_dashboard.py`, `web/operations.js`, `web/operations.css` | 제한된 서버 교체 설계·운영 오버레이 |
 +| 추가 | `tests/`, `web/operations.test.cjs` | 단위·더미 실프로세스·별도 GPU 시험 |
 +| 추가 | 13차 한·영 README와 각 언어 문서 3개 | 상태·비교·완전한 다섯 읽기 수준 |
-+| 원본 수정 | 오버레이 설계상 필요 없음 | 12차 자산을 읽으며 원본 코드 복제 없음 |
++| 공개 코드 수정 | 오버레이의 자산 복제는 필요 없음 | 12차 복구 처리 2파일·회귀 검사 1파일 보완. 실행 중 worker 적용과 구분 |
 +| 원본 삭제 | 없음 | 연구·입력·모델·계좌·STOP 보존 |
 +
 +이 문서는 구성·동작 비교이며 불변 바이트 전체 diff나 릴리스 manifest를 대신하지 않습니다. 새 논문·PDF는 없습니다. 공개 문서에는 원시 자료·가중치·개인 경로·실제 PID를 넣지 않습니다. 문서 편집은 서버 전환·제어·커밋·게시를 수행하지 않습니다.
@@ -741,10 +768,17 @@
 +2026-12-03 07:37 KST 실제 IAB 탭 1에서 제어 상태 `running`·`errors=[]`, 모의판단 주기 950 → 955와 누적 30,705행을 확인했습니다. 연구 PID·생성 시각 및 12차 runtime/server 전체 SHA는 교체 전후 동일했습니다. 실제 다크·라이트 PC 화면을 확인하고 중지 모달은 열었다가 취소했습니다. 실서비스 pause/stop은 보내지 않았으며 실제 제어 동작은 별도 카운터 fixture에서만 시험했습니다. 반응형 CSS 구조는 확인했지만 새 좁은 화면의 브라우저 렌더는 검증하지 않았습니다.
 +
 +최종 Python 30/30·Node 14/14가 통과했습니다. Node 13/13은 이전 통과 기록이며, 작은 양의 관측 속도를 0으로 반올림하지 않는 표시와 소수점 한 자리 진행률 검사를 RED → GREEN으로 추가했습니다. 백엔드 재시작 없이 실제 8765 화면 새로고침으로 갱신 JS 제공을 확인했습니다.
+diff --git a/13차/docs/details.md b/13차/docs/details.md
+new file mode 100644
+index 0000000..eb3b156
 --- /dev/null
 +++ b/13차/docs/details.md
-@@ -0,0 +1,128 @@
+@@ -0,0 +1,132 @@
 +# 13차 상세
++
++**실행 환경과 공개 코드의 범위**
++
++공개 기준 커밋과 비교하면 12차 `runtime/service.py`의 오류 보고·학습 자식 종료 코드 처리, `runtime/storage.py`의 권한 오류 재시도, `tests/test_recovery.py`가 달라졌습니다. 아래 worker·SHA 보존 설명은 8765 화면 교체 시 실제 실행 중이던 연구 환경에 대한 관측입니다. 공개 코드의 복구 수리를 현재 worker에 재시작·적용했다는 뜻은 아닙니다.
 +
 +| 구성 | 실제 역할 | 하지 않는 일 |
 +|---|---|---|
@@ -872,10 +906,17 @@
 +단위검사·별도 실제 프로세스·합성 GPU 직렬화·배포를 다른 증거로 평가해야 합니다. 완료 fit 재사용을 시장 성능으로 해석하지 않습니다.
 +
 +[완전한 같은 수준 설명](reading-levels.md#reading-level-5) · [같은 수준 비교](comparison.md#reading-level-5)
+diff --git a/13차/docs/reading-levels.md b/13차/docs/reading-levels.md
+new file mode 100644
+index 0000000..daad96c
 --- /dev/null
 +++ b/13차/docs/reading-levels.md
-@@ -0,0 +1,131 @@
+@@ -0,0 +1,135 @@
 +# 13차 읽기 수준
++
++**실행 환경과 공개 코드의 범위**
++
++공개 기준 커밋과 비교하면 12차 `runtime/service.py`의 오류 보고·학습 자식 종료 코드 처리, `runtime/storage.py`의 권한 오류 재시도, `tests/test_recovery.py`가 달라졌습니다. 아래 worker·SHA 보존 설명은 8765 화면 교체 시 실제 실행 중이던 연구 환경에 대한 관측입니다. 공개 코드의 복구 수리를 현재 worker에 재시작·적용했다는 뜻은 아닙니다.
 +
 +| 수준 | 관점 |
 +|---|---|
@@ -1006,10 +1047,17 @@
 +공개 자료는 코드 역할·집계 검사·제한만 포함합니다. 원시 자료·가중치·계좌·로그·토큰·사적 경로·실제 PID는 제외하므로 공개 문서만으로 실행 환경 전체 재현을 주장하지 않습니다. 새 논문·PDF는 없습니다.
 +
 +[같은 수준 첫 화면](../README.md#reading-level-5) · [상세](details.md#reading-level-5) · [비교](comparison.md#reading-level-5) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-5) · [English](../en/docs/reading-levels.md#reading-level-5)
+diff --git a/13차/en/README.md b/13차/en/README.md
+new file mode 100644
+index 0000000..96cc0d3
 --- /dev/null
 +++ b/13차/en/README.md
-@@ -0,0 +1,54 @@
+@@ -0,0 +1,58 @@
 +# Upbit 5-Coin Project · Revision 13
++
++**Live environment and published source**
++
++Against the public baseline, revision 12 changes `runtime/service.py` error reporting and training-child exit handling, `runtime/storage.py` permission-error retries, and `tests/test_recovery.py`. Statements below about retained worker identity and SHA digests describe the live research environment during the 8765 dashboard replacement. They do not claim that these published recovery fixes were restarted or deployed into the currently running worker.
 +
 +| Area | Change | Current boundary |
 +|---|---|---|
@@ -1063,10 +1111,17 @@
 +| [13](../) | Read original assets; add gateway and isolated checkpoint utility | [Details](docs/details.md) · [Changes](docs/comparison.md) |
 +
 +This operations change introduces no new research paper or PDF. Only the verified read-only 8765 server was replaced; the research worker and existing code and inputs were preserved.
+diff --git a/13차/en/docs/comparison.md b/13차/en/docs/comparison.md
+new file mode 100644
+index 0000000..d7fdfb4
 --- /dev/null
 +++ b/13차/en/docs/comparison.md
-@@ -0,0 +1,102 @@
+@@ -0,0 +1,106 @@
 +# Revision 12 Source and Revision 13 Gateway
++
++**Live environment and published source**
++
++Against the public baseline, revision 12 changes `runtime/service.py` error reporting and training-child exit handling, `runtime/storage.py` permission-error retries, and `tests/test_recovery.py`. Statements below about retained worker identity and SHA digests describe the live research environment during the 8765 dashboard replacement. They do not claim that these published recovery fixes were restarted or deployed into the currently running worker.
 +
 +| Scope | Retained | Added |
 +|---|---|---|
@@ -1168,10 +1223,17 @@
 +At 07:37 KST on December 3, 2026, actual IAB tab 1 verified control state `running`, `errors=[]`, paper cycles 950 → 955 and 30,705 accumulated rows. Research PID and creation time, plus all revision 12 runtime/server SHA digests, were unchanged across replacement. Actual dark/light PC screenshots were inspected. The stop dialog was opened and cancelled; no live pause/stop was sent. Actual actuation was tested only on a separate counter fixture. Responsive CSS structure was checked, but new narrow-viewport browser rendering was not verified.
 +
 +Final Python 30/30 and Node 14/14 passed. Node 13/13 remains the earlier passing record. A RED → GREEN display check was added for small positive observed rates not rounding to zero and one-decimal percentages. Reloading actual 8765 served the updated JS without a backend restart.
+diff --git a/13차/en/docs/details.md b/13차/en/docs/details.md
+new file mode 100644
+index 0000000..6a4ff28
 --- /dev/null
 +++ b/13차/en/docs/details.md
-@@ -0,0 +1,128 @@
+@@ -0,0 +1,132 @@
 +# Revision 13 Details
++
++**Live environment and published source**
++
++Against the public baseline, revision 12 changes `runtime/service.py` error reporting and training-child exit handling, `runtime/storage.py` permission-error retries, and `tests/test_recovery.py`. Statements below about retained worker identity and SHA digests describe the live research environment during the 8765 dashboard replacement. They do not claim that these published recovery fixes were restarted or deployed into the currently running worker.
 +
 +| Component | Actual role | Not its role |
 +|---|---|---|
@@ -1299,10 +1361,17 @@
 +Evaluate unit tests, the separate process test, synthetic GPU serialization and deployment as distinct evidence classes. Fit reuse does not establish market performance.
 +
 +[Complete same-level explanation](reading-levels.md#reading-level-5) · [Same-level comparison](comparison.md#reading-level-5)
+diff --git a/13차/en/docs/reading-levels.md b/13차/en/docs/reading-levels.md
+new file mode 100644
+index 0000000..c13ed93
 --- /dev/null
 +++ b/13차/en/docs/reading-levels.md
-@@ -0,0 +1,131 @@
+@@ -0,0 +1,135 @@
 +# Revision 13 Reading Levels
++
++**Live environment and published source**
++
++Against the public baseline, revision 12 changes `runtime/service.py` error reporting and training-child exit handling, `runtime/storage.py` permission-error retries, and `tests/test_recovery.py`. Statements below about retained worker identity and SHA digests describe the live research environment during the 8765 dashboard replacement. They do not claim that these published recovery fixes were restarted or deployed into the currently running worker.
 +
 +| Level | Focus |
 +|---|---|
@@ -1433,6 +1502,9 @@
 +Public materials contain component roles, aggregate checks and limits. Raw data, weights, accounts, logs, tokens, private paths and actual PIDs are excluded, so these documents do not claim complete environment reproducibility. There is no new paper or PDF.
 +
 +[Project at this level](../README.md#reading-level-5) · [Details](details.md#reading-level-5) · [Comparison](comparison.md#reading-level-5) · [Revision 12 at this level, Korean](../../../12차/docs/12차_설명.md#reading-level-5) · [한국어](../../docs/reading-levels.md#reading-level-5)
+diff --git a/13차/gateway.py b/13차/gateway.py
+new file mode 100644
+index 0000000..8e847f8
 --- /dev/null
 +++ b/13차/gateway.py
 @@ -0,0 +1,167 @@
@@ -1603,6 +1675,9 @@
 +    with make_server(args.port,args.source) as server:
 +        print(f'Operations dashboard http://127.0.0.1:{server.server_port}/',flush=True)
 +        server.serve_forever()
+diff --git a/13차/requirements.txt b/13차/requirements.txt
+new file mode 100644
+index 0000000..cf9ec53
 --- /dev/null
 +++ b/13차/requirements.txt
 @@ -0,0 +1,5 @@
@@ -1611,6 +1686,9 @@
 +scipy==1.18.1
 +xgboost==3.0.5
 +scikit-learn==1.7.2
+diff --git a/13차/switch_dashboard.py b/13차/switch_dashboard.py
+new file mode 100644
+index 0000000..12faaf8
 --- /dev/null
 +++ b/13차/switch_dashboard.py
 @@ -0,0 +1,124 @@
@@ -1738,6 +1816,9 @@
 +    atomic(HERE/'work/dashboard_switch_before.json',before)
 +    report=apply_switch(reader,worker,before)
 +    print(json.dumps({k:report[k] for k in ('gateway_pid','worker_pid','worker_unchanged','source_unchanged')}))
+diff --git a/13차/tests/fixture_service.py b/13차/tests/fixture_service.py
+new file mode 100644
+index 0000000..3caacf1
 --- /dev/null
 +++ b/13차/tests/fixture_service.py
 @@ -0,0 +1,19 @@
@@ -1760,6 +1841,9 @@
 +finally:
 +    (work/'service.lock').unlink(missing_ok=True)
 +    (work/'service.json').write_text(json.dumps({'pid':os.getpid(),'state':'stopped'}))
+diff --git a/13차/tests/gpu_checkpoint_probe.py b/13차/tests/gpu_checkpoint_probe.py
+new file mode 100644
+index 0000000..c3835f9
 --- /dev/null
 +++ b/13차/tests/gpu_checkpoint_probe.py
 @@ -0,0 +1,39 @@
@@ -1802,6 +1886,9 @@
 +    if store.new_fits!=0 or store.reused_fits!=1: raise RuntimeError('Restore unexpectedly trained')
 +    print(json.dumps({'phase':'restored_in_new_process','new_fits':store.new_fits,
 +                      'reused_fits':store.reused_fits,'prediction_match':True}),flush=True)
+diff --git a/13차/tests/test_checkpoint.py b/13차/tests/test_checkpoint.py
+new file mode 100644
+index 0000000..e75a84a
 --- /dev/null
 +++ b/13차/tests/test_checkpoint.py
 @@ -0,0 +1,91 @@
@@ -1896,6 +1983,9 @@
 +            return original(model,x,y)
 +        with patch.object(Model,'fit',change_code):
 +            with self.assertRaises(CheckpointError): store.fit(**dict(self.kw,seed=77))
+diff --git a/13차/tests/test_controls.py b/13차/tests/test_controls.py
+new file mode 100644
+index 0000000..a287421
 --- /dev/null
 +++ b/13차/tests/test_controls.py
 @@ -0,0 +1,137 @@
@@ -2036,6 +2126,9 @@
 +        self.assertTrue(self.process.paused)
 +        self.command('resume','explicit-recover')
 +        self.assertFalse(self.process.paused)
+diff --git a/13차/tests/test_gateway.py b/13차/tests/test_gateway.py
+new file mode 100644
+index 0000000..021dc85
 --- /dev/null
 +++ b/13차/tests/test_gateway.py
 @@ -0,0 +1,63 @@
@@ -2102,6 +2195,9 @@
 +        for now,done in [(100,0),(110,1),(120,2)]: estimate.observe('run',done,4,now,'training')
 +        self.assertAlmostEqual(estimate.observe('run',2,4,130,'training')['eta_seconds'],10)
 +        self.assertIsNone(estimate.observe('run',2,4,150,'training')['estimated_end'])
+diff --git a/13차/tests/test_real_controls.py b/13차/tests/test_real_controls.py
+new file mode 100644
+index 0000000..05bedc6
 --- /dev/null
 +++ b/13차/tests/test_real_controls.py
 @@ -0,0 +1,58 @@
@@ -2163,6 +2259,9 @@
 +                    owned=psutil.Process(worker.pid)
 +                    if Path(owned.cwd()).resolve()==root.resolve():
 +                        owned.resume(); worker.terminate(); worker.wait(timeout=5)
+diff --git a/13차/tests/test_switch.py b/13차/tests/test_switch.py
+new file mode 100644
+index 0000000..bf2d535
 --- /dev/null
 +++ b/13차/tests/test_switch.py
 @@ -0,0 +1,21 @@
@@ -2187,6 +2286,9 @@
 +        connection=SimpleNamespace(status='LISTEN',laddr=SimpleNamespace(ip='127.0.0.1',port=8765),pid=202)
 +        with patch('switch_dashboard.psutil.net_connections',return_value=[connection]):
 +            with self.assertRaises(RuntimeError): switch.listener(root,'gateway.py',switch.HERE)
+diff --git a/13차/web/operations.css b/13차/web/operations.css
+new file mode 100644
+index 0000000..7fd835a
 --- /dev/null
 +++ b/13차/web/operations.css
 @@ -0,0 +1,45 @@
@@ -2235,6 +2337,9 @@
 +@media(max-width:1000px) { .ops-head { gap:8px 12px; } .ops-controls { margin-left:0; } .ops-progress { gap:16px; } }
 +@media(max-width:600px) { .ops-strip { margin-top:-8px; } .ops-progress { grid-template-columns:minmax(0,1fr); gap:16px; } .ops-controls { width:100%; } .ops-controls button { flex:1; min-width:0; padding-inline:6px; } .ops-facts>div { grid-template-columns:minmax(0,1fr); gap:2px; } .ops-eta { font-size:15px; } #ops-dialog { padding:20px; } }
 +@media(prefers-reduced-motion:reduce) { .ops-strip * { animation:none!important; transition:none!important; } }
+diff --git a/13차/web/operations.js b/13차/web/operations.js
+new file mode 100644
+index 0000000..ee5a493
 --- /dev/null
 +++ b/13차/web/operations.js
 @@ -0,0 +1,235 @@
@@ -2473,6 +2578,9 @@
 +    else boot();
 +  }
 +})(typeof window !== 'undefined' ? window : globalThis);
+diff --git a/13차/web/operations.test.cjs b/13차/web/operations.test.cjs
+new file mode 100644
+index 0000000..f32a2d7
 --- /dev/null
 +++ b/13차/web/operations.test.cjs
 @@ -0,0 +1,206 @@
@@ -2682,6 +2790,8 @@
 +  assert.equal(post.length,1); assert.equal(JSON.parse(post[0].opts.body).confirm,true);
 +  assert.equal(ui.$('resume').disabled,true);
 +});
+diff --git a/README.md b/README.md
+index d6046de..b23895d 100644
 --- a/README.md
 +++ b/README.md
 @@ -1,3 +1,9 @@
@@ -2694,6 +2804,8 @@
  > 최신 실험: [12차](12차/README.md). 새 CUDA 연구와 가상계좌 화면이며 첫 후보는 미채택했습니다. 상시 실행·수정판 수익 검증은 미완료입니다. 아래 기존 소개는 이전 차수 이력으로 보존합니다.
  
  
+diff --git a/docs/REVISION_INDEX.md b/docs/REVISION_INDEX.md
+index 380f94b..3c52db9 100644
 --- a/docs/REVISION_INDEX.md
 +++ b/docs/REVISION_INDEX.md
 @@ -64,3 +64,10 @@
@@ -2707,6 +2819,9 @@
 +| 차수 | 폴더 | 상세 | 전체 비교 |
 +|---|---|---|---|
 +| 13차 | [코드](../13차/) | [다섯 수준 설명](../13차/docs/reading-levels.md) | [전체 비교](../13차/전체비교.md) |
+diff --git a/docs/changes/2026-12-03_operations13.md b/docs/changes/2026-12-03_operations13.md
+new file mode 100644
+index 0000000..ea33f8a
 --- /dev/null
 +++ b/docs/changes/2026-12-03_operations13.md
 @@ -0,0 +1,10 @@
@@ -2720,9 +2835,11 @@
 +| 12차 보완 | 파일 공유 잠금 읽기 재시도·오류 보고 복구 | 기존 검증29개; 이전 GPU 성능 수치 재사용하지 않음 |
 +
 +[다섯 수준](../../13차/docs/reading-levels.md) · [제약과 실패 이력](../../13차/docs/details.md) · [전체 비교](../../13차/전체비교.md)
+diff --git a/docs/읽기안내/레벨1.md b/docs/읽기안내/레벨1.md
+index 1c8afc1..a152d5a 100644
 --- a/docs/읽기안내/레벨1.md
 +++ b/docs/읽기안내/레벨1.md
-@@ -1598,3 +1598,8 @@
+@@ -1598,3 +1598,8 @@ python -m venv .venv
  
  실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
  <!-- revision12-pending:end -->
@@ -2731,9 +2848,11 @@
 +| Revision | Same-Level Details |
 +|---|---|
 +| 13 | [LEVEL 1](../../13차/docs/reading-levels.md#reading-level-1) |
+diff --git a/docs/읽기안내/레벨2.md b/docs/읽기안내/레벨2.md
+index d0d9f84..ec9e9e9 100644
 --- a/docs/읽기안내/레벨2.md
 +++ b/docs/읽기안내/레벨2.md
-@@ -2016,3 +2016,8 @@
+@@ -2016,3 +2016,8 @@ python -m venv .venv
  
  실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
  <!-- revision12-pending:end -->
@@ -2742,9 +2861,11 @@
 +| Revision | Same-Level Details |
 +|---|---|
 +| 13 | [LEVEL 2](../../13차/docs/reading-levels.md#reading-level-2) |
+diff --git a/docs/읽기안내/레벨3.md b/docs/읽기안내/레벨3.md
+index 5538093..9ce2ed3 100644
 --- a/docs/읽기안내/레벨3.md
 +++ b/docs/읽기안내/레벨3.md
-@@ -1866,3 +1866,8 @@
+@@ -1866,3 +1866,8 @@ python -m venv .venv
  
  실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
  <!-- revision12-pending:end -->
@@ -2753,9 +2874,11 @@
 +| Revision | Same-Level Details |
 +|---|---|
 +| 13 | [LEVEL 3](../../13차/docs/reading-levels.md#reading-level-3) |
+diff --git a/docs/읽기안내/레벨4.md b/docs/읽기안내/레벨4.md
+index f3e38fb..0864e0a 100644
 --- a/docs/읽기안내/레벨4.md
 +++ b/docs/읽기안내/레벨4.md
-@@ -1920,3 +1920,8 @@
+@@ -1920,3 +1920,8 @@ python -m venv .venv
  
  실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
  <!-- revision12-pending:end -->
@@ -2764,9 +2887,11 @@
 +| Revision | Same-Level Details |
 +|---|---|
 +| 13 | [LEVEL 4](../../13차/docs/reading-levels.md#reading-level-4) |
+diff --git a/docs/읽기안내/레벨5.md b/docs/읽기안내/레벨5.md
+index 049c647..8c00cb5 100644
 --- a/docs/읽기안내/레벨5.md
 +++ b/docs/읽기안내/레벨5.md
-@@ -2020,3 +2020,8 @@
+@@ -2020,3 +2020,8 @@ python -m venv .venv
  
  실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
  <!-- revision12-pending:end -->
@@ -2775,6 +2900,8 @@
 +| Revision | Same-Level Details |
 +|---|---|
 +| 13 | [LEVEL 5](../../13차/docs/reading-levels.md#reading-level-5) |
+diff --git a/en/README.md b/en/README.md
+index 6ebfb21..d6f15c7 100644
 --- a/en/README.md
 +++ b/en/README.md
 @@ -1,3 +1,9 @@
@@ -2787,9 +2914,11 @@
  > Latest experiment: [revision12](12차/README.md). New CUDA research and a paper-account dashboard; first candidate rejected. Continuous operation and repaired-strategy profitability remain unverified. Earlier material below is preserved history.
  
  <a name="-upbit-paper-trading-project"></a>
+diff --git a/en/docs/REVISION_INDEX.md b/en/docs/REVISION_INDEX.md
+index f1f1bbf..0b6611a 100644
 --- a/en/docs/REVISION_INDEX.md
 +++ b/en/docs/REVISION_INDEX.md
-@@ -23,3 +23,10 @@
+@@ -23,3 +23,10 @@ Collected 30,000 completed five-minute candles and trained four CUDA candidates.
  
  No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
  <!-- revision12-pending:end -->
@@ -2800,9 +2929,11 @@
 +| Revision | Source | Details | Full comparison |
 +|---|---|---|---|
 +| 13차 / Revision 13 | [Source](../../13차) | [Five levels](../../13차/en/docs/reading-levels.md) · [Korean source](../../13차/docs/reading-levels.md) | [Full diff index, Korean](../../13차/전체비교.md) |
+diff --git a/en/docs/읽기안내/레벨1.md b/en/docs/읽기안내/레벨1.md
+index 18f8d6c..94a3b95 100644
 --- a/en/docs/읽기안내/레벨1.md
 +++ b/en/docs/읽기안내/레벨1.md
-@@ -33,3 +33,8 @@
+@@ -33,3 +33,8 @@ Collected 30,000 completed five-minute candles and trained four CUDA candidates.
  
  No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
  <!-- revision12-pending:end -->
@@ -2811,9 +2942,11 @@
 +| Revision | Same-Level Details |
 +|---|---|
 +| 13 | [LEVEL 1](../../../13차/en/docs/reading-levels.md#reading-level-1) |
+diff --git a/en/docs/읽기안내/레벨2.md b/en/docs/읽기안내/레벨2.md
+index a336dff..2ced793 100644
 --- a/en/docs/읽기안내/레벨2.md
 +++ b/en/docs/읽기안내/레벨2.md
-@@ -33,3 +33,8 @@
+@@ -33,3 +33,8 @@ Collected 30,000 completed five-minute candles and trained four CUDA candidates.
  
  No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
  <!-- revision12-pending:end -->
@@ -2822,9 +2955,11 @@
 +| Revision | Same-Level Details |
 +|---|---|
 +| 13 | [LEVEL 2](../../../13차/en/docs/reading-levels.md#reading-level-2) |
+diff --git a/en/docs/읽기안내/레벨3.md b/en/docs/읽기안내/레벨3.md
+index a74e03e..5452192 100644
 --- a/en/docs/읽기안내/레벨3.md
 +++ b/en/docs/읽기안내/레벨3.md
-@@ -33,3 +33,8 @@
+@@ -33,3 +33,8 @@ Collected 30,000 completed five-minute candles and trained four CUDA candidates.
  
  No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
  <!-- revision12-pending:end -->
@@ -2833,9 +2968,11 @@
 +| Revision | Same-Level Details |
 +|---|---|
 +| 13 | [LEVEL 3](../../../13차/en/docs/reading-levels.md#reading-level-3) |
+diff --git a/en/docs/읽기안내/레벨4.md b/en/docs/읽기안내/레벨4.md
+index dd2ba17..ac06557 100644
 --- a/en/docs/읽기안내/레벨4.md
 +++ b/en/docs/읽기안내/레벨4.md
-@@ -33,3 +33,8 @@
+@@ -33,3 +33,8 @@ Collected 30,000 completed five-minute candles and trained four CUDA candidates.
  
  No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
  <!-- revision12-pending:end -->
@@ -2844,9 +2981,11 @@
 +| Revision | Same-Level Details |
 +|---|---|
 +| 13 | [LEVEL 4](../../../13차/en/docs/reading-levels.md#reading-level-4) |
+diff --git a/en/docs/읽기안내/레벨5.md b/en/docs/읽기안내/레벨5.md
+index b1ed141..c388d14 100644
 --- a/en/docs/읽기안내/레벨5.md
 +++ b/en/docs/읽기안내/레벨5.md
-@@ -33,3 +33,8 @@
+@@ -33,3 +33,8 @@ Collected 30,000 completed five-minute candles and trained four CUDA candidates.
  
  No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
  <!-- revision12-pending:end -->

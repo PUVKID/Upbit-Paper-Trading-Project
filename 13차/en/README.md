@@ -1,5 +1,9 @@
 # Upbit 5-Coin Project · Revision 13
 
+**Live environment and published source**
+
+Against the public baseline, revision 12 changes `runtime/service.py` error reporting and training-child exit handling, `runtime/storage.py` permission-error retries, and `tests/test_recovery.py`. Statements below about retained worker identity and SHA digests describe the live research environment during the 8765 dashboard replacement. They do not claim that these published recovery fixes were restarted or deployed into the currently running worker.
+
 | Area | Change | Current boundary |
 |---|---|---|
 | Operations UI | Progress, timing and controls at the existing `http://127.0.0.1:8765/` address | Applied at existing 8765; actual PC rendering verified |
