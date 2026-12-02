@@ -4,6 +4,45 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const op = require('./operations.js');
+// 현재 운영 막대의 직접 선택자 계약만 검사한다. 일반 CSS 파서가 아니다.
+// 미지원 직접 타깃·조건부 배경은 무시하지 않고 실패시켜 별도 CSSOM 검토를 요구한다.
+function progressBackground(cssText, theme, target) {
+  const css=cssText.replace(/\/\*[\s\S]*?\*\//g,'');
+  for (const block of css.matchAll(/@(?:media|supports|container)[^{]*\{([\s\S]*?)\n\}/g)) {
+    assert.doesNotMatch(block[1],/\.ops-(?:training|collection|meter)[^{}]*\{[^{}]*background(?:-image)?\s*:/,
+      '조건부 진행 배경은 별도 CSSOM 검토가 필요합니다');
+  }
+  let winner=null,order=0;
+  for (const rule of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    for (const declaration of rule[2].matchAll(/(?:^|;)\s*background(?:-image)?\s*:\s*([^;]+)/g)) {
+      const important=/!important\s*$/.test(declaration[1]);
+      const value=declaration[1].replace(/!important\s*$/,'').replace(/\s+/g,'').toLowerCase();
+      order++;
+      for (const raw of rule[1].split(',')) {
+        const selector=raw.trim().replace(/\s*>\s*/g,'>');
+        if (!/\.ops-(?:training|collection|meter)\b/.test(selector) || !/\bspan\b/.test(selector)) continue;
+        const match=selector.match(/^(?:(html)?\[data-theme=(?:"(light|dark)"|'(light|dark)'|(light|dark))\]\s+)?\.ops-(training|collection|meter)>span$/);
+        assert.ok(match,`지원하지 않는 진행 배경 선택자: ${selector}`);
+        const selectedTheme=match[2]||match[3]||match[4];
+        if ((selectedTheme && selectedTheme!==theme) || (match[5]!==target && match[5]!=='meter')) continue;
+        const rank=[Number(important),1+Number(Boolean(selectedTheme)),1+Number(Boolean(match[1])),order];
+        const wins=!winner || rank.some((v,i)=>v>winner.rank[i] && rank.slice(0,i).every((x,j)=>x===winner.rank[j]));
+        if (wins) winner={value,rank};
+      }
+    }
+  }
+  assert.ok(winner,`${theme} ${target} 진행 배경 없음`);
+  return winner.value;
+}
+function assertProgressPalettes(css) {
+  for (const theme of ['light','dark']) {
+    const training=progressBackground(css,theme,'training');
+    const collection=progressBackground(css,theme,'collection');
+    assert.notEqual(training,collection,`${theme}: 두 실제 진행 막대의 최종 배경이 같습니다`);
+    assert.equal(training,'linear-gradient(90deg,#4168d6,#9271c5)',`${theme}: 학습 막대 색 계약`);
+    assert.equal(collection,'linear-gradient(90deg,#547ee3,#80cbe8)',`${theme}: 수집 막대 색 계약`);
+  }
+}
 const NOW = Date.parse('2026-12-02T22:00:00Z');
 const stamp = new Date(NOW).toISOString();
 function payload(state = 'running') {
@@ -150,7 +189,7 @@ test('삽입 위치·Lucide·접힌 설명·중지 확인 접근성·기존 토�
   const css=fs.readFileSync(__dirname+'/operations.css','utf8');
   assert.match(css,/var\(--color-/); assert.match(css,/:focus-visible/);
   assert.match(css,/@media/); assert.match(css,/prefers-reduced-motion/);
-  assert.equal((css.match(/linear-gradient/g)||[]).length,2);
+  assertProgressPalettes(css);
 });
 async function mounted() {
   const elements=new Map(), requests=[], intervals=[]; let icons=0, focused=null;

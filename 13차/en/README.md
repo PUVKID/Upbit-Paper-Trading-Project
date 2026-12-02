@@ -1,5 +1,7 @@
 # Upbit 5-Coin Project · Revision 13
 
+**Design follow-up:** Shared typography, themes and layout now apply; existing observed-data charts and controls are retained. [Changes and validation limits](docs/design-followup.md).
+
 **Live environment and published source**
 
 Against the public baseline, revision 12 changes `runtime/service.py` error reporting and training-child exit handling, `runtime/storage.py` permission-error retries, and `tests/test_recovery.py`. Statements below about retained worker identity and SHA digests describe the live research environment during the 8765 dashboard replacement. They do not claim that these published recovery fixes were restarted or deployed into the currently running worker.
@@ -41,7 +43,7 @@ Final Python 30/30 and Node 14/14 passed. Node 13/13 remains the earlier passing
 | Training | Waiting for new evaluation data, 0 / 4 candidates complete | Previous holdout is not reused; no fixed waiting ETA |
 | Separate dummy process | Counter stopped while paused, advanced after resume and exited on stop | Persisted pause survived controller reconstruction |
 | Separate real GPU probe | Completed fit saved, then requested `os._exit(17)` (actual Windows exit -1073740791); a new restore-only process in the same revision 13 environment reported 0 new fits, 1 reused fit and matching predictions | Synthetic serialization test, not market accuracy |
-| Existing design | Fonts, light/dark themes and the real-data Three.js chart retained | Operations polling schedules the next request one second after completion |
+| Existing design | Shared typography and light/dark layout applied; real-data Three.js chart retained | Operations polling schedules the next request one second after completion |
 | Public scope | Component roles, aggregate results and limitations | No raw data, weights, account, token, private path or actual PID |
 
 User pause and stop are never automatically overridden. Restart after process exit is unsupported. Existing revision 12 weights are not claimed to have been restored by the new checkpoint utility. The specified review cases, including backend PID protection, passed independent rechecks. Initial findings F1–F8 all passed independent rechecks after fixes. The additional F3 case now preserves unknown paused time as `None` and was rechecked. These results cover the reviewed cases, not a guarantee of complete correctness or 100% safety.

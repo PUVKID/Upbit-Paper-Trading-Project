@@ -1,5 +1,7 @@
 # Revision 13 Reading Levels
 
+**Design follow-up:** Shared typography, themes and layout now apply; existing observed-data charts and controls are retained. [Changes and validation limits](design-followup.md).
+
 **Live environment and published source**
 
 Against the public baseline, revision 12 changes `runtime/service.py` error reporting and training-child exit handling, `runtime/storage.py` permission-error retries, and `tests/test_recovery.py`. Statements below about retained worker identity and SHA digests describe the live research environment during the 8765 dashboard replacement. They do not claim that these published recovery fixes were restarted or deployed into the currently running worker.
@@ -30,7 +32,7 @@ Final Python 30/30 and Node 14/14 passed. Node 13/13 remains the earlier passing
 | Pause | Collection, training and paper decisions all pause | No forced sale of holdings |
 | Resume and stop | Continue the same task or request its exit | No fresh start after exit |
 
-Revision 13 adds operations information to revision 12. A gateway is the small server connecting the display and saved state, designed to retain address 8765. It reads existing fonts, light/dark themes and the Three.js chart drawn from real observations. The gateway is now applied at the same 8765 address, replacing only the old read-only server.
+Revision 13 adds operations information to revision 12. A gateway is the small server connecting the display and saved state, designed to retain address 8765. It reads the Three.js chart drawn from real observations; the design follow-up refines typography and light/dark layout. The gateway is now applied at the same 8765 address, replacing only the old read-only server.
 
 The screen reads again one second after the previous read finishes. Failed or old state locks buttons and makes timing unknown. The stop dialog explains that collection and account decisions also stop. Prices can change while paused, but simulated risk decisions do not continue. User pause and stop are never cleared automatically.
 
@@ -53,7 +55,7 @@ Recorded Python 30/30 and Node 14/14 passes are functional checks. The initial r
 
 The initial 30,000 rows mean 6,000 per coin. Total `rows` and initial-goal `goal_rows` are separate, so a 100% initial bar can coexist with 30,705 observed total rows. Collection does not finish at that goal. Training's 0 / 4 counts candidates, not boosting iterations or accuracy. A new holdout is evaluation data not used for selection; previous tests are not recycled.
 
-ETA needs a finite denominator and at least three advancing observations within the same task. Continuous collection, paper decisions and waiting for new data have no overall end time. The display formats KST, durations and storage while retaining existing fonts, themes and the Three.js chart. Failed or stale responses restrict controls and timing.
+ETA needs a finite denominator and at least three advancing observations within the same task. Continuous collection, paper decisions and waiting for new data have no overall end time. The display formats KST, durations and storage while applying shared typography and theme layout and retaining the Three.js chart. Failed or stale responses restrict controls and timing.
 
 Pause covers all three activities. Resume requires the same process; stop uses a confirmation dialog. Neither forced liquidation nor restart after exit is offered. Persisted intent prevents controller reconstruction from automatically clearing pause. The gateway is active at 8765 and the revision 12 research worker was retained.
 
@@ -75,7 +77,7 @@ The recorded Python 30/30 and Node 14/14 checks, separate dummy-process controls
 
 Activation replaced only the verified read-only 8765 server. Research process identity, creation time and revision 12 runtime/server SHA digests remained unchanged. This documentation task did not start or stop any server or worker, or alter existing code, inputs, account or STOP.
 
-Existing fonts, theme selection and the real-data Three.js chart remain. Operations polling schedules after completion plus one second and times out after eight seconds. A changed target while the stop dialog is open blocks confirmation. Resume only applies to the same paused process. Stop can lose unfinished learning; it does not force sales, and risk decisions also pause.
+Shared typography and theme layout are applied; theme selection and the real-data Three.js chart remain. Operations polling schedules after completion plus one second and times out after eight seconds. A changed target while the stop dialog is open blocks confirmation. Resume only applies to the same paused process. Stop can lose unfinished learning; it does not force sales, and risk decisions also pause.
 
 Waiting for new evaluation samples at 0 / 4 candidates has no end ETA. Read a duration range and KST end estimate only when at least three advancing observations support a finite task. Do not confuse candidates with boosting rounds, or current MB/GB/TB with a completed 50GB collection.
 
@@ -98,7 +100,7 @@ Checkpoints remain staged and are not integrated into revision 12. Initial resum
 
 Revision 12 runs collection, training supervision and paper decisions as service threads and launches a training child. Therefore revision 13 controls the entire service and verified training descendants, not an imaginary training-only thread. Pause/resume is a same-instance transition; stop confirms, records STOP and requests shutdown. User intent is not automatically cancelled. Forced liquidation and restart are outside scope.
 
-The gateway restricts loopback Host/Origin, JSON fields and body size, and checks token, instance and request ID. Failed reads, old operations responses and pending controls disable UI actions; uncertain commands are not automatically resent. Polling schedules one second after completion. Existing fonts, themes and real-data Three.js chart are preserved by reading assets. Activation replaced only the read-only 8765 server, retaining the research worker.
+The gateway restricts loopback Host/Origin, JSON fields and body size, and checks token, instance and request ID. Failed reads, old operations responses and pending controls disable UI actions; uncertain commands are not automatically resent. Polling schedules one second after completion. The real-data Three.js chart is preserved by reading assets; typography and theme layout use the shared follow-up styles. Activation replaced only the read-only 8765 server, retaining the research worker.
 
 Initial collection contribution and total are separate. The observed 30,705 rows support continuing collection, not a completed 50GB archive. Training waits for new holdout samples at 0 / 4, without an invented ETA. Rate estimation discards samples after run changes, regressions or inactive states. It does not average across pause or relabel candidates as boosting rounds.
 
@@ -124,7 +126,7 @@ The GPU probe reloads a completed model and compares predictions for identical i
 
 This contract belongs only to the isolated `checkpoints.py` test path. Running revision 12 does not import it, and the gateway reports staged state with unknown counters. Existing revision 12 weights are not completion records under this new contract; unfinished boosting is not recoverable. There is no new performance result from changed models, training inputs or evaluation policy, and no profit, 100% accuracy or loss-ceiling guarantee.
 
-The operations API uses observed candidate/row units. At least three advancing samples support a median rate and interval for finite tasks; waiting, continuous collection and paper decisions have no overall ETA. Distinguish the server's 30-second task-time threshold from the UI's 10-second response threshold. Completion-plus-one-second polling, eight-second request limits and generation numbers address nonoverlap and late responses. Existing fonts, themes and Three.js chart are served unchanged by design.
+The operations API uses observed candidate/row units. At least three advancing samples support a median rate and interval for finite tasks; waiting, continuous collection and paper decisions have no overall ETA. Distinguish the server's 30-second task-time threshold from the UI's 10-second response threshold. Completion-plus-one-second polling, eight-second request limits and generation numbers address nonoverlap and late responses. The real-data Three.js chart is retained while typography and theme layout use the shared follow-up styles.
 
 The specified instance, command, persisted-intent and PID-protection cases passed independent rechecks after F1–F8 fixes. Whole-service pause includes collection, training, paper decisions and verified training descendants; resume targets only the same process. Stop is not forced liquidation, and restart after exit is unsupported. Automatic monitoring must not override user pause/stop. Actual activation replaced only the read-only 8765 server and retained the revision 12 research worker, with unchanged process creation time and runtime/server SHA digests.
 

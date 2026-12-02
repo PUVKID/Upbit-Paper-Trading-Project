@@ -1,5 +1,7 @@
 # 13차 상세
 
+**화면 후속 수정:** 공통 글꼴·테마·배치를 적용하고 실측 차트와 기존 제어 동작을 유지합니다. [변경 내용과 검증 범위](design-followup.md).
+
 **실행 환경과 공개 코드의 범위**
 
 공개 기준 커밋과 비교하면 12차 `runtime/service.py`의 오류 보고·학습 자식 종료 코드 처리, `runtime/storage.py`의 권한 오류 재시도, `tests/test_recovery.py`가 달라졌습니다. 아래 worker·SHA 보존 설명은 8765 화면 교체 시 실제 실행 중이던 연구 환경에 대한 관측입니다. 공개 코드의 복구 수리를 현재 worker에 재시작·적용했다는 뜻은 아닙니다.
@@ -9,7 +11,7 @@
 | `gateway.py` | 12차 상태와 정적 화면을 읽고 운영 API·오버레이 제공 | 연구 작업자 시작·모델 변경·원본 자산 복제 |
 | `controls.py` | 대상 인스턴스 확인, 제어 의도 저장, pause/resume/stop | 임의 PID 제어·자동 재개·종료 뒤 재시작 |
 | `checkpoints.py` | 완료 fit·단계 산출물의 조건과 해시 검증 | 실행 중인 12차 연결·미완료 부스팅 복원 |
-| `web/operations.js`, `operations.css` | 운영 줄·진행 바·시간·중지 모달 추가 | 기존 차트·글꼴·테마 전면 교체 |
+| `web/operations.js`, `operations.css` | 운영 줄·진행 바·시간·중지 모달 추가 | 연구 작업자·제어 API·실측 차트의 교체 |
 | `switch_dashboard.py` | 확인된 기존 읽기 전용 8765 서버만 교체 완료 | 이번 문서 작업에서 실행·배포하지 않음 |
 
 [첫 화면](../README.md) · [English](../en/docs/details.md)  
