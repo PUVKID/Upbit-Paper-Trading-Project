@@ -76,7 +76,12 @@ class Service:
     def error(self, key, error):
         with self.lock:
             self.errors[key] = f'{key}: {type(error).__name__}: {error}'
-        self.publish()
+        try:
+            self.publish()
+        except (OSError, ValueError) as reporting_error:
+            with self.lock:
+                self.errors['status'] = f'status: {type(reporting_error).__name__}: {reporting_error}'
+            print(self.errors['status'],file=sys.stderr,flush=True)
 
     def publish(self):
         with self.lock:
@@ -89,12 +94,13 @@ class Service:
             status = dict(revision=12,mode='spot-paper',updated_at=utc(),
                           collection=self.collection,training=read(WORK/'training.json',
                           dict(state='waiting_data',step=0,total_steps=4)),paper=paper,
-                          markets=self.markets,errors=list(self.errors.values()),
+                          markets=self.markets,errors=[v for k,v in self.errors.items() if k != 'status'],
                           active_model=read(WORK/'active_model.json',None),
                           runtime=dict(pid=os.getpid(),platform=sys.platform,
                                        quote_seconds=10,dashboard_poll_seconds=1,
                                        model_training='CUDA-only XGBoost',real_orders=False))
             atomic(WORK/'status.json',status)
+            self.errors.pop('status',None)
 
     def collect(self):
         feed = PublicFeed()
@@ -205,7 +211,13 @@ class Service:
                                     self.child.wait()
                                 break
                             self.publish()
+                        returncode = self.child.returncode
                         self.child = None
+                        if returncode not in (0,2):
+                            raise RuntimeError(f'Training worker exited with code {returncode}; see training.log')
+                        if returncode == 0:
+                            with self.lock:
+                                self.errors.pop('training',None)
                         self.publish()
                 self.stop.wait(60)
             except Exception as error:

@@ -23,3 +23,10 @@ Collected 30,000 completed five-minute candles and trained four CUDA candidates.
 
 No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
 <!-- revision12-pending:end -->
+
+
+## Revision 13 Operations
+
+| Revision | Source | Details | Full comparison |
+|---|---|---|---|
+| 13차 / Revision 13 | [Source](../../13차) | [Five levels](../../13차/en/docs/reading-levels.md) · [Korean source](../../13차/docs/reading-levels.md) | [Full diff index, Korean](../../13차/전체비교.md) |

@@ -1,0 +1,2857 @@
+--- a/12차/runtime/service.py
++++ b/12차/runtime/service.py
+@@ -76,7 +76,12 @@
+     def error(self, key, error):
+         with self.lock:
+             self.errors[key] = f'{key}: {type(error).__name__}: {error}'
+-        self.publish()
++        try:
++            self.publish()
++        except (OSError, ValueError) as reporting_error:
++            with self.lock:
++                self.errors['status'] = f'status: {type(reporting_error).__name__}: {reporting_error}'
++            print(self.errors['status'],file=sys.stderr,flush=True)
+ 
+     def publish(self):
+         with self.lock:
+@@ -89,12 +94,13 @@
+             status = dict(revision=12,mode='spot-paper',updated_at=utc(),
+                           collection=self.collection,training=read(WORK/'training.json',
+                           dict(state='waiting_data',step=0,total_steps=4)),paper=paper,
+-                          markets=self.markets,errors=list(self.errors.values()),
++                          markets=self.markets,errors=[v for k,v in self.errors.items() if k != 'status'],
+                           active_model=read(WORK/'active_model.json',None),
+                           runtime=dict(pid=os.getpid(),platform=sys.platform,
+                                        quote_seconds=10,dashboard_poll_seconds=1,
+                                        model_training='CUDA-only XGBoost',real_orders=False))
+             atomic(WORK/'status.json',status)
++            self.errors.pop('status',None)
+ 
+     def collect(self):
+         feed = PublicFeed()
+@@ -205,7 +211,13 @@
+                                     self.child.wait()
+                                 break
+                             self.publish()
++                        returncode = self.child.returncode
+                         self.child = None
++                        if returncode not in (0,2):
++                            raise RuntimeError(f'Training worker exited with code {returncode}; see training.log')
++                        if returncode == 0:
++                            with self.lock:
++                                self.errors.pop('training',None)
+                         self.publish()
+                 self.stop.wait(60)
+             except Exception as error:
+--- a/12차/runtime/storage.py
++++ b/12차/runtime/storage.py
+@@ -9,7 +9,13 @@
+     path = Path(path)
+     if not path.exists():
+         return default
+-    return json.loads(path.read_text(encoding='utf-8'))
++    for attempt in range(5):
++        try:
++            return json.loads(path.read_text(encoding='utf-8'))
++        except PermissionError:
++            if attempt == 4:
++                raise
++            time.sleep(.04*(attempt+1))
+ 
+ 
+ def atomic(path, value):
+--- /dev/null
++++ b/12차/tests/test_recovery.py
+@@ -0,0 +1,61 @@
++import tempfile
++from pathlib import Path
++import unittest
++from unittest.mock import Mock, patch
++
++from runtime.service import Service
++from runtime.storage import read
++
++
++class RecoveryTests(unittest.TestCase):
++    def test_read_retries_temporary_sharing_failure(self):
++        with tempfile.TemporaryDirectory() as directory:
++            path = Path(directory)/'state.json'
++            path.write_text('{}')
++            with patch.object(Path, 'read_text', side_effect=[PermissionError('sharing'), '{"ok":true}']) as reader:
++                with patch('runtime.storage.time.sleep'):
++                    self.assertEqual(read(path), {'ok': True})
++            self.assertEqual(reader.call_count, 2)
++
++    def test_permanent_failure_is_not_replaced_with_empty_state(self):
++        with tempfile.TemporaryDirectory() as directory:
++            path = Path(directory)/'state.json'
++            path.write_text('{}')
++            with patch.object(Path, 'read_text', side_effect=PermissionError('denied')) as reader:
++                with patch('runtime.storage.time.sleep'):
++                    with self.assertRaises(PermissionError):
++                        read(path, {})
++            self.assertEqual(reader.call_count, 5)
++
++    def test_error_reporting_failure_does_not_kill_worker(self):
++        with tempfile.TemporaryDirectory() as directory:
++            with patch('runtime.service.WORK', Path(directory)):
++                service = Service()
++                with patch.object(service, 'publish', side_effect=PermissionError('sharing')):
++                    service.error('training', PermissionError('sharing'))
++                self.assertIn('training', service.errors)
++                self.assertIn('status', service.errors)
++
++    def test_successful_publish_clears_reporting_error(self):
++        with tempfile.TemporaryDirectory() as directory:
++            with patch('runtime.service.WORK', Path(directory)):
++                service = Service()
++                service.errors['status'] = 'old sharing failure'
++                service.publish()
++                self.assertNotIn('status', service.errors)
++                self.assertEqual(read(Path(directory)/'status.json')['errors'], [])
++
++    def test_busy_study_does_not_clear_training_error(self):
++        with tempfile.TemporaryDirectory() as directory:
++            with patch('runtime.service.WORK', Path(directory)):
++                service = Service()
++                service.collection['rows'] = 30000
++                service.errors['training'] = 'previous failure'
++                service.stop = Mock()
++                service.stop.is_set.side_effect = [False, True]
++                child = Mock(returncode=2)
++                child.poll.return_value = 2
++                with patch('runtime.service.subprocess.Popen', return_value=child):
++                    with patch.object(service, 'publish'):
++                        service.train()
++                self.assertIn('training', service.errors)
+--- /dev/null
++++ b/13차/README.md
+@@ -0,0 +1,54 @@
++# Upbit 5-Coin Project · 13차
++
++| 영역 | 이번 변경 | 현재 경계 |
++|---|---|---|
++| 운영 화면 | 기존 주소 `http://127.0.0.1:8765/`에 진행·시간·제어 표시 추가 | 기존 8765에 적용 완료, 실제 PC 화면 확인 |
++| 연구 | 12차 수집·GPU 학습·현물 모의판단 유지 | 모델·입력·평가 규칙·성능 변경 없음 |
++| 제어 | 전체 서비스 일시정지·같은 프로세스 재개·중지 확인 | 수집·학습·모의판단 모두 멈춤, 자산 강제 청산 없음 |
++| 복구 | 완료 GPU 학습 결과의 저장·새 프로세스 복원 시험 | 별도 도구만 준비, 실행 중인 12차에는 미적용 |
++| 검토 | 기록된 Python 30/30·Node 14/14 통과 | F1~F8 독립 재검사 PASS, 전체 보장 아님 |
++
++12차를 다시 만들지 않고 **운영 상태를 읽고 제어 범위를 분명하게 보여 주는 화면**을 덧붙입니다. BTC·SOL·ETH·XRP·DOGE 공개 시세와 모의계좌를 다루며 실제 주문을 내지 않습니다. 최강 모델·100% 정확도·수익·손실 상한을 보장하지 않습니다.
++
++[English](en/README.md) · [상세](docs/details.md) · [12차 비교](docs/comparison.md)
++
++## 적용 확인
++
++2026-12-03 07:37 KST 실제 IAB 탭 1에서 제어 상태 `running`·`errors=[]`, 모의판단 주기 950 → 955와 누적 30,705행을 확인했습니다. 연구 PID·생성 시각 및 12차 runtime/server 전체 SHA는 교체 전후 동일했습니다. 실제 다크·라이트 PC 화면을 확인하고 중지 모달은 열었다가 취소했습니다. 실서비스 pause/stop은 보내지 않았으며 실제 제어 동작은 별도 카운터 fixture에서만 시험했습니다. 반응형 CSS 구조는 확인했지만 새 좁은 화면의 브라우저 렌더는 검증하지 않았습니다.
++
++최종 Python 30/30·Node 14/14가 통과했습니다. Node 13/13은 이전 통과 기록이며, 작은 양의 관측 속도를 0으로 반올림하지 않는 표시와 소수점 한 자리 진행률 검사를 RED → GREEN으로 추가했습니다. 백엔드 재시작 없이 실제 8765 화면 새로고침으로 갱신 JS 제공을 확인했습니다.
++
++## 읽기 수준
++
++| 수준 | 읽을 내용 | 같은 수준 비교 |
++|---|---|---|
++| <a id="reading-level-1"></a>[LEVEL 1 - Beginner](docs/reading-levels.md#reading-level-1) | 화면과 멈춤의 의미 | [비교](docs/comparison.md#reading-level-1) |
++| <a id="reading-level-2"></a>[LEVEL 2 - Explorer](docs/reading-levels.md#reading-level-2) | 자료·화면·제어의 연결 | [비교](docs/comparison.md#reading-level-2) |
++| <a id="reading-level-3"></a>[LEVEL 3 - Practitioner](docs/reading-levels.md#reading-level-3) | 상태 확인과 사용 순서 | [비교](docs/comparison.md#reading-level-3) |
++| <a id="reading-level-4"></a>[LEVEL 4 - Advanced](docs/reading-levels.md#reading-level-4) | 모듈·상태 전이·실패 처리 | [비교](docs/comparison.md#reading-level-4) |
++| <a id="reading-level-5"></a>[LEVEL 5 - Expert](docs/reading-levels.md#reading-level-5) | 검사·복구 조건·증거 한계 | [비교](docs/comparison.md#reading-level-5) |
++
++<details>
++<summary>확인된 수집·시험·남은 범위</summary>
++
++| 근거 | 관측 | 해석 |
++|---|---|---|
++| 수집 상태 | 2026-12-03 07:37 KST 관측 자료에 누적 30,705행, 초기 목표 30,000행 | 초기 목표 후에도 계속 수집. 50GB 수집 완료가 아님 |
++| 학습 상태 | 새 평가 자료 대기, 완료 후보 0 / 4 | 이전 시험을 재사용하지 않음. 대기 종료 ETA 미확정 |
++| 별도 더미 프로세스 | 일시정지 중 카운터 정지, 재개 후 증가, 중지 후 종료 | 일시정지 의도 저장·컨트롤러 재생성 후 유지도 시험 |
++| 별도 실제 GPU | 완료 fit 저장 후 `os._exit(17)` 요청(실제 Windows 종료 -1073740791), 같은 13차 환경의 새 복원 전용 프로세스에서 신규 fit 0·재사용 1·예측 일치 | 합성 입력 직렬화 시험이지 시장 정확도 시험이 아님 |
++| 화면 기반 | 기존 글꼴·라이트/다크·Three.js 실측 차트 유지 | 운영 조회만 응답 완료 후 1초 뒤 비중복 예약 |
++| 공개 범위 | 코드 역할·집계 결과·사용 제한 | 원시 자료·가중치·계좌·토큰·개인 경로·실제 PID 제외 |
++
++사용자 일시정지·중지는 자동으로 해제하지 않습니다. 중지한 프로세스의 재시작은 지원하지 않으며, 기존 12차 가중치를 새 체크포인트로 복원했다고 주장하지 않습니다. 백엔드 PID 보호를 포함한 지정 항목의 독립 재검사를 통과했습니다. 초기 F1~F8은 수정 뒤 독립 재검사에서 모두 PASS했습니다. F3의 알 수 없는 일시정지 시간은 `None`으로 처리하도록 수정하고 다시 확인했습니다. 이는 해당 검토 항목의 통과이며 전체 무오류·100% 안전 보장은 아닙니다.
++
++</details>
++
++## 차수와 자료
++
++| 차수 | 역할 | 자료 |
++|---|---|---|
++| [12차](../12차/) | 연구 서비스와 기존 화면 자산의 원본 | [기존 설명](../12차/docs/12차_설명.md) |
++| [13차](./) | 원본 자산 읽기 + 운영 게이트웨이·별도 복구 도구 | [상세](docs/details.md) · [변경 비교](docs/comparison.md) |
++
++새 연구 논문이 없는 운영 화면 변경이므로 논문·PDF를 만들지 않습니다. 기존 읽기 전용 8765 서버만 교체했고 연구 작업자와 기존 코드·입력은 그대로 유지했습니다.
+--- /dev/null
++++ b/13차/checkpoints.py
+@@ -0,0 +1,193 @@
++"""Strict completed-fit and completed-stage checkpoints for a future worker.
++
++Not imported by the running revision12 service. In-flight boosting rounds cannot
++be recovered; only a completed and verified fit can be reused.
++"""
++import hashlib
++import json
++import os
++from pathlib import Path
++import platform
++import re
++import subprocess
++import tempfile
++import uuid
++import warnings
++
++from controls import atomic,read
++
++
++class CheckpointError(ValueError): pass
++
++
++def digest(raw): return hashlib.sha256(raw).hexdigest()
++
++
++def canonical(value):
++    return json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode('utf-8')
++
++
++def model_class():
++    from xgboost import XGBRegressor
++    return XGBRegressor
++
++
++def runtime_fingerprint():
++    import numpy
++    import xgboost
++    import sklearn
++    import scipy
++    result=subprocess.run(['nvidia-smi','--query-gpu=name,driver_version','--format=csv,noheader'],
++                          capture_output=True,check=True,timeout=10)
++    if not xgboost.build_info().get('USE_CUDA'):
++        raise CheckpointError('CUDA build required')
++    return dict(python=platform.python_version(),platform=platform.platform(),numpy=numpy.__version__,
++                xgboost=xgboost.__version__,sklearn=sklearn.__version__,scipy=scipy.__version__,
++                build=xgboost.build_info(),gpu=result.stdout.decode().strip())
++
++
++def array_fingerprint(value):
++    import numpy as np
++    array=np.ascontiguousarray(value)
++    if array.dtype.hasobject or not np.isfinite(array).all():
++        raise CheckpointError('Only finite numeric inputs can be frozen')
++    return dict(shape=list(array.shape),dtype=str(array.dtype),sha256=digest(array.tobytes()))
++
++
++def name(value):
++    if not isinstance(value,str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',value):
++        raise CheckpointError('Invalid checkpoint key')
++    return value
++
++
++def validate_condition(condition):
++    required={'input','split','config','seed','runtime','code','preprocessing'}
++    if not isinstance(condition,dict) or not required.issubset(condition):
++        raise CheckpointError('Incomplete stage fingerprint')
++    for key in ('input','split','config','runtime','preprocessing'):
++        if not isinstance(condition[key],dict) or not condition[key]:
++            raise CheckpointError('Missing fingerprint: '+key)
++    if not isinstance(condition['seed'],int) or isinstance(condition['seed'],bool):
++        raise CheckpointError('Missing seed')
++    if any(not condition['runtime'].get(key) for key in ('python','platform','numpy','xgboost','sklearn','scipy','build','gpu')):
++        raise CheckpointError('Missing measured runtime fingerprint')
++    if not isinstance(condition['preprocessing'].get('kind'),str) or not condition['preprocessing']['kind']:
++        raise CheckpointError('Missing preprocessing description')
++    for key in ('x','y'):
++        item=condition['input'].get(key,{})
++        if not isinstance(item,dict) or not re.fullmatch(r'[a-f0-9]{64}',str(item.get('sha256',''))) or not item.get('shape') or not item.get('dtype'):
++            raise CheckpointError('Missing actual input digest')
++    if not condition['split'].get('train') or not condition['split'].get('test'):
++        raise CheckpointError('Missing split boundaries')
++    code=condition['code']
++    if not isinstance(code,list) or not code or any(not isinstance(c,dict) or not c.get('name') or not re.fullmatch(r'[a-f0-9]{64}',str(c.get('sha256',''))) for c in code):
++        raise CheckpointError('Missing code digests')
++    canonical(condition)
++
++
++class Checkpoints:
++    def __init__(self,root):
++        self.root=Path(root)
++        self.root.mkdir(parents=True,exist_ok=True)
++        self.new_fits=0
++        self.reused_fits=0
++
++    def slot(self,kind,key,condition):
++        return self.root/kind/name(key)/digest(canonical(condition))
++
++    def entry(self,slot,condition):
++        pointer=read(slot/'index.json')
++        if pointer is None: return None
++        identifier=pointer.get('entry','')
++        if not re.fullmatch(r'[a-f0-9]{32}',identifier): raise CheckpointError('Invalid entry pointer')
++        directory=slot/identifier
++        receipt=read(directory/'receipt.json')
++        if not receipt or receipt.get('complete') is not True or receipt.get('condition')!=condition:
++            raise CheckpointError('Incomplete or mismatching checkpoint')
++        if digest(canonical(receipt))!=pointer.get('receipt_sha256'):
++            raise CheckpointError('Receipt digest mismatch')
++        artifacts=receipt.get('artifacts')
++        if not isinstance(artifacts,dict) or not artifacts: raise CheckpointError('Missing artifacts')
++        for filename,expected in artifacts.items():
++            if Path(filename).name!=filename or not re.fullmatch(r'[A-Za-z0-9_-]+\.(ubj|json|npy)',filename):
++                raise CheckpointError('Invalid artifact path')
++            path=directory/filename
++            if not path.is_file() or digest(path.read_bytes())!=expected:
++                raise CheckpointError('Artifact digest mismatch: '+filename)
++        return directory,receipt
++
++    def commit(self,slot,directory,condition,artifacts,extra=None):
++        receipt=dict(complete=True,condition=condition,artifacts={p:digest((directory/p).read_bytes()) for p in artifacts},
++                     **(extra or {}))
++        atomic(directory/'receipt.json',receipt)
++        atomic(slot/'index.json',dict(entry=directory.name,receipt_sha256=digest(canonical(receipt))))
++
++    def fit(self,*,key,x,y,split,config,seed,preprocessing,code_paths,reuse_only=False):
++        import numpy as np
++        x=np.array(x,copy=True,order='C'); y=np.array(y,copy=True,order='C')
++        x.flags.writeable=False; y.flags.writeable=False
++        split,config,preprocessing=json.loads(canonical([split,config,preprocessing]))
++        if config.get('device')!='cuda:0' or config.get('tree_method')!='hist':
++            raise CheckpointError('GPU-only hist training required')
++        if not code_paths or not preprocessing or not split: raise CheckpointError('Incomplete fit conditions')
++        condition=dict(input=dict(x=array_fingerprint(x),y=array_fingerprint(y)),split=split,
++                       config=config,seed=seed,runtime=runtime_fingerprint(),preprocessing=preprocessing,
++                       code=[dict(name=Path(p).name,sha256=digest(Path(p).read_bytes())) for p in code_paths],
++                       checkpoint_code=digest(Path(__file__).read_bytes()))
++        # Canonicalization normalizes tuples and JSON scalars for strict reload comparisons.
++        condition=json.loads(canonical(condition))
++        validate_condition(condition)
++        slot=self.slot('fits',key,condition)
++        previous=self.entry(slot,condition)
++        if previous is None and reuse_only:
++            raise CheckpointError('No matching completed fit; restore-only mode never starts training')
++        model=model_class()(**config,random_state=seed)
++        if previous:
++            directory,receipt=previous
++            if set(receipt['artifacts'])!={'model.ubj','preprocessing.json'}:
++                raise CheckpointError('Missing finished-model artifacts')
++            model.load_model(str(directory/'model.ubj'))
++            self.reused_fits+=1
++            return dict(model=model,reused=True,directory=str(directory),condition=condition)
++        slot.mkdir(parents=True,exist_ok=True)
++        directory=slot/uuid.uuid4().hex
++        directory.mkdir()
++        with warnings.catch_warnings():
++            warnings.filterwarnings('error',message='.*(No visible GPU|not compiled with CUDA).*')
++            model.fit(x,y)
++        self.new_fits+=1
++        if condition['input']!=dict(x=array_fingerprint(x),y=array_fingerprint(y)) or condition['code']!=[
++                dict(name=Path(p).name,sha256=digest(Path(p).read_bytes())) for p in code_paths] or (
++                condition['checkpoint_code']!=digest(Path(__file__).read_bytes()) or condition['runtime']!=runtime_fingerprint()):
++            raise CheckpointError('Frozen conditions changed during fit; checkpoint not committed')
++        device=json.loads(model.get_booster().save_config())['learner']['generic_param']['device']
++        if not device.startswith('cuda'): raise CheckpointError('CPU fallback rejected; no completed checkpoint saved')
++        temporary=directory/'pending.ubj'
++        model.save_model(str(temporary))
++        with temporary.open('r+b') as stream: os.fsync(stream.fileno())
++        os.replace(temporary,directory/'model.ubj')
++        atomic(directory/'preprocessing.json',preprocessing)
++        self.commit(slot,directory,condition,['model.ubj','preprocessing.json'],dict(training_device=device))
++        return dict(model=model,reused=False,directory=str(directory),condition=condition)
++
++    def save_stage(self,key,condition,artifacts):
++        validate_condition(condition)
++        condition=json.loads(canonical(condition))
++        if not artifacts: raise CheckpointError('Missing stage artifacts')
++        slot=self.slot('stages',key,condition)
++        slot.mkdir(parents=True,exist_ok=True)
++        directory=slot/uuid.uuid4().hex; directory.mkdir()
++        for filename,raw in artifacts.items():
++            if not re.fullmatch(r'[A-Za-z0-9_-]+\.(json|npy)',filename) or not isinstance(raw,bytes):
++                raise CheckpointError('Unsafe stage artifact')
++            with (directory/filename).open('xb') as stream:
++                stream.write(raw); stream.flush(); os.fsync(stream.fileno())
++        self.commit(slot,directory,condition,list(artifacts))
++
++    def restore_stage(self,key,condition):
++        validate_condition(condition)
++        condition=json.loads(canonical(condition))
++        previous=self.entry(self.slot('stages',key,condition),condition)
++        if previous is None: return None
++        directory,receipt=previous
++        return {filename:(directory/filename).read_bytes() for filename in receipt['artifacts']}
+--- /dev/null
++++ b/13차/controls.py
+@@ -0,0 +1,256 @@
++"""Instance-bound, local-only controls for the existing paper service."""
++from datetime import datetime, timezone
++from contextlib import contextmanager
++import hashlib
++import json
++import os
++from pathlib import Path
++import secrets
++import tempfile
++import threading
++import time
++
++
++def atomic(path, value):
++    path = Path(path)
++    path.parent.mkdir(parents=True,exist_ok=True)
++    fd,name = tempfile.mkstemp(dir=path.parent,prefix='.control-')
++    try:
++        with os.fdopen(fd,'w',encoding='utf-8') as stream:
++            json.dump(value,stream,ensure_ascii=False,allow_nan=False)
++            stream.flush()
++            os.fsync(stream.fileno())
++        for attempt in range(5):
++            try:
++                os.replace(name,path)
++                break
++            except PermissionError:
++                if attempt == 4: raise
++                time.sleep(.04*(attempt+1))
++    finally:
++        if os.path.exists(name): os.unlink(name)
++
++
++def read(path, default=None):
++    for attempt in range(5):
++        try:
++            return json.loads(Path(path).read_text(encoding='utf-8'))
++        except FileNotFoundError:
++            return default
++        except PermissionError:
++            if attempt == 4: raise
++            time.sleep(.04*(attempt+1))
++
++
++class ControlError(ValueError):
++    pass
++
++
++class Controller:
++    def __init__(self,root,path,process_factory=None):
++        if process_factory is None:
++            import psutil
++            process_factory = psutil.Process
++        self.root = Path(root).resolve()
++        self.work = self.root/'work'/'runtime12'
++        self.path = Path(path)
++        self.path.parent.mkdir(parents=True,exist_ok=True)
++        self.process = process_factory
++        self.token = secrets.token_urlsafe(32)
++        self.lock = threading.RLock()
++        self.intent = read(self.path,{})
++        self.requests = set()
++        self.bound = None
++
++    def owned(self,process,command):
++        args = process.cmdline()
++        return process.is_running() and Path(process.cwd()).resolve() == self.root and (
++            len(args) >= 4 and args[-3:] == ['-m','runtime.service',command])
++
++    def target(self):
++        record = read(self.work/'service.json',{})
++        if record.get('state') == 'stopped': raise ControlError('Service is stopped')
++        pid = int(record['pid'])
++        if int((self.work/'service.lock').read_text()) != pid:
++            raise ControlError('Writer identity does not match')
++        process = self.process(pid)
++        if not self.owned(process,'run'):
++            raise ControlError('Not the owned paper service')
++        instance = hashlib.sha256(f'{self.root}|{pid}|{process.create_time()}'.encode()).hexdigest()
++        if self.bound is None:
++            self.bound = instance
++        if self.bound != instance:
++            raise ControlError('Process instance changed; controller rebind required')
++        return process,instance
++
++    def status(self):
++        with self.lock:
++            self.intent=read(self.path,self.intent)
++            instance = None
++            try:
++                process,instance = self.target()
++                if self.intent.get('instance') not in (None,instance):
++                    state = 'changed'
++                else:
++                    state = self.intent.get('state','running')
++                    if state in ('pausing','resuming'):
++                        state='error'
++                    if state=='running' and self.paused(process): state='error'
++                    if state=='paused' and (not self.paused(process) or any(not self.paused(p) for p in self.saved_children(process))): state='error'
++                    if (self.work/'STOP').exists() and state!='error': state='stopping'
++            except Exception:
++                state = 'stopped' if self.intent.get('user_intent') == 'stop' else 'unavailable'
++            paused = self.intent.get('paused_seconds',0.)
++            if self.intent.get('paused_at') is not None:
++                paused += max(0,time.time()-self.intent.get('paused_at',time.time()))
++            recoverable=instance is not None and self.intent.get('instance')==instance
++            wants_stop=self.intent.get('user_intent')=='stop'
++            return dict(state=state,instance=instance,token=self.token,scope='whole_service',
++                        paused_seconds=None if state=='error' or self.intent.get('paused_time_uncertain') else paused,can_pause=state=='running' and not wants_stop,
++                        can_resume=(state=='paused' or state=='error' and recoverable) and not wants_stop,
++                        can_stop=state in ('running','paused') or recoverable and state in ('error','stopping'),
++                        error=self.intent.get('error') or ('이전 제어가 완료 전에 중단되었습니다. 재개 또는 중지를 직접 선택하세요.' if state=='error' else None))
++
++    @staticmethod
++    def paused(process):
++        return process.status()=='stopped'
++
++    def persist(self,value):
++        atomic(self.path,value)
++        self.intent=value
++
++    def failed(self,intent,cause,errors=()):
++        message=f'{type(cause).__name__}: {cause}'
++        if errors: message+='; recovery: '+'; '.join(errors)
++        try: self.persist(dict(intent,state='error',error=message,paused_time_uncertain=True))
++        except Exception as error: message+=f'; journal: {error}'
++        raise ControlError(message) from cause
++
++    def descendants(self,process):
++        children=process.children(recursive=True)
++        if any(not self.owned(child,'train-once') for child in children):
++            raise ControlError('Unrecognized descendant; control refused')
++        return children
++
++    def saved_children(self,process):
++        descendants={p.pid for p in process.children(recursive=True)}
++        result=[]
++        for saved in self.intent.get('children',[]):
++            try: child=self.process(saved['pid'])
++            except Exception as error:
++                if isinstance(error,(KeyError,ProcessLookupError)) or type(error).__name__=='NoSuchProcess': continue
++                raise
++            if not child.is_running(): continue
++            if child.create_time()!=saved['created'] or child.pid not in descendants or not self.owned(child,'train-once'):
++                raise ControlError('Paused child instance changed')
++            result.append(child)
++        return result
++
++    @contextmanager
++    def command_lock(self):
++        path=self.path.with_suffix('.command.lock')
++        stream=path.open('a+b',buffering=0)
++        locked=False
++        try:
++            if path.stat().st_size==0: stream.write(b'0')
++            stream.seek(0)
++            try:
++                if os.name=='nt':
++                    import msvcrt
++                    msvcrt.locking(stream.fileno(),msvcrt.LK_NBLCK,1)
++                else:
++                    import fcntl
++                    fcntl.flock(stream.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
++                locked=True
++            except OSError:
++                raise ControlError('Another control action owns the kernel command lock')
++            yield
++        finally:
++            try:
++                if locked:
++                    stream.seek(0)
++                    if os.name=='nt': msvcrt.locking(stream.fileno(),msvcrt.LK_UNLCK,1)
++                    else: fcntl.flock(stream.fileno(),fcntl.LOCK_UN)
++            finally: stream.close()
++
++    def command(self,action,**arguments):
++        with self.lock,self.command_lock():
++            return self._command(action,**arguments)
++
++    def _command(self,action,*,instance,token,request_id,confirm=False):
++        with self.lock:
++            if not isinstance(token,str) or not secrets.compare_digest(token,self.token):
++                raise ControlError('Invalid command token')
++            if not isinstance(request_id,str) or not 8 <= len(request_id) <= 100:
++                raise ControlError('Invalid request identifier')
++            if request_id in self.requests: raise ControlError('Duplicate command')
++            status = self.status()
++            if instance != status['instance'] or instance is None:
++                raise ControlError('Wrong process instance')
++            if action not in ('pause','resume','stop') or not status['can_'+action]:
++                raise ControlError('Action not available for current state')
++            if action == 'stop' and confirm is not True:
++                raise ControlError('Explicit stop confirmation required')
++            process,identity = self.target()
++            self.requests.add(request_id)
++            if len(self.requests)>10000:
++                raise ControlError('Command limit reached; controller restart required')
++            if action == 'pause':
++                children=self.descendants(process)
++                if any(self.paused(p) for p in [process,*children]):
++                    raise ControlError('A target was already suspended outside this action')
++                intent=dict(state='pausing',instance=identity,user_intent='pause',paused_at=time.time(),
++                            paused_seconds=self.intent.get('paused_seconds',0.),
++                            children=[{'pid':p.pid,'created':p.create_time()} for p in children])
++                self.persist(intent)
++                suspended = []
++                try:
++                    process.suspend()
++                    suspended.append(process)
++                    children=self.descendants(process)
++                    intent['children']=[{'pid':p.pid,'created':p.create_time()} for p in children]
++                    self.persist(intent)
++                    for child in children:
++                        if self.paused(child): raise ControlError('Child was suspended externally')
++                        child.suspend()
++                        suspended.append(child)
++                    self.persist(dict(intent,state='paused'))
++                except Exception as cause:
++                    errors=[]
++                    for item in reversed(suspended):
++                        try:
++                            if self.paused(item): item.resume()
++                        except Exception as error: errors.append(f'{item.pid}: {error}')
++                    self.failed(intent,cause,errors)
++            else:
++                children=self.saved_children(process)
++                intent=dict(self.intent,state='resuming' if action=='resume' else 'stopping',
++                            instance=identity,user_intent='run' if action=='resume' else 'stop',error=None)
++                self.persist(intent)
++                if action == 'stop':
++                    try:
++                        if not (self.work/'STOP').exists():
++                            with (self.work/'STOP').open('x',encoding='utf-8') as stream:
++                                stream.write(json.dumps(dict(instance=identity,requested_at=time.time())))
++                                stream.flush(); os.fsync(stream.fileno())
++                    except Exception as error: self.failed(intent,error)
++                    errors=[]
++                    for target in [*reversed(children),process]:
++                        try:
++                            if self.paused(target): target.resume()
++                        except Exception as error: errors.append(f'{target.pid}: {error}')
++                    if errors: self.failed(intent,ControlError('Stop wake-up incomplete'),errors)
++                else:
++                    resumed=[]
++                    try:
++                        for target in [*reversed(children),process]:
++                            if self.paused(target):
++                                target.resume(); resumed.append(target)
++                        self.persist(dict(intent,state='running',paused_seconds=status['paused_seconds'] if isinstance(status['paused_seconds'],(int,float)) else self.intent.get('paused_seconds',0.),paused_at=None))
++                    except Exception as cause:
++                        errors=[]
++                        for target in reversed(resumed):
++                            try: target.suspend()
++                            except Exception as error: errors.append(f'{target.pid}: {error}')
++                        self.failed(intent,cause,errors)
++            return self.status()
+--- /dev/null
++++ b/13차/docs/comparison.md
+@@ -0,0 +1,102 @@
++# 12차 원본과 13차 게이트웨이 비교
++
++| 범위 | 보존 | 추가 |
++|---|---|---|
++| 연구 | 12차 작업자·입력·평가 정책 | 성능 변경 없음 |
++| 화면 | 기존 글꼴·테마·차트 | 운영 줄 |
++| 안전 경계 | 기존 사용자 정지·STOP 의도 | 대상 결합 제어·별도 복구 도구 |
++
++[첫 화면](../README.md) · [상세](details.md) · [English](../en/docs/comparison.md)
++
++<a id="reading-level-1"></a>
++## LEVEL 1 - Beginner
++
++| 항목 | 12차 원본 | 13차 추가 |
++|---|---|---|
++| 화면 | 자산·학습·자료·거래 화면 | 같은 화면에 운영 줄 추가 |
++| 주소 | 읽기 전용 8765 | 같은 주소 게이트웨이 적용 완료 |
++| 멈춤 | 기존 서비스·STOP 동작 | 전체 일시정지·동일 프로세스 재개·중지 확인 |
++
++모델을 더 강하게 만든 차수가 아닙니다. 수집·학습·모의판단 전체가 멈추며 보유 자산을 팔지 않습니다. 종료 뒤 재시작 기능은 없습니다.
++
++[같은 수준 설명](reading-levels.md#reading-level-1) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-1) · [English](../en/docs/comparison.md#reading-level-1)
++
++<a id="reading-level-2"></a>
++## LEVEL 2 - Explorer
++
++| 흐름 | 12차 소유 | 13차 연결 |
++|---|---|---|
++| 시세·연구·계좌 | 원래 작업자가 수행 | 상태 읽기, 작업자는 그대로 |
++| 글꼴·테마·차트 | 기존 정적 자산과 실측 Three.js | 읽기 제공·오버레이 주입, 코드 복제 없음 |
++| 수집량 | 초기 목표 30,000행, 이후 누적 | 목표 기여량과 실제 총량 분리 표시 |
++| 학습 대기 | 새 holdout 필요 | 대기 이유 표시, 가짜 ETA 없음 |
++
++현재 관측 총량은 30,705행으로 초기 목표보다 많습니다. 50GB 완료나 모델 성능 향상을 뜻하지 않습니다.
++
++[같은 수준 설명](reading-levels.md#reading-level-2) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-2) · [English](../en/docs/comparison.md#reading-level-2)
++
++<a id="reading-level-3"></a>
++## LEVEL 3 - Practitioner
++
++| 운영 | 12차 기반 | 13차 사용 계약 |
++|---|---|---|
++| 조회 | 저장 상태·기존 화면 | 운영 API 응답 후 1초 비중복 예약 |
++| 제어 | 서비스와 학습 자식 | 확인된 인스턴스만 제어, 실패·오래된 응답이면 잠금 |
++| 중지 | STOP을 읽는 서비스 | 전체 범위 모달·명시 확인, 자동 재전송 없음 |
++| 복구 | 기존 모델·가중치 | 별도 도구 staged, 현재 가중치 복원 주장 없음 |
++
++실제 전환은 읽기 전용 8765 서버만 교체했습니다. 연구 프로세스·생성 시각·12차 runtime/server SHA가 그대로이며 연구 코드·입력·정지 의도를 보존했습니다.
++
++[같은 수준 설명](reading-levels.md#reading-level-3) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-3) · [English](../en/docs/comparison.md#reading-level-3)
++
++<a id="reading-level-4"></a>
++## LEVEL 4 - Advanced
++
++| 설계 | 보존 경계 | 새 처리 |
++|---|---|---|
++| 자산 제공 | 12차 web을 정본으로 유지 | HTML 응답에 추가 CSS/JS만 연결 |
++| 상태 | 연구 revision=12 유지 | dashboard_revision=13과 운영 상태 분리 |
++| 인스턴스 | 원래 작업 위치·명령·writer | 생성 시각·자식 확인·요청 제약, F1~F8 재검사 PASS |
++| 복구 | 12차 학습 import 변경 없음 | 완료 fit·단계 지문 및 해시 검사 |
++
++사용자 pause/stop을 자동 해제하지 않고 같은 프로세스 resume만 제공합니다. 중간 부스팅 복원·자동 재시작·강제 청산은 추가하지 않았습니다.
++
++[같은 수준 설명](reading-levels.md#reading-level-4) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-4) · [English](../en/docs/comparison.md#reading-level-4)
++
++<a id="reading-level-5"></a>
++## LEVEL 5 - Expert
++
++| 증거 | 12차 연구와의 관계 | 13차 결론 |
++|---|---|---|
++| Python 최종 30/30·Node 14/14 통과 기록 | 기존 전략 수익 재측정 아님 | 당시 기능 검사, 후속 수정 검토와 별도 |
++| 실제 더미 제어 | 연구 작업자 대신 별도 프로세스 | pause/resume/stop·정지 의도 유지 확인 |
++| 실제 GPU probe | 합성 자료, 시장 holdout 평가 아님 | 완료 fit 저장·종료 후 새 프로세스 신규 0·재사용 1·예측 일치 |
++| 배포·승인 | 원본 연구는 그대로 | 게이트웨이 적용·F1~F8 재검사 PASS, 검증 범위는 한정 |
++
++두 차수의 수익률·정확도를 새로 순위 매기지 않습니다. 기존 가중치에 체크포인트 복구 계약을 소급하지 않습니다.
++
++[같은 수준 설명](reading-levels.md#reading-level-5) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-5) · [English](../en/docs/comparison.md#reading-level-5)
++
++## 추가·수정·삭제
++
++| 구분 | 자료 | 범위 |
++|---|---|---|
++| 추가 | `controls.py`, `gateway.py`, `checkpoints.py` | 제어·화면 제공·별도 완료 fit 재사용 |
++| 추가 | `switch_dashboard.py`, `web/operations.js`, `web/operations.css` | 제한된 서버 교체 설계·운영 오버레이 |
++| 추가 | `tests/`, `web/operations.test.cjs` | 단위·더미 실프로세스·별도 GPU 시험 |
++| 추가 | 13차 한·영 README와 각 언어 문서 3개 | 상태·비교·완전한 다섯 읽기 수준 |
++| 원본 수정 | 오버레이 설계상 필요 없음 | 12차 자산을 읽으며 원본 코드 복제 없음 |
++| 원본 삭제 | 없음 | 연구·입력·모델·계좌·STOP 보존 |
++
++이 문서는 구성·동작 비교이며 불변 바이트 전체 diff나 릴리스 manifest를 대신하지 않습니다. 새 논문·PDF는 없습니다. 공개 문서에는 원시 자료·가중치·개인 경로·실제 PID를 넣지 않습니다. 문서 편집은 서버 전환·제어·커밋·게시를 수행하지 않습니다.
++
++## 초기 검토와 최종 확인
++
++초기 F1~F8은 수정 뒤 독립 재검사에서 모두 PASS했습니다. F3의 알 수 없는 일시정지 시간은 `None`으로 처리하도록 수정하고 다시 확인했습니다. 이는 해당 검토 항목의 통과이며 전체 무오류·100% 안전 보장은 아닙니다.
++
++
++## 실제 확인 범위
++
++2026-12-03 07:37 KST 실제 IAB 탭 1에서 제어 상태 `running`·`errors=[]`, 모의판단 주기 950 → 955와 누적 30,705행을 확인했습니다. 연구 PID·생성 시각 및 12차 runtime/server 전체 SHA는 교체 전후 동일했습니다. 실제 다크·라이트 PC 화면을 확인하고 중지 모달은 열었다가 취소했습니다. 실서비스 pause/stop은 보내지 않았으며 실제 제어 동작은 별도 카운터 fixture에서만 시험했습니다. 반응형 CSS 구조는 확인했지만 새 좁은 화면의 브라우저 렌더는 검증하지 않았습니다.
++
++최종 Python 30/30·Node 14/14가 통과했습니다. Node 13/13은 이전 통과 기록이며, 작은 양의 관측 속도를 0으로 반올림하지 않는 표시와 소수점 한 자리 진행률 검사를 RED → GREEN으로 추가했습니다. 백엔드 재시작 없이 실제 8765 화면 새로고침으로 갱신 JS 제공을 확인했습니다.
+--- /dev/null
++++ b/13차/docs/details.md
+@@ -0,0 +1,128 @@
++# 13차 상세
++
++| 구성 | 실제 역할 | 하지 않는 일 |
++|---|---|---|
++| `gateway.py` | 12차 상태와 정적 화면을 읽고 운영 API·오버레이 제공 | 연구 작업자 시작·모델 변경·원본 자산 복제 |
++| `controls.py` | 대상 인스턴스 확인, 제어 의도 저장, pause/resume/stop | 임의 PID 제어·자동 재개·종료 뒤 재시작 |
++| `checkpoints.py` | 완료 fit·단계 산출물의 조건과 해시 검증 | 실행 중인 12차 연결·미완료 부스팅 복원 |
++| `web/operations.js`, `operations.css` | 운영 줄·진행 바·시간·중지 모달 추가 | 기존 차트·글꼴·테마 전면 교체 |
++| `switch_dashboard.py` | 확인된 기존 읽기 전용 8765 서버만 교체 완료 | 이번 문서 작업에서 실행·배포하지 않음 |
++
++[첫 화면](../README.md) · [English](../en/docs/details.md)  
++[LEVEL 1](reading-levels.md#reading-level-1) · [LEVEL 2](reading-levels.md#reading-level-2) · [LEVEL 3](reading-levels.md#reading-level-3) · [LEVEL 4](reading-levels.md#reading-level-4) · [LEVEL 5](reading-levels.md#reading-level-5)
++
++## 상태와 시간
++
++| 표시 | 계산·조건 | 제한 |
++|---|---|---|
++| 학습 진행 | 완료 후보 / 전체 후보 | 부스팅 라운드 비율이 아님 |
++| 수집 진행 | `goal_rows / target_rows`, 별도로 총 `rows` | 초기 준비율이지 무기한 수집 완료율이 아님 |
++| ETA | 유한 작업, 같은 run의 증가 관측 최소 3개, 양의 속도 중앙값 | 대기·중지·오류·초기 목표 달성 뒤에는 미확정 |
++| 예상 종료 | 관측 속도로 추정, KST·Asia/Seoul 표시 | 확정 약속 아님 |
++| 용량 | 현재 자료 파일 크기 합, MB/GB/TB 표시 | 목표 용량·학습 지식량이 아님 |
++| 일시정지 시간 | 저장한 누적 시간과 현재 정지 구간 | 재개 후 정지 전 속도 표본을 이어 쓰지 않음 |
++
++수집 기록 시각 2026-12-03 07:37 KST의 상태 자료는 누적 30,705행, 초기 기여 30,000 / 30,000행이었습니다. 수집은 계속되며 학습은 새 holdout(후보 선택에 쓰지 않은 평가 구간) 표본을 기다립니다. 그 기다림의 종료 시각을 만들지 않습니다.
++
++운영 조회는 응답 종료 후 1초 뒤 다음 요청을 예약합니다. 진행 중 조회는 겹치지 않으며 조회·제어 요청은 8초에 시간 초과 처리합니다. 운영 응답이 10초 넘게 오래되거나 조회가 실패하면 제어를 잠그고 ETA를 미확정으로 표시합니다. 서버의 작업 관측 신선도 기준 30초와 화면의 운영 응답 기준 10초는 서로 다른 기준입니다.
++
++## 제어 계약
++
++| 동작 | 적용 범위 | 사용자에게 필요한 구분 |
++|---|---|---|
++| 일시정지 | 수집·학습·모의판단 전체 서비스와 확인된 학습 자식 | 학습만 멈추고 계좌 판단은 계속하는 기능 아님 |
++| 재개 | 일시정지한 동일 프로세스 인스턴스 | 종료한 서비스 새 기동과 다름 |
++| 중지 | 명시 확인 후 STOP 의도 저장, 서비스 종료 요청 | 즉시 종료 보장·자산 강제 청산 아님 |
++| 상태 변화·불확실 응답 | 최신 상태 재조회, 제어 제한 | 자동 재전송·사용자 의도 자동 해제 없음 |
++
++컨트롤러는 작업 위치·명령·writer 잠금과 생성 시각을 바탕으로 대상을 묶고, 확인되지 않은 자식이나 변경된 인스턴스에는 명령을 거부하도록 구현합니다. 정확한 loopback Host/Origin, 토큰, 인스턴스, 요청 ID와 중지 확인을 검사합니다. PID 보호를 포함한 F1~F8 지정 검토는 수정 후 독립 재검사를 통과했으며 모든 상황의 안전을 보장하지 않습니다. 사용자 중지는 자동 재개로 덮지 않습니다. 일시정지 중에도 시장 가격은 변하며 위험 판단과 가상 청산도 멈춥니다.
++
++## 복구와 검사
++
++| 근거 | 확인된 결과 | 넘지 못한 범위 |
++|---|---|---|
++| 기록된 Python 검사 | 최종 30 / 30, 종료 0 | 후속 수정 전체 승인이나 장기 운영 증거 아님 |
++| 기록된 Node 검사 | 최종 14 / 14, 종료 0 | 모의 DOM, 실제 브라우저·배포 증거 아님 |
++| 별도 실제 더미 프로세스 | 정지 중 카운터 불변, 재개 후 증가, 중지 후 종료 0 | 실제 연구 작업자에 제어 명령을 보낸 시험 아님 |
++| 일시정지 저장 | 컨트롤러를 다시 만들어도 paused 유지 | 종료한 연구 프로세스 복원 아님 |
++| 실제 GPU 별도 시험 | 완료 학습 저장 → `os._exit(17)` 요청·실제 Windows 비정상 종료 -1073740791 → 새 프로세스 신규 fit 0·재사용 1·예측 일치 | 합성 입력의 직렬화 검증, 시장 예측 정확도 아님 |
++
++기록된 검사 명령은 13차 루트 기준 `python -B -X utf8 -m unittest discover -s tests -p 'test_*.py' -v`와 `node --test web/operations.test.cjs`입니다. 문서 편집 중 재실행한 결과로 표시하지 않습니다. 최종 전달된 결과는 Python 30/30·Node 14/14, 각각 종료 0이며 문서 담당자의 재실행 증거와 구분합니다.
++
++복구 도구는 입력 배열의 형태·자료형·해시, 구간, 설정, seed, 전처리, 코드, Python·XGBoost·GPU 환경을 묶습니다. 완료 모델 UBJ와 전처리, 단계 산출물 해시를 저장하고 완료 기록과 포인터를 원자 갱신합니다. 조건 변경은 별도 결과로 구분하고 손상·불완전 기록은 거부합니다. 완료된 fit만 재사용하며 진행 중 부스팅은 복원하지 않습니다. 현재 게이트웨이는 checkpoint를 `staged`로 표시하고 실제 12차 신규·재사용 횟수는 미확인으로 둡니다.
++
++## 초기 검토 이력과 해결
++
++| 초기 항목 | 발견한 문제 | 최종 확인 |
++|---|---|---|
++| F1 | 재개 완료 전 running 저장 | 수정 후 독립 재검사 PASS |
++| F2 | 롤백 중 오류로 남은 대상 복구 생략 | 수정 후 독립 재검사 PASS |
++| F3 | 정지 의도 저장 전 중단·잔류 명령 잠금 | 수정 후 독립 재검사 PASS; 알 수 없는 정지 시간 `None` 처리도 재확인 |
++| F4 | STOP과 제어 의도 저장의 부분 실패 | 수정 후 독립 재검사 PASS |
++| F5 | 빈 단계 지문으로 재사용 허용 | 수정 후 독립 재검사 PASS |
++| F6 | 지문 계산 뒤 가변 입력 변경 | 수정 후 독립 재검사 PASS |
++| F7 | 교체 시작 실패의 롤백 누락 | 수정 후 독립 재검사 PASS |
++| F8 | 준비 응답과 새 서버 소유권 결합 부족 | 수정 후 독립 재검사 PASS |
++
++초기에는 이 여덟 항목 때문에 적용을 보류했습니다. 수정 후 독립 검증은 모두 PASS이며 현재 미해결 FAIL로 표시하지 않습니다. 최초 Python 15개 → 후속 18개 → 최종 30개, Node 이전 13개 → 최종 14개 통과를 구분해 보존합니다. 중간 ETA 검사 실패 후 수정·재검사 통과 이력도 최종 성공으로 덮어 지우지 않습니다. 이는 지정 사례의 확인이지 전체 무오류·100% 보장이 아닙니다.
++
++최종 Python 30/30·Node 14/14가 통과했습니다. Node 13/13은 이전 통과 기록이며, 작은 양의 관측 속도를 0으로 반올림하지 않는 표시와 소수점 한 자리 진행률 검사를 RED → GREEN으로 추가했습니다. 백엔드 재시작 없이 실제 8765 화면 새로고침으로 갱신 JS 제공을 확인했습니다.
++
++## GPU 저장·복원 이력
++
++| 단계 | 실제 결과 | 해석 |
++|---|---|---|
++| 이전 교차 환경 시도 | DLL 경로 등 환경 지문 변경으로 이전 캐시 미선택; 옛 probe가 새 합성 fit을 수행한 뒤 단계 산출물 없음으로 실패 | 조건 불일치 시 캐시 거부는 정상이나, 복원만 의도한 경로가 학습한 것은 별도 실패 |
++| 최종 코드 저장 | 완료 GPU fit·전처리·단계 산출물 저장, 신규 fit 1 | 저장 완료와 프로세스 종료 결과는 별개 |
++| 의도적 종료 | `os._exit(17)`을 요청했으나 실제 Windows 비정상 종료 코드는 -1073740791 | 정상 종료 17 또는 깔끔한 종료 PASS로 기록하지 않음 |
++| 같은 13차 환경의 새 프로세스 | 복원 전용 실행 종료 0, 신규 fit 0·재사용 1·`prediction_match=true` | 합성 입력의 저장·복원 일치; 시장 정확도 아님 |
++| 복원 전용 보호 | `reuse_only`가 일치하는 완료 기록이 없으면 모델 생성 전에 거부 | 복원 실패를 새 학습으로 바꾸지 않음 |
++
++엄격한 복원에는 입력·구간·설정·seed·전처리·코드와 DLL 경로를 포함한 런타임 지문의 일치, 완료 모델·단계 기록 및 해시 검사가 필요합니다. 환경이 다르면 이전 캐시를 복원했다고 주장하지 않습니다. 실패 이력은 보존하며 현재 12차 가중치에 새 계약을 소급하지 않습니다.
++
++## 실제 적용과 남은 범위
++
++기존 주소 8765에 게이트웨이를 실제 적용했으며 교체 대상은 기존 읽기 전용 서버뿐이었습니다. 기존 소스·입력·STOP·장부·모델은 초기화하지 않았고 연구 작업자는 12차에 그대로 남았습니다.
++
++2026-12-03 07:37 KST 실제 IAB 탭 1에서 제어 상태 `running`·`errors=[]`, 모의판단 주기 950 → 955와 누적 30,705행을 확인했습니다. 연구 PID·생성 시각 및 12차 runtime/server 전체 SHA는 교체 전후 동일했습니다. 실제 다크·라이트 PC 화면을 확인하고 중지 모달은 열었다가 취소했습니다. 실서비스 pause/stop은 보내지 않았으며 실제 제어 동작은 별도 카운터 fixture에서만 시험했습니다. 반응형 CSS 구조는 확인했지만 새 좁은 화면의 브라우저 렌더는 검증하지 않았습니다.
++
++현재 체크포인트 도구는 여전히 12차 학습에 연결되지 않았습니다. 종료한 PID의 재시작은 지원하지 않습니다. 이번 적용은 실제 주문이나 새 모델 성능 실험이 아닙니다. 이 문서 담당자는 제공된 최종 적용·독립 검증 사실을 반영했으며 해당 시험·전환을 직접 재실행하지 않았습니다. 원격 게시 완료 주장도 아닙니다.
++
++원시 자료·가중치·계좌·로그·개인 경로·실제 PID·비공개 지침은 공개하지 않습니다. 새 논문이나 PDF는 없습니다.
++
++## 수준별 상세 연결
++
++<a id="reading-level-1"></a>
++### LEVEL 1 - Beginner
++
++화면의 수집량과 남은 시간은 서로 다른 뜻입니다. 전체 일시정지는 계좌 판단까지 멈추지만 자산을 팔지 않습니다.
++
++[완전한 같은 수준 설명](reading-levels.md#reading-level-1) · [같은 수준 비교](comparison.md#reading-level-1)
++
++<a id="reading-level-2"></a>
++### LEVEL 2 - Explorer
++
++12차 상태를 게이트웨이가 읽고 운영 줄이 표시합니다. 복구 도구는 이 실행 경로와 분리되어 있습니다.
++
++[완전한 같은 수준 설명](reading-levels.md#reading-level-2) · [같은 수준 비교](comparison.md#reading-level-2)
++
++<a id="reading-level-3"></a>
++### LEVEL 3 - Practitioner
++
++관측 시각과 제어 대상을 확인한 뒤 사용합니다. 중지 뒤 재시작을 재개 버튼으로 할 수 없습니다.
++
++[완전한 같은 수준 설명](reading-levels.md#reading-level-3) · [같은 수준 비교](comparison.md#reading-level-3)
++
++<a id="reading-level-4"></a>
++### LEVEL 4 - Advanced
++
++표시와 명령의 상태 경쟁, 인스턴스 변경, 오래된 응답은 별도로 다룹니다. 독립 재검사 통과를 검증 범위 밖의 보장으로 확대하지 않습니다.
++
++[완전한 같은 수준 설명](reading-levels.md#reading-level-4) · [같은 수준 비교](comparison.md#reading-level-4)
++
++<a id="reading-level-5"></a>
++### LEVEL 5 - Expert
++
++단위검사·별도 실제 프로세스·합성 GPU 직렬화·배포를 다른 증거로 평가해야 합니다. 완료 fit 재사용을 시장 성능으로 해석하지 않습니다.
++
++[완전한 같은 수준 설명](reading-levels.md#reading-level-5) · [같은 수준 비교](comparison.md#reading-level-5)
+--- /dev/null
++++ b/13차/docs/reading-levels.md
+@@ -0,0 +1,131 @@
++# 13차 읽기 수준
++
++| 수준 | 관점 |
++|---|---|
++| [LEVEL 1 - Beginner](#reading-level-1) | 화면 이해 |
++| [LEVEL 2 - Explorer](#reading-level-2) | 흐름 탐색 |
++| [LEVEL 3 - Practitioner](#reading-level-3) | 사용과 확인 |
++| [LEVEL 4 - Advanced](#reading-level-4) | 구조 검토 |
++| [LEVEL 5 - Expert](#reading-level-5) | 증거 평가 |
++
++같은 운영 변경을 서로 다른 출발점에서 설명합니다.
++
++2026-12-03 07:37 KST 실제 IAB 탭 1에서 제어 상태 `running`·`errors=[]`, 모의판단 주기 950 → 955와 누적 30,705행을 확인했습니다. 연구 PID·생성 시각 및 12차 runtime/server 전체 SHA는 교체 전후 동일했습니다. 실제 다크·라이트 PC 화면을 확인하고 중지 모달은 열었다가 취소했습니다. 실서비스 pause/stop은 보내지 않았으며 실제 제어 동작은 별도 카운터 fixture에서만 시험했습니다. 반응형 CSS 구조는 확인했지만 새 좁은 화면의 브라우저 렌더는 검증하지 않았습니다.
++
++최종 Python 30/30·Node 14/14가 통과했습니다. Node 13/13은 이전 통과 기록이며, 작은 양의 관측 속도를 0으로 반올림하지 않는 표시와 소수점 한 자리 진행률 검사를 RED → GREEN으로 추가했습니다. 백엔드 재시작 없이 실제 8765 화면 새로고침으로 갱신 JS 제공을 확인했습니다.
++
++<a id="reading-level-1"></a>
++## LEVEL 1 - Beginner
++
++| 대상 | 화면에서 알 수 있는 것 | 주의 |
++|---|---|---|
++| 자산·시세 | BTC·SOL·ETH·XRP·DOGE의 기존 모의계좌 화면 | 실제 돈의 주문 화면 아님 |
++| 수집 | 처음 준비할 30,000행과 계속 늘어나는 총량 | 관측 자료 30,705행, 50GB 완료 아님 |
++| 학습 | 끝난 후보 수와 새 평가 자료 대기 | 0 / 4는 고장이나 0% 정확도를 뜻하지 않음 |
++| 남은 시간 | 근거가 있을 때만 예상 시간·KST 종료 시각 | 대기는 미확정, 수익·정확도 보장 없음 |
++| 일시정지 | 수집·학습·모의판단 전체 멈춤 | 보유 자산을 강제로 팔지 않음 |
++| 재개·중지 | 같은 작업을 다시 움직이거나 종료 요청 | 종료 뒤 새로 시작하는 기능 없음 |
++
++13차는 기존 12차 화면 위에 붙는 운영 표시입니다. 게이트웨이는 화면과 상태를 이어 주는 작은 서버이며 기존 주소 8765를 유지하도록 만들었습니다. 글꼴·밝은/어두운 테마·실제 자료로 그리는 Three.js 차트는 그대로 읽습니다. 기존 읽기 전용 서버만 교체해 같은 8765에 실제 적용했습니다.
++
++화면은 앞선 조회가 끝나고 1초 뒤 다시 읽습니다. 오래되거나 읽지 못한 상태에서는 버튼을 잠그고 시간을 미확정으로 표시합니다. 중지 창은 수집과 계좌 판단까지 함께 멈춘다고 확인받습니다. 일시정지 동안 가격이 바뀌어도 모의 위험 판단은 진행되지 않습니다. 사용자 정지·중지는 자동으로 풀지 않습니다.
++
++체크포인트는 완료한 학습 결과를 저장해 다시 읽는 도구입니다. 별도 더미 작업의 정지·재개·중지와 정지 상태 저장을 시험했고, 별도 실제 GPU에서 저장 뒤 강제 종료하고 새 작업에서 신규 학습 0회·재사용 1회·예측 일치를 확인했습니다. 합성 숫자로 한 저장 시험이므로 시장을 잘 맞힌다는 뜻이 아닙니다. 현재 12차에는 연결하지 않았고 기존 가중치 복원도 확인하지 않았습니다.
++
++기록된 Python 30/30·Node 14/14 통과는 기능 시험입니다. 초기 재개·중지 실패 경로는 수정 뒤 F1~F8 독립 재검사를 통과했습니다. 실제 적용과 PC 화면을 확인했지만 모든 상황의 안전을 보장하지 않습니다. 원시 자료·가중치·계좌·개인 경로·실제 PID는 공개하지 않습니다. 새 논문·PDF도 없습니다.
++
++[같은 수준 첫 화면](../README.md#reading-level-1) · [상세](details.md#reading-level-1) · [비교](comparison.md#reading-level-1) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-1) · [English](../en/docs/reading-levels.md#reading-level-1)
++
++<a id="reading-level-2"></a>
++## LEVEL 2 - Explorer
++
++| 흐름 | 입력 → 처리 → 출력 | 경계 |
++|---|---|---|
++| 기존 연구 | 완료 봉 → GPU 후보·미사용 시험 → 모의판단 | 12차 작업자·입력·정책 유지 |
++| 화면 제공 | 12차 정적 자산 → 게이트웨이 주입 → 운영 줄 | 이전 자산 코드를 복제하지 않음 |
++| 관측 | 상태 파일 → 진행·속도·시각 → 1초 비중복 조회 | 수집 주기와 화면 조회 주기는 다름 |
++| 명령 | 버튼 → 대상·토큰·확인 검사 → 전체 서비스 제어 | 조회 자체는 재개 명령을 내지 않음 |
++| 별도 복구 | 완료 모델·전처리·조건 → 저장 → 검증 후 재사용 | 실행 중인 연구에는 미연결 |
++
++초기 30,000행은 5코인 각각 6,000개의 준비 목표입니다. 총량 `rows`와 초기 기여량 `goal_rows`를 구분해 이미 관측한 30,705행을 100% 진행 바와 함께 설명할 수 있습니다. 목표를 달성해도 수집은 끝나지 않습니다. 학습의 0 / 4는 후보 개수이며 부스팅 반복 횟수나 정확도가 아닙니다. 새 holdout은 후보 선택에 쓰지 않은 평가 자료로, 이전 시험을 재활용하지 않고 기다립니다.
++
++ETA는 유한한 분모가 있고 같은 작업에서 증가한 관측이 최소 세 번 있어야 계산합니다. 수집 전체·모의판단처럼 계속되는 활동과 새 자료 대기에는 종료 시각이 없습니다. 화면은 KST, 기간, 자료 크기를 표시하며 기존 글꼴·테마·Three.js 차트를 읽습니다. 오래된 응답·오류는 제어와 ETA에 반영합니다.
++
++일시정지는 세 활동 전체를 멈춥니다. 같은 프로세스 재개만 가능하며 중지는 확인 창을 거쳐 요청합니다. 강제 청산이나 종료 뒤 재시작은 없습니다. 정지 의도를 저장해 컨트롤러가 다시 생성되어도 자동 해제하지 않습니다. 8765 게이트웨이는 실제 활성화했으며 12차 연구 작업자는 유지했습니다.
++
++Python 최종 30/30·Node 14/14 통과 기록, 별도 더미 프로세스 제어·정지 유지 시험, 별도 GPU 완료 fit 저장·종료 후 신규 fit 0·재사용 1·예측 일치가 서로 다른 근거입니다. 마지막은 합성 입력 직렬화 시험이며 시장 정확도가 아닙니다. 기존 12차 가중치 복원·모델 성능 향상·전체 보안 승인은 주장하지 않습니다. 부분 재개·정지 저장·잔류 잠금·교체·복구 입력 일관성의 초기 F1~F8은 수정 후 독립 재검사를 통과했습니다. 검증 범위를 한정하며 공개 문서에 원시 자료·가중치·개인 경로·실제 PID는 넣지 않습니다. 논문·PDF 추가도 없습니다.
++
++[같은 수준 첫 화면](../README.md#reading-level-2) · [상세](details.md#reading-level-2) · [비교](comparison.md#reading-level-2) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-2) · [English](../en/docs/reading-levels.md#reading-level-2)
++
++<a id="reading-level-3"></a>
++## LEVEL 3 - Practitioner
++
++| 순서 | 확인할 항목 | 판단 |
++|---|---|---|
++| 1 | 12차 상태 시각과 게이트웨이 활성화 여부 | 8765 주소가 열린 것만으로 13차 전환을 단정하지 않음 |
++| 2 | 수집 초기 목표 / 총량, 학습 상태 | 30,000행 목표와 관측 누적 30,705행 구분 |
++| 3 | 관측이 신선한지, 버튼이 가능한지 | 조회 실패·10초 초과 응답이면 제어 잠금 |
++| 4 | 일시정지 범위 확인 | 수집·학습·모의판단 모두 멈춤 |
++| 5 | 재개 또는 중지 확인 | 재개는 같은 인스턴스, 중지 뒤 재시작 미지원 |
++| 6 | 불확실 응답 뒤 상태 확인 | 명령 자동 재전송·정지 의도 자동 해제 금지 |
++
++기존 읽기 전용 8765 서버만 교체해 적용했습니다. 연구 프로세스·생성 시각·12차 runtime/server SHA는 그대로입니다. 이번 문서 작업에서는 서버나 연구 작업자를 시작·정지하지 않았고 기존 코드·입력·계좌·STOP을 바꾸지 않습니다.
++
++기존 글꼴과 테마 선택, Three.js 실측 차트는 유지합니다. 운영 조회는 응답 후 1초 뒤 예약하고 8초에 시간 초과 처리합니다. 중지 모달을 열었을 때의 대상이 바뀌면 확인을 막습니다. 재개는 일시정지한 같은 프로세스에만 가능하며, 중지 시 미완료 학습이 손실될 수 있습니다. 강제 매도는 없고 정지 중 위험 판단도 멈춥니다.
++
++새 평가 자료 대기의 0 / 4 후보에는 종료 ETA가 없습니다. 최소 세 번 증가한 관측으로 유한 작업 속도를 얻었을 때만 예상 범위·KST 종료를 읽습니다. 완료 후보 수와 부스팅 라운드, 현재 MB/GB/TB와 50GB 수집 목표를 혼동하지 않습니다.
++
++13차 루트에서 기록된 검사는 `python -B -X utf8 -m unittest discover -s tests -p 'test_*.py' -v` 최종 30개(초기 15개·후속 18개 기록 보존), `node --test web/operations.test.cjs` 최종 14개(이전 13개 통과), 각각 종료 0입니다. 이는 문서 편집자의 재실행이 아닙니다. 더미 프로세스의 pause/resume/stop 및 정지 의도 보존은 별도 시험했습니다. 실제 GPU는 완료 학습 저장 후 `os._exit(17)`을 요청했으나 실제 Windows 비정상 종료 -1073740791이었고, 같은 13차 환경의 새 복원 전용 프로세스 종료 0·신규 fit 0·재사용 1·예측 일치를 확인했습니다. 합성 자료 시험이며 시장 성능이나 현재 12차 복구를 입증하지 않습니다.
++
++체크포인트는 여전히 staged이며 12차에는 연결하지 않았습니다. 재개·롤백·정지 저장·잔류 잠금·서버 교체·복구 입력의 초기 결함은 F1~F8 독립 재검사를 통과했습니다. 실서비스 제어 시험과는 구분합니다. 원시 자료·가중치·장부·토큰·개인 경로·실제 PID는 공개하지 않습니다. 새 논문·PDF와 수익·정확도 보장은 없습니다.
++
++[같은 수준 첫 화면](../README.md#reading-level-3) · [상세](details.md#reading-level-3) · [비교](comparison.md#reading-level-3) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-3) · [English](../en/docs/reading-levels.md#reading-level-3)
++
++<a id="reading-level-4"></a>
++## LEVEL 4 - Advanced
++
++| 경계 | 설계 | 실패 처리·절충 |
++|---|---|---|
++| 원본 자산 | 12차 파일 읽기, 응답 HTML에 operations CSS/JS 추가 | 복제한 UI와 원본의 버전 불일치 회피 |
++| 상태 제공 | 기존 status와 operations API 분리 | 작업자 상태와 화면 버전 구분 |
++| 대상 제어 | 작업 위치·명령·writer 잠금·생성 시각으로 인스턴스 결합 | PID 재사용·자식 확인에 대한 검토 계속 |
++| UI 경쟁 | 세대 번호와 pending 상태, 모달 대상 고정 | 늦은 조회가 명령 결과를 덮지 않게 함 |
++| 저장 | 제어 의도와 완료 체크포인트 원자 갱신 | 저장 성공과 실제 서비스 복구는 다른 사실 |
++
++12차는 수집·학습 감독·모의판단을 같은 서비스 프로세스의 스레드로 실행하고 학습 자식을 만듭니다. 따라서 13차는 가상의 학습 전용 스레드 제어 대신 전체 서비스와 확인된 학습 자식을 대상으로 합니다. pause 후 resume은 같은 인스턴스 전이이며 stop은 확인·STOP 기록·종료 요청입니다. 사용자 의도는 자동으로 취소하지 않습니다. 강제 청산도 재시작도 구현 범위가 아닙니다.
++
++게이트웨이는 loopback Host/Origin과 JSON 필드·크기를 제한하고 토큰·인스턴스·요청 ID를 검사합니다. UI는 조회 실패·오래된 운영 응답·제어 중에 버튼을 막고 자동 명령 재전송을 하지 않습니다. 운영 조회는 완료 후 1초 예약입니다. 기존 글꼴·테마·실측 Three.js 차트는 자산 읽기로 유지합니다. 실제 서버 전환은 읽기 전용 8765 서버만 교체했으며 연구 작업자는 유지했습니다.
++
++수집은 초기 30,000행 기여량과 총량을 분리합니다. 30,705행 관측은 지속 수집 근거이지 50GB 완료 근거가 아닙니다. 학습은 새 holdout 대기로 0 / 4이며 ETA를 만들지 않습니다. 속도 추정은 run 변경·후퇴·비활성 상태에서 표본을 버립니다. 정지 전후를 이어 평균내지 않고, 후보 단위를 부스팅 라운드로 바꾸지 않습니다.
++
++체크포인트 도구는 입력·구간·설정·seed·전처리·코드·런타임 지문과 완료 UBJ/단계 해시를 검증합니다. 완료 fit 이후만 재사용하므로 중간 부스팅 복원보다 단순하지만 미완료 계산은 잃습니다. 별도 GPU 저장·종료·새 프로세스 신규 fit 0·재사용 1·예측 일치는 합성 직렬화 시험입니다. 도구는 staged이며 12차에 연결되지 않았고 기존 가중치에는 이 계약을 소급하지 않습니다.
++
++기록된 Python 30/30·Node 14/14와 별도 더미 제어·정지 보존 시험을 넘어 전체 보안 승인·시장 성능을 주장하지 않습니다. 부분 전이·저장 실패·잔류 잠금·교체 신원·단계 지문·가변 입력에 대한 F1~F8 수정은 독립 재검사를 통과했습니다. F3의 알 수 없는 정지 시간은 `None`으로 보존합니다. 연구 모델과 평가 정책은 그대로이며 수익 보장이 없습니다. 원시 자료·가중치·사적 경로·실제 PID를 공개하지 않고 논문·PDF도 추가하지 않습니다.
++
++[같은 수준 첫 화면](../README.md#reading-level-4) · [상세](details.md#reading-level-4) · [비교](comparison.md#reading-level-4) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-4) · [English](../en/docs/reading-levels.md#reading-level-4)
++
++<a id="reading-level-5"></a>
++## LEVEL 5 - Expert
++
++| 증거 종류 | 프로토콜·값 | 유효한 결론 |
++|---|---|---|
++| Python 기록 | 최종 30 / 30, 종료 0; 제어·HTTP·ETA·복구·실제 더미 프로세스 | 당시 기능 회귀 근거, 후속 수정 승인 아님 |
++| Node 기록 | 최종 14 / 14, 종료 0; 모의 DOM·상태·비중복 조회·모달 | 렌더·접근성 전체 승인·실배포 증거 아님 |
++| 더미 실프로세스 | 카운터 정지 → 재개 증가 → 중지 종료 0; 컨트롤러 재생성 후 paused | 실제 연구 작업자 무제어 상태의 격리 검증 |
++| GPU 저장 | 합성 float32 입력 1,024 × 18, seed 1303, CUDA hist, 트리 16·깊이 3 | 완료 학습·UBJ 저장 확인 |
++| GPU 복원 | 저장 후 `os._exit(17)` 요청·실제 Windows 비정상 종료 -1073740791, 새 프로세스 종료 0, 신규 fit 0·재사용 1 | 앞 8개 예측 절대오차 허용 1e-8 이내 일치 |
++| 상태 관측 | 초기 30,000 / 30,000, 누적 30,705; waiting_new_data 0 / 4 | 계속 수집·새 holdout 대기, 성능 측정 아님 |
++
++GPU probe는 저장된 완료 모델을 다시 읽고 같은 입력의 예측을 비교합니다. 선언된 test 인덱스는 이 직렬화 probe에서 독립 시장 평가로 사용되지 않습니다. 따라서 holdout 정확도·수익률·일반화 검증으로 읽으면 안 됩니다. 저장한 모델·전처리와 단계 산출물은 내용 해시 및 완료 기록·포인터로 확인합니다. 입력 배열·구간·설정·seed·전처리·코드·라이브러리·GPU 환경이 달라지면 같은 fit 재사용으로 인정하지 않습니다.
++
++이 계약은 `checkpoints.py`의 별도 시험 경로에만 적용됩니다. 실행 중인 12차는 이를 import하지 않으며 게이트웨이는 staged와 미확인 카운터를 제공합니다. 기존 12차 가중치는 새 복구 계약의 완료 기록이 아니고 미완료 부스팅도 복원하지 않습니다. 모델·학습 입력·평가 규칙을 바꾼 성능 결과는 없습니다. 수익·100% 정확도·손실 상한을 보장하지 않습니다.
++
++운영 API는 실제 관측과 후보/행 단위를 사용합니다. 유한 작업의 증가 표본 최소 세 개로 속도 중앙값과 범위를 구하지만 대기·지속 수집·모의판단에는 종료 ETA가 없습니다. 서버 작업 시각 30초 기준과 UI 응답 10초 기준을 구분합니다. UI는 응답 후 1초 예약·8초 요청 상한·세대 번호로 비중복과 늦은 응답을 처리합니다. 기존 글꼴·테마·Three.js 차트는 그대로 제공하는 설계입니다.
++
++인스턴스 검증·명령 제약·정지 의도 보존과 PID 보호의 지정 검토 항목은 F1~F8 수정 후 독립 재검사를 통과했습니다. 전체 pause는 수집·학습·모의판단 및 확인된 학습 자식을 포함하고, resume은 같은 프로세스만 대상으로 합니다. stop은 강제 청산이 아니며 종료 뒤 restart는 지원하지 않습니다. 자동 감시가 사용자 정지를 덮어쓰지 않습니다. 실제 활성화는 기존 읽기 전용 8765 서버만 교체했고 12차 연구 작업자는 유지했으며, 프로세스 생성 시각과 runtime/server SHA도 변하지 않았습니다.
++
++초기 F1~F8은 수정 뒤 독립 재검사에서 모두 PASS했습니다. F3의 알 수 없는 일시정지 시간은 `None`으로 처리하도록 수정하고 다시 확인했습니다. 이는 해당 검토 항목의 통과이며 전체 무오류·100% 안전 보장은 아닙니다.
++
++공개 자료는 코드 역할·집계 검사·제한만 포함합니다. 원시 자료·가중치·계좌·로그·토큰·사적 경로·실제 PID는 제외하므로 공개 문서만으로 실행 환경 전체 재현을 주장하지 않습니다. 새 논문·PDF는 없습니다.
++
++[같은 수준 첫 화면](../README.md#reading-level-5) · [상세](details.md#reading-level-5) · [비교](comparison.md#reading-level-5) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-5) · [English](../en/docs/reading-levels.md#reading-level-5)
+--- /dev/null
++++ b/13차/en/README.md
+@@ -0,0 +1,54 @@
++# Upbit 5-Coin Project · Revision 13
++
++| Area | Change | Current boundary |
++|---|---|---|
++| Operations UI | Progress, timing and controls at the existing `http://127.0.0.1:8765/` address | Applied at existing 8765; actual PC rendering verified |
++| Research | Keep revision 12 collection, GPU research and spot-paper decisions | No model, input, evaluation-policy or performance change |
++| Controls | Whole-service pause, same-process resume and confirmed stop | All three activities pause; no forced liquidation |
++| Recovery | Save a completed GPU fit and restore it in a new process | Isolated utility staged; not wired into running revision 12 |
++| Review | Recorded Python 30/30 and Node 14/14 checks passed | F1–F8 independent rechecks PASS; not an overall guarantee |
++
++This revision adds an **operations layer**, not a replacement research system. It retains the BTC, SOL, ETH, XRP and DOGE public-market feed and paper account; it submits no real orders. It promises neither a strongest model nor 100% accuracy, profits or a loss ceiling.
++
++[한국어](../README.md) · [Details](docs/details.md) · [Revision 12 comparison](docs/comparison.md)
++
++## Verified Application
++
++At 07:37 KST on December 3, 2026, actual IAB tab 1 verified control state `running`, `errors=[]`, paper cycles 950 → 955 and 30,705 accumulated rows. Research PID and creation time, plus all revision 12 runtime/server SHA digests, were unchanged across replacement. Actual dark/light PC screenshots were inspected. The stop dialog was opened and cancelled; no live pause/stop was sent. Actual actuation was tested only on a separate counter fixture. Responsive CSS structure was checked, but new narrow-viewport browser rendering was not verified.
++
++Final Python 30/30 and Node 14/14 passed. Node 13/13 remains the earlier passing record. A RED → GREEN display check was added for small positive observed rates not rounding to zero and one-decimal percentages. Reloading actual 8765 served the updated JS without a backend restart.
++
++## Reading Levels
++
++| Level | Focus | Same-level comparison |
++|---|---|---|
++| <a id="reading-level-1"></a>[LEVEL 1 - Beginner](docs/reading-levels.md#reading-level-1) | What the display and pause mean | [Comparison](docs/comparison.md#reading-level-1) |
++| <a id="reading-level-2"></a>[LEVEL 2 - Explorer](docs/reading-levels.md#reading-level-2) | How data, display and controls connect | [Comparison](docs/comparison.md#reading-level-2) |
++| <a id="reading-level-3"></a>[LEVEL 3 - Practitioner](docs/reading-levels.md#reading-level-3) | Checking state and using controls | [Comparison](docs/comparison.md#reading-level-3) |
++| <a id="reading-level-4"></a>[LEVEL 4 - Advanced](docs/reading-levels.md#reading-level-4) | Modules, transitions and failures | [Comparison](docs/comparison.md#reading-level-4) |
++| <a id="reading-level-5"></a>[LEVEL 5 - Expert](docs/reading-levels.md#reading-level-5) | Tests, recovery conditions and evidence limits | [Comparison](docs/comparison.md#reading-level-5) |
++
++<details>
++<summary>Collection, tests and remaining limits</summary>
++
++| Evidence | Observation | Interpretation |
++|---|---|---|
++| Collection | The record observed at 07:37 KST on December 3, 2026 contained 30,705 accumulated rows against a 30,000-row initial goal | Collection continues after the goal; not a completed 50GB archive |
++| Training | Waiting for new evaluation data, 0 / 4 candidates complete | Previous holdout is not reused; no fixed waiting ETA |
++| Separate dummy process | Counter stopped while paused, advanced after resume and exited on stop | Persisted pause survived controller reconstruction |
++| Separate real GPU probe | Completed fit saved, then requested `os._exit(17)` (actual Windows exit -1073740791); a new restore-only process in the same revision 13 environment reported 0 new fits, 1 reused fit and matching predictions | Synthetic serialization test, not market accuracy |
++| Existing design | Fonts, light/dark themes and the real-data Three.js chart retained | Operations polling schedules the next request one second after completion |
++| Public scope | Component roles, aggregate results and limitations | No raw data, weights, account, token, private path or actual PID |
++
++User pause and stop are never automatically overridden. Restart after process exit is unsupported. Existing revision 12 weights are not claimed to have been restored by the new checkpoint utility. The specified review cases, including backend PID protection, passed independent rechecks. Initial findings F1–F8 all passed independent rechecks after fixes. The additional F3 case now preserves unknown paused time as `None` and was rechecked. These results cover the reviewed cases, not a guarantee of complete correctness or 100% safety.
++
++</details>
++
++## Revisions and Materials
++
++| Revision | Role | Materials |
++|---|---|---|
++| [12](../../12차/) | Original research worker and dashboard assets | [Existing explanation, Korean](../../12차/docs/12차_설명.md) |
++| [13](../) | Read original assets; add gateway and isolated checkpoint utility | [Details](docs/details.md) · [Changes](docs/comparison.md) |
++
++This operations change introduces no new research paper or PDF. Only the verified read-only 8765 server was replaced; the research worker and existing code and inputs were preserved.
+--- /dev/null
++++ b/13차/en/docs/comparison.md
+@@ -0,0 +1,102 @@
++# Revision 12 Source and Revision 13 Gateway
++
++| Scope | Retained | Added |
++|---|---|---|
++| Research | Revision 12 worker, inputs and evaluation policy | No performance change |
++| UI | Original fonts, themes and chart | Operations strip |
++| Safety boundary | Existing user pause/STOP intent | Instance-bound controls and isolated recovery utility |
++
++[Overview](../README.md) · [Details](details.md) · [한국어](../../docs/comparison.md)
++
++<a id="reading-level-1"></a>
++## LEVEL 1 - Beginner
++
++| Item | Revision 12 source | Revision 13 addition |
++|---|---|---|
++| Screen | Assets, training, data and trades | Operations strip on the same screen |
++| Address | Read-only 8765 server | Same-address gateway applied |
++| Control | Existing service and STOP behavior | Whole-service pause, same-process resume and confirmed stop |
++
++This is not a stronger-model revision. Collection, training and paper decisions all pause without selling holdings. Restart after exit is unsupported.
++
++[Same-level explanation](reading-levels.md#reading-level-1) · [Revision 12, Korean](../../../12차/docs/12차_설명.md#reading-level-1) · [한국어](../../docs/comparison.md#reading-level-1)
++
++<a id="reading-level-2"></a>
++## LEVEL 2 - Explorer
++
++| Flow | Revision 12 owns | Revision 13 connects |
++|---|---|---|
++| Quotes, research, account | Original worker executes them | Read state; retain worker |
++| Fonts, themes, chart | Static assets and real-data Three.js | Read and inject overlay; no copied asset code |
++| Collection | Initial 30,000-row goal, then accumulation | Separate goal contribution from actual total |
++| Training wait | Requires new holdout | Show reason without a fabricated ETA |
++
++The observed total is 30,705 rows, above the initial goal. This means neither a completed 50GB archive nor improved model performance.
++
++[Same-level explanation](reading-levels.md#reading-level-2) · [Revision 12, Korean](../../../12차/docs/12차_설명.md#reading-level-2) · [한국어](../../docs/comparison.md#reading-level-2)
++
++<a id="reading-level-3"></a>
++## LEVEL 3 - Practitioner
++
++| Operation | Revision 12 basis | Revision 13 contract |
++|---|---|---|
++| Reads | Saved state and existing UI | Operations API polling one second after completion, nonoverlapping |
++| Controls | Service and training child | Verified instance only; failure/staleness locks controls |
++| Stop | Service observes STOP | Whole-scope dialog and explicit confirmation; no auto-retry |
++| Recovery | Existing models and weights | Separate staged utility; no existing-weight restore claim |
++
++The live switch replaced only the read-only 8765 server. Research process identity, creation time and all revision 12 runtime/server SHA digests remained unchanged, preserving research code, inputs and user stop intent.
++
++[Same-level explanation](reading-levels.md#reading-level-3) · [Revision 12, Korean](../../../12차/docs/12차_설명.md#reading-level-3) · [한국어](../../docs/comparison.md#reading-level-3)
++
++<a id="reading-level-4"></a>
++## LEVEL 4 - Advanced
++
++| Design | Preserved boundary | New handling |
++|---|---|---|
++| Asset delivery | Revision 12 web remains canonical | Inject only additional CSS/JS into HTML response |
++| State | Research revision remains 12 | Separate dashboard_revision=13 and operations state |
++| Instance | Original directory, command and writer | Creation time, descendant and request checks; F1–F8 rechecks PASS |
++| Recovery | No import change to revision 12 training | Completed-fit/stage fingerprints and digests |
++
++User pause/stop is never automatically cleared; only same-process resume is offered. No in-flight boosting recovery, automatic restart or forced liquidation is added.
++
++[Same-level explanation](reading-levels.md#reading-level-4) · [Revision 12, Korean](../../../12차/docs/12차_설명.md#reading-level-4) · [한국어](../../docs/comparison.md#reading-level-4)
++
++<a id="reading-level-5"></a>
++## LEVEL 5 - Expert
++
++| Evidence | Relation to revision 12 research | Revision 13 conclusion |
++|---|---|---|
++| Recorded Python 30/30 and Node 14/14 passes | Not a new strategy-return measurement | Functional checks at that time; later changes need review |
++| Real dummy controls | Separate process instead of research worker | Pause/resume/stop and persisted pause tested |
++| Real GPU probe | Synthetic input, not market holdout evaluation | Save completed fit, exit, new-process restore: 0 new fits, 1 reuse, matching predictions |
++| Deployment and approval | Original research retained | Gateway applied; F1–F8 rechecks passed within stated scope |
++
++No new return/accuracy ranking between revisions is made. Existing weights are not retroactively covered by the checkpoint contract.
++
++[Same-level explanation](reading-levels.md#reading-level-5) · [Revision 12, Korean](../../../12차/docs/12차_설명.md#reading-level-5) · [한국어](../../docs/comparison.md#reading-level-5)
++
++## Added, Modified and Removed
++
++| Kind | Material | Scope |
++|---|---|---|
++| Added | `controls.py`, `gateway.py`, `checkpoints.py` | Control, delivery and isolated completed-fit reuse |
++| Added | `switch_dashboard.py`, `web/operations.js`, `web/operations.css` | Restricted server-switch design and UI overlay |
++| Added | `tests/`, `web/operations.test.cjs` | Unit, dummy-process and separate GPU-probe checks |
++| Added | Revision 13 Korean/English README and three docs each | State, comparison and five full reading levels |
++| Original modification | None required by the overlay design | Read revision 12 assets rather than copying their code |
++| Original removal | None | Preserve research, inputs, models, account and STOP |
++
++This is a component/behavior comparison, not an immutable byte-by-byte source diff or release manifest. No new paper or PDF is introduced. Public documentation excludes raw data, weights, private paths and actual PIDs. The documentation edit does not execute the switch, controls, commits or publication.
++
++## Initial Review and Final Checks
++
++Initial findings F1–F8 all passed independent rechecks after fixes. The additional F3 case now preserves unknown paused time as `None` and was rechecked. These results cover the reviewed cases, not a guarantee of complete correctness or 100% safety.
++
++
++## Verified Live Scope
++
++At 07:37 KST on December 3, 2026, actual IAB tab 1 verified control state `running`, `errors=[]`, paper cycles 950 → 955 and 30,705 accumulated rows. Research PID and creation time, plus all revision 12 runtime/server SHA digests, were unchanged across replacement. Actual dark/light PC screenshots were inspected. The stop dialog was opened and cancelled; no live pause/stop was sent. Actual actuation was tested only on a separate counter fixture. Responsive CSS structure was checked, but new narrow-viewport browser rendering was not verified.
++
++Final Python 30/30 and Node 14/14 passed. Node 13/13 remains the earlier passing record. A RED → GREEN display check was added for small positive observed rates not rounding to zero and one-decimal percentages. Reloading actual 8765 served the updated JS without a backend restart.
+--- /dev/null
++++ b/13차/en/docs/details.md
+@@ -0,0 +1,128 @@
++# Revision 13 Details
++
++| Component | Actual role | Not its role |
++|---|---|---|
++| `gateway.py` | Read revision 12 state and static assets; serve operations API and overlay | Start research, change models or duplicate original assets |
++| `controls.py` | Bind a target instance, persist intent, pause/resume/stop | Control arbitrary PIDs, auto-resume or restart after exit |
++| `checkpoints.py` | Validate conditions and digests of completed fits and stage artifacts | Integrate into running revision 12 or restore unfinished boosting |
++| `web/operations.js`, `operations.css` | Add operations strip, progress, timing and stop dialog | Replace existing chart, fonts or themes |
++| `switch_dashboard.py` | Replaced only the verified old read-only 8765 server | Not executed or deployed by this documentation task |
++
++[Overview](../README.md) · [한국어](../../docs/details.md)  
++[LEVEL 1](reading-levels.md#reading-level-1) · [LEVEL 2](reading-levels.md#reading-level-2) · [LEVEL 3](reading-levels.md#reading-level-3) · [LEVEL 4](reading-levels.md#reading-level-4) · [LEVEL 5](reading-levels.md#reading-level-5)
++
++## State and Timing
++
++| Display | Calculation or condition | Limit |
++|---|---|---|
++| Training | Completed / total candidates | Not boosting-round progress |
++| Collection | `goal_rows / target_rows`, plus separate accumulated `rows` | Initial readiness, not completion of continuous collection |
++| ETA | Finite task, at least 3 advancing observations in the same run, median positive rate | Unknown while waiting, stopped, failed or past the initial collection goal |
++| Estimated end | Observed-rate estimate in KST / Asia/Seoul | Not a deadline promise |
++| Storage | Current data-file byte sum, formatted as MB/GB/TB | Not target capacity or learned knowledge |
++| Paused time | Persisted duration plus current pause interval | Pre-pause rate samples do not carry through resume |
++
++The collection record timestamped 07:37 KST on December 3, 2026 contained 30,705 total rows and 30,000 / 30,000 initial-goal rows. Collection continues. Training waits for new holdout samples: evaluation data not used to select candidates. No end time is invented for that wait.
++
++Operations polling schedules the next request one second after completion, without overlap. Read and control requests time out after 8 seconds. A failed read or an operations response older than 10 seconds locks controls and makes ETA unknown. The server's 30-second task-observation threshold and the UI's 10-second operations-response threshold serve different purposes.
++
++## Control Contract
++
++| Action | Scope | Important distinction |
++|---|---|---|
++| Pause | Entire collection/training/paper-decision service and verified training descendants | Not training-only pause with account decisions continuing |
++| Resume | The same paused process instance | Not a fresh launch after exit |
++| Stop | Explicit confirmation, persisted STOP intent and shutdown request | Not guaranteed instantaneous exit or forced liquidation |
++| Changed state or uncertain response | Refresh state and restrict actions | No automatic command retry or automatic clearing of user intent |
++
++Target binding checks working directory, command, writer lock and creation time. Unrecognized descendants and changed instances are intended to be refused. Exact loopback Host/Origin, token, instance, request ID and stop confirmation are checked. The specified F1–F8 review cases, including PID protection, passed independent rechecks after fixes; this does not guarantee safety in every situation. A user stop is never overridden by auto-resume. Market prices can move while paused; risk decisions and simulated exits also pause.
++
++## Recovery and Tests
++
++| Evidence | Recorded result | Not established |
++|---|---|---|
++| Python suite | Final 30 / 30, exit 0 | Approval of all subsequent changes or long-running operation |
++| Node suite | Final 14 / 14, exit 0 | Real-browser rendering or deployment |
++| Separate real dummy process | Counter unchanged while paused, increased after resume, stop exited 0 | Controls exercised against the actual research worker |
++| Persisted pause | Controller reconstruction retained paused state | Restoration of a terminated research process |
++| Separate real GPU probe | Completed fit saved → requested os._exit(17), actual Windows exit -1073740791 → same-environment new restore-only process: exit 0, 0 new fits, 1 reuse, matching predictions | Market accuracy; this uses synthetic inputs |
++
++Recorded commands, from the revision 13 root, were `python -B -X utf8 -m unittest discover -s tests -p 'test_*.py' -v` and `node --test web/operations.test.cjs`. They were not rerun by the documentation editor. The final supplied results are Python 30/30 and Node 14/14, both exit 0, distinct from any direct rerun by the documentation editor.
++
++The utility fingerprints input shape/dtype/digests, split, configuration, seed, preprocessing, code and Python/XGBoost/GPU runtime. It saves the completed UBJ model, preprocessing and stage-artifact digests, then atomically updates completion records and pointers. Changed conditions select separate results; damaged or incomplete records are rejected. Only completed fits are reusable, not in-flight boosting rounds. The gateway currently reports checkpoint state `staged` and leaves revision 12 new-fit/reuse counts unknown.
++
++## Initial Findings and Resolution
++
++| Initial finding | Problem | Final check |
++|---|---|---|
++| F1 | Persisting running before resume completed | Fixed; independent recheck PASS |
++| F2 | Rollback error skipped remaining targets | Fixed; independent recheck PASS |
++| F3 | Interruption before pause persistence and leftover command lock | Fixed; independent recheck PASS; unknown paused time retained as `None` and rechecked |
++| F4 | Partial failure between STOP and intent persistence | Fixed; independent recheck PASS |
++| F5 | Reuse accepted with empty stage fingerprints | Fixed; independent recheck PASS |
++| F6 | Mutable input changed after fingerprinting | Fixed; independent recheck PASS |
++| F7 | Missing rollback when replacement launch failed | Fixed; independent recheck PASS |
++| F8 | Readiness response insufficiently bound to new server ownership | Fixed; independent recheck PASS |
++
++These eight findings initially blocked application. All passed independent verification after fixes and are not current unresolved failures. Preserve Python initially 15 → subsequently 18 → finally 30 passing tests, and Node previously 13 → finally 14. The intermediate ETA failure followed by repair and passing recheck remains history rather than being erased by final success. This is evidence for specified cases, not complete correctness or a 100% guarantee.
++
++Final Python 30/30 and Node 14/14 passed. Node 13/13 remains the earlier passing record. A RED → GREEN display check was added for small positive observed rates not rounding to zero and one-decimal percentages. Reloading actual 8765 served the updated JS without a backend restart.
++
++## GPU Save and Restore History
++
++| Stage | Actual result | Interpretation |
++|---|---|---|
++| Earlier cross-environment attempt | Changed runtime fingerprint, including DLL path, correctly missed old cache; the old probe then performed a new synthetic fit and failed because stage output was missing | Cache refusal was correct; unintended training in a restore-intended path was a separate failure |
++| Final-code save | Completed GPU fit, preprocessing and stage artifacts saved; 1 new fit | Completed saving is separate from process exit |
++| Intentional exit | Requested `os._exit(17)`; actual Windows abnormal exit -1073740791 | Not recorded as clean exit 17 or a clean-exit PASS |
++| New process in the same revision 13 environment | Restore-only exit 0, 0 new fits, 1 reuse, `prediction_match=true` | Synthetic serialization consistency, not market accuracy |
++| Restore-only guard | `reuse_only` refuses missing matching completed records before model creation | Restore failure cannot silently become a new fit |
++
++Strict restoration requires matching input, split, configuration, seed, preprocessing, code and runtime fingerprints, including DLL path, plus complete model/stage records and digest validation. A changed environment is not claimed to restore the old cache. Failure history is retained; the new contract does not retroactively cover existing revision 12 weights.
++
++## Actual Application and Remaining Limits
++
++The gateway was applied at the existing 8765 address, replacing only the old read-only server. Existing source, inputs, STOP, account and models were not reset; the research worker remained in revision 12.
++
++At 07:37 KST on December 3, 2026, actual IAB tab 1 verified control state `running`, `errors=[]`, paper cycles 950 → 955 and 30,705 accumulated rows. Research PID and creation time, plus all revision 12 runtime/server SHA digests, were unchanged across replacement. Actual dark/light PC screenshots were inspected. The stop dialog was opened and cancelled; no live pause/stop was sent. Actual actuation was tested only on a separate counter fixture. Responsive CSS structure was checked, but new narrow-viewport browser rendering was not verified.
++
++The checkpoint utility is still not wired into revision 12 training. Restart after a terminated PID remains unsupported. This application adds neither real orders nor a new model-performance experiment. The documentation editor incorporated supplied final activation and independent-verification facts without rerunning the tests or switch. This is not a remote-publication claim.
++
++Raw data, weights, accounts, logs, private paths, actual PIDs and private instructions are excluded. There is no new paper or PDF.
++
++## Level-Specific Details
++
++<a id="reading-level-1"></a>
++### LEVEL 1 - Beginner
++
++Collection counts and remaining time mean different things. Whole-service pause also pauses account decisions but sells no assets.
++
++[Complete same-level explanation](reading-levels.md#reading-level-1) · [Same-level comparison](comparison.md#reading-level-1)
++
++<a id="reading-level-2"></a>
++### LEVEL 2 - Explorer
++
++The gateway reads revision 12 state and the operations strip displays it. The recovery utility remains outside that execution path.
++
++[Complete same-level explanation](reading-levels.md#reading-level-2) · [Same-level comparison](comparison.md#reading-level-2)
++
++<a id="reading-level-3"></a>
++### LEVEL 3 - Practitioner
++
++Check observation freshness and the target before acting. Resume cannot restart a service after stop.
++
++[Complete same-level explanation](reading-levels.md#reading-level-3) · [Same-level comparison](comparison.md#reading-level-3)
++
++<a id="reading-level-4"></a>
++### LEVEL 4 - Advanced
++
++Handle display/command races, changed instances and stale responses separately. Passing independent rechecks does not establish guarantees outside their scope.
++
++[Complete same-level explanation](reading-levels.md#reading-level-4) · [Same-level comparison](comparison.md#reading-level-4)
++
++<a id="reading-level-5"></a>
++### LEVEL 5 - Expert
++
++Evaluate unit tests, the separate process test, synthetic GPU serialization and deployment as distinct evidence classes. Fit reuse does not establish market performance.
++
++[Complete same-level explanation](reading-levels.md#reading-level-5) · [Same-level comparison](comparison.md#reading-level-5)
+--- /dev/null
++++ b/13차/en/docs/reading-levels.md
+@@ -0,0 +1,131 @@
++# Revision 13 Reading Levels
++
++| Level | Focus |
++|---|---|
++| [LEVEL 1 - Beginner](#reading-level-1) | Understand the screen |
++| [LEVEL 2 - Explorer](#reading-level-2) | Follow the flows |
++| [LEVEL 3 - Practitioner](#reading-level-3) | Operate and check |
++| [LEVEL 4 - Advanced](#reading-level-4) | Inspect the architecture |
++| [LEVEL 5 - Expert](#reading-level-5) | Audit evidence |
++
++Each level explains the same operations change from a different starting point.
++
++At 07:37 KST on December 3, 2026, actual IAB tab 1 verified control state `running`, `errors=[]`, paper cycles 950 → 955 and 30,705 accumulated rows. Research PID and creation time, plus all revision 12 runtime/server SHA digests, were unchanged across replacement. Actual dark/light PC screenshots were inspected. The stop dialog was opened and cancelled; no live pause/stop was sent. Actual actuation was tested only on a separate counter fixture. Responsive CSS structure was checked, but new narrow-viewport browser rendering was not verified.
++
++Final Python 30/30 and Node 14/14 passed. Node 13/13 remains the earlier passing record. A RED → GREEN display check was added for small positive observed rates not rounding to zero and one-decimal percentages. Reloading actual 8765 served the updated JS without a backend restart.
++
++<a id="reading-level-1"></a>
++## LEVEL 1 - Beginner
++
++| Item | What the display tells you | Caution |
++|---|---|---|
++| Assets and prices | Existing BTC, SOL, ETH, XRP and DOGE paper-account screen | Not a real-order screen |
++| Collection | Initial 30,000-row preparation goal and growing total | Observed total 30,705; not a 50GB archive |
++| Training | Completed candidates and waiting for new evaluation data | 0 / 4 is neither a fault nor 0% accuracy |
++| Time | Estimated duration and KST end time only with evidence | Waiting has no fixed ETA or performance guarantee |
++| Pause | Collection, training and paper decisions all pause | No forced sale of holdings |
++| Resume and stop | Continue the same task or request its exit | No fresh start after exit |
++
++Revision 13 adds operations information to revision 12. A gateway is the small server connecting the display and saved state, designed to retain address 8765. It reads existing fonts, light/dark themes and the Three.js chart drawn from real observations. The gateway is now applied at the same 8765 address, replacing only the old read-only server.
++
++The screen reads again one second after the previous read finishes. Failed or old state locks buttons and makes timing unknown. The stop dialog explains that collection and account decisions also stop. Prices can change while paused, but simulated risk decisions do not continue. User pause and stop are never cleared automatically.
++
++A checkpoint saves completed learning for later loading. A separate dummy task tested pause, resume, stop and persisted pause. A separate real GPU saved a completed fit, exited abruptly and loaded it in a new process with 0 new fits, 1 reused fit and matching predictions. Synthetic numbers test saving, not market forecasting. This is not connected to running revision 12, and existing weights have not been shown to restore under it.
++
++Recorded Python 30/30 and Node 14/14 passes are functional checks. The initial resume/stop failure paths were fixed and F1–F8 passed independent rechecks. Live activation and PC rendering were verified, without guaranteeing every possible condition. No raw data, weights, accounts, private paths or actual PIDs are published. There is no new paper or PDF.
++
++[Project at this level](../README.md#reading-level-1) · [Details](details.md#reading-level-1) · [Comparison](comparison.md#reading-level-1) · [Revision 12 at this level, Korean](../../../12차/docs/12차_설명.md#reading-level-1) · [한국어](../../docs/reading-levels.md#reading-level-1)
++
++<a id="reading-level-2"></a>
++## LEVEL 2 - Explorer
++
++| Flow | Input → processing → output | Boundary |
++|---|---|---|
++| Existing research | Completed candles → GPU candidates and unused test → paper decisions | Keep revision 12 worker, inputs and policy |
++| Page delivery | Revision 12 static assets → gateway injection → operations strip | Do not duplicate original UI code |
++| Observation | State records → progress, rate and time → nonoverlapping polling | Polling interval is not collection interval |
++| Commands | Button → instance/token/confirmation checks → whole-service control | Reading status does not issue resume |
++| Isolated recovery | Completed model, preprocessing and conditions → save → verified reuse | Outside running research |
++
++The initial 30,000 rows mean 6,000 per coin. Total `rows` and initial-goal `goal_rows` are separate, so a 100% initial bar can coexist with 30,705 observed total rows. Collection does not finish at that goal. Training's 0 / 4 counts candidates, not boosting iterations or accuracy. A new holdout is evaluation data not used for selection; previous tests are not recycled.
++
++ETA needs a finite denominator and at least three advancing observations within the same task. Continuous collection, paper decisions and waiting for new data have no overall end time. The display formats KST, durations and storage while retaining existing fonts, themes and the Three.js chart. Failed or stale responses restrict controls and timing.
++
++Pause covers all three activities. Resume requires the same process; stop uses a confirmation dialog. Neither forced liquidation nor restart after exit is offered. Persisted intent prevents controller reconstruction from automatically clearing pause. The gateway is active at 8765 and the revision 12 research worker was retained.
++
++The recorded Python 30/30 and Node 14/14 checks, separate dummy-process controls/pause persistence, and separate GPU completed-fit save/exit/reload with 0 new fits, 1 reuse and matching predictions are different evidence. The last is synthetic serialization, not market accuracy. No existing revision 12 checkpoint restoration, model improvement or full security approval is claimed. Initial F1–F8 findings covering partial resume, stop persistence, leftover locks, replacement and checkpoint input consistency passed independent rechecks after fixes. Evidence remains limited to the checked scope. Raw data, weights, private paths and actual PIDs are excluded; no paper or PDF is added.
++
++[Project at this level](../README.md#reading-level-2) · [Details](details.md#reading-level-2) · [Comparison](comparison.md#reading-level-2) · [Revision 12 at this level, Korean](../../../12차/docs/12차_설명.md#reading-level-2) · [한국어](../../docs/reading-levels.md#reading-level-2)
++
++<a id="reading-level-3"></a>
++## LEVEL 3 - Practitioner
++
++| Step | Check | Decision |
++|---|---|---|
++| 1 | Revision 12 state time and gateway activation | An open 8765 page alone does not prove revision 13 is active |
++| 2 | Initial goal versus total, and training state | Distinguish 30,000 goal rows from 30,705 observed total |
++| 3 | Freshness and enabled controls | Failed reads or responses older than 10 seconds lock controls |
++| 4 | Pause scope | Collection, training and paper decisions all stop |
++| 5 | Resume or confirmed stop | Same-instance resume only; no restart after stop |
++| 6 | Refresh after uncertain responses | Never automatically retry commands or clear user intent |
++
++Activation replaced only the verified read-only 8765 server. Research process identity, creation time and revision 12 runtime/server SHA digests remained unchanged. This documentation task did not start or stop any server or worker, or alter existing code, inputs, account or STOP.
++
++Existing fonts, theme selection and the real-data Three.js chart remain. Operations polling schedules after completion plus one second and times out after eight seconds. A changed target while the stop dialog is open blocks confirmation. Resume only applies to the same paused process. Stop can lose unfinished learning; it does not force sales, and risk decisions also pause.
++
++Waiting for new evaluation samples at 0 / 4 candidates has no end ETA. Read a duration range and KST end estimate only when at least three advancing observations support a finite task. Do not confuse candidates with boosting rounds, or current MB/GB/TB with a completed 50GB collection.
++
++Recorded commands from the revision 13 root are `python -B -X utf8 -m unittest discover -s tests -p 'test_*.py' -v`, finally 30 checks (earlier 15 and 18 passes retained as history), and `node --test web/operations.test.cjs`, finally 14 checks (previously 13 passes), both exit 0. These were not rerun by the documentation editor. Separate dummy-process pause/resume/stop and persisted pause were tested. The real-GPU probe saved a completed fit and requested `os._exit(17)` (actual Windows abnormal exit -1073740791), then restored in a new restore-only process in the same revision 13 environment with exit 0, 0 new fits, 1 reuse and matching predictions. Synthetic data do not establish market performance or recovery of running revision 12.
++
++Checkpoints remain staged and are not integrated into revision 12. Initial resume, rollback, stop-persistence, leftover-lock, replacement and checkpoint-input findings passed F1–F8 independent rechecks; this is distinct from live service actuation. Raw data, weights, ledger, tokens, private paths and actual PIDs are not public. No new paper, PDF, profit or accuracy guarantee is provided.
++
++[Project at this level](../README.md#reading-level-3) · [Details](details.md#reading-level-3) · [Comparison](comparison.md#reading-level-3) · [Revision 12 at this level, Korean](../../../12차/docs/12차_설명.md#reading-level-3) · [한국어](../../docs/reading-levels.md#reading-level-3)
++
++<a id="reading-level-4"></a>
++## LEVEL 4 - Advanced
++
++| Boundary | Design | Failure handling or trade-off |
++|---|---|---|
++| Original assets | Read revision 12 files; inject operations CSS/JS into response HTML | Avoid divergence from a copied UI |
++| State delivery | Separate existing status from operations API | Distinguish worker revision from dashboard revision |
++| Target control | Bind directory, command, writer lock and creation time | PID and descendant checks passed the specified independent rechecks |
++| UI races | Generation numbers, pending state, captured dialog target | Prevent late reads overwriting command results |
++| Persistence | Atomic control intent and completed-checkpoint updates | Saved state is not proof of service restoration |
++
++Revision 12 runs collection, training supervision and paper decisions as service threads and launches a training child. Therefore revision 13 controls the entire service and verified training descendants, not an imaginary training-only thread. Pause/resume is a same-instance transition; stop confirms, records STOP and requests shutdown. User intent is not automatically cancelled. Forced liquidation and restart are outside scope.
++
++The gateway restricts loopback Host/Origin, JSON fields and body size, and checks token, instance and request ID. Failed reads, old operations responses and pending controls disable UI actions; uncertain commands are not automatically resent. Polling schedules one second after completion. Existing fonts, themes and real-data Three.js chart are preserved by reading assets. Activation replaced only the read-only 8765 server, retaining the research worker.
++
++Initial collection contribution and total are separate. The observed 30,705 rows support continuing collection, not a completed 50GB archive. Training waits for new holdout samples at 0 / 4, without an invented ETA. Rate estimation discards samples after run changes, regressions or inactive states. It does not average across pause or relabel candidates as boosting rounds.
++
++Checkpoint conditions cover input, split, configuration, seed, preprocessing, code and runtime; completed UBJ and stage digests are validated. Reusing only completed fits simplifies recovery but loses unfinished computation. The separate GPU save/exit/new-process check reported 0 new fits, 1 reuse and matching predictions on synthetic inputs. The staged utility is not integrated into revision 12, nor retroactively applied to existing weights.
++
++Recorded Python 30/30 and Node 14/14 checks and isolated dummy control/pause-persistence tests do not establish unlimited security approval or market performance. F1–F8 fixes for partial transitions, persistence, leftover locks, replacement identity, stage fingerprints and mutable input passed independent rechecks. Unknown paused time in F3 is retained as `None`. Research model and evaluation policy remain unchanged, with no profit guarantee. No raw data, weights, private paths or actual PIDs are published; no paper or PDF is added.
++
++[Project at this level](../README.md#reading-level-4) · [Details](details.md#reading-level-4) · [Comparison](comparison.md#reading-level-4) · [Revision 12 at this level, Korean](../../../12차/docs/12차_설명.md#reading-level-4) · [한국어](../../docs/reading-levels.md#reading-level-4)
++
++<a id="reading-level-5"></a>
++## LEVEL 5 - Expert
++
++| Evidence class | Protocol or value | Supported conclusion |
++|---|---|---|
++| Python record | Final 30 / 30, exit 0; controls, HTTP, ETA, checkpoints and real dummy process | Functional regression evidence at that point, not approval of later changes |
++| Node record | Final 14 / 14, exit 0; mock DOM, state, nonoverlap and dialog | Not full rendering/accessibility approval or live deployment |
++| Real dummy process | Counter frozen → resumed growth → stop exit 0; reconstructed controller stayed paused | Isolated verification without controlling research worker |
++| GPU save | Synthetic float32 input 1,024 × 18, seed 1303, CUDA hist, 16 trees, depth 3 | Completed fit and UBJ serialization |
++| GPU restore | Requested `os._exit(17)` after save; actual Windows abnormal exit -1073740791; new process exit 0, 0 new fits and 1 reuse | First 8 predictions match within absolute tolerance 1e-8 |
++| State observation | Initial 30,000 / 30,000, total 30,705; waiting_new_data 0 / 4 | Ongoing collection and new-holdout wait, not a performance measurement |
++
++The GPU probe reloads a completed model and compares predictions for identical input. Its declared test indices are not used as an independent market evaluation in this serialization probe. It therefore provides no holdout accuracy, returns or generalization result. Saved model, preprocessing and stage outputs are checked through content digests and completion records/pointers. Changed input arrays, split, configuration, seed, preprocessing, code, libraries or GPU runtime do not qualify as reuse of the same fit.
++
++This contract belongs only to the isolated `checkpoints.py` test path. Running revision 12 does not import it, and the gateway reports staged state with unknown counters. Existing revision 12 weights are not completion records under this new contract; unfinished boosting is not recoverable. There is no new performance result from changed models, training inputs or evaluation policy, and no profit, 100% accuracy or loss-ceiling guarantee.
++
++The operations API uses observed candidate/row units. At least three advancing samples support a median rate and interval for finite tasks; waiting, continuous collection and paper decisions have no overall ETA. Distinguish the server's 30-second task-time threshold from the UI's 10-second response threshold. Completion-plus-one-second polling, eight-second request limits and generation numbers address nonoverlap and late responses. Existing fonts, themes and Three.js chart are served unchanged by design.
++
++The specified instance, command, persisted-intent and PID-protection cases passed independent rechecks after F1–F8 fixes. Whole-service pause includes collection, training, paper decisions and verified training descendants; resume targets only the same process. Stop is not forced liquidation, and restart after exit is unsupported. Automatic monitoring must not override user pause/stop. Actual activation replaced only the read-only 8765 server and retained the revision 12 research worker, with unchanged process creation time and runtime/server SHA digests.
++
++Initial findings F1–F8 all passed independent rechecks after fixes. The additional F3 case now preserves unknown paused time as `None` and was rechecked. These results cover the reviewed cases, not a guarantee of complete correctness or 100% safety.
++
++Public materials contain component roles, aggregate checks and limits. Raw data, weights, accounts, logs, tokens, private paths and actual PIDs are excluded, so these documents do not claim complete environment reproducibility. There is no new paper or PDF.
++
++[Project at this level](../README.md#reading-level-5) · [Details](details.md#reading-level-5) · [Comparison](comparison.md#reading-level-5) · [Revision 12 at this level, Korean](../../../12차/docs/12차_설명.md#reading-level-5) · [한국어](../../docs/reading-levels.md#reading-level-5)
+--- /dev/null
++++ b/13차/gateway.py
+@@ -0,0 +1,167 @@
++"""Same-address dashboard overlay; does not start or rewrite research workers."""
++import argparse
++from datetime import datetime, timezone
++from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
++import json
++import math
++import mimetypes
++import os
++from pathlib import Path
++import statistics
++import threading
++import time
++from urllib.parse import unquote,urlsplit
++
++from controls import Controller, ControlError, read
++
++HERE=Path(__file__).resolve().parent
++
++
++class Estimate:
++    def __init__(self):
++        self.samples=[]
++        self.key=None
++    def observe(self,key,done,total,now,state):
++        result=dict(eta_seconds=None,eta_low_seconds=None,eta_high_seconds=None,estimated_end=None,rate=None)
++        valid=all(isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v) for v in (done,total))
++        if key!=self.key:
++            self.samples=[]; self.key=key
++        if state not in ('training','collecting') or not valid or total<=0 or not 0<=done<total:
++            self.samples=[]
++            return result
++        if self.samples and done < self.samples[-1][1]: self.samples=[]
++        if not self.samples or done>self.samples[-1][1]: self.samples.append((now,done))
++        self.samples=self.samples[-8:]
++        if len(self.samples)<3: return result
++        rates=[(b[1]-a[1])/(b[0]-a[0]) for a,b in zip(self.samples,self.samples[1:]) if b[0]>a[0]]
++        if len(rates)<2 or min(rates)<=0: return result
++        rate=statistics.median(rates)
++        remaining=total-done
++        anchor=self.samples[-1][0]
++        end=anchor+remaining/rate
++        if end<=now: return result
++        result.update(eta_seconds=end-now,eta_low_seconds=max(0,anchor+remaining/max(rates)-now),
++                      eta_high_seconds=max(0,anchor+remaining/min(rates)-now),
++                      rate=rate,estimated_end=datetime.fromtimestamp(end,timezone.utc).isoformat())
++        return result
++
++
++def trusted(headers,port,mutation=False):
++    hosts=headers.get_all('Host',[]); origins=headers.get_all('Origin',[])
++    allowed={f'127.0.0.1:{port}',f'localhost:{port}'}
++    if len(hosts)!=1 or hosts[0] not in allowed: return False
++    if mutation: return origins==['http://'+hosts[0]]
++    return not origins or origins==['http://'+hosts[0]]
++
++
++def make_server(port=8765,source=None,state_path=None):
++    source=Path(source or HERE.parent/'12차').resolve()
++    work=source/'work'/'runtime12'
++    web=(source/'web').resolve()
++    controller=Controller(source,state_path or HERE/'work'/'control.json')
++    estimates={'training':Estimate(),'collection':Estimate()}
++    observation_lock=threading.Lock()
++
++    def operations():
++        with observation_lock:
++            now=time.time()
++            control=controller.status()
++            progress={}
++            for key in estimates:
++                item=read(work/f'{key}.json',{})
++                state=item.get('state','not_started')
++                if control['state'] in ('paused','stopping','stopped','changed','unavailable'):
++                    state=control['state']
++                done=item.get('step') if key=='training' else item.get('goal_rows',item.get('rows'))
++                total=item.get('total_steps') if key=='training' else item.get('target_rows')
++                stamp=item.get('updated_at')
++                age=now-datetime.fromisoformat(stamp).timestamp() if stamp else None
++                estimate_state=state if age is not None and 0<=age<30 else 'stale'
++                eta=estimates[key].observe(item.get('run','initial'),done,total,now,estimate_state)
++                reason=item.get('reason')
++                if state=='waiting_new_data': reason='새 평가 자료 대기 · 이전 시험 구간은 학습에 재사용하지 않습니다.'
++                if key=='collection' and item.get('state')=='ready': reason='초기 목표 달성 후에도 최신 자료는 계속 누적합니다. 전체 수집 종료 시점은 정하지 않았습니다.'
++                progress[key]=dict(state=state,done=done,total=total,unit='후보' if key=='training' else '행',
++                                   accumulated_rows=item.get('rows') if key=='collection' else None,
++                                   reason=reason,observed_at=stamp,**eta)
++            size=sum(path.stat().st_size for path in (work/'data').glob('KRW-*.json'))
++            return dict(control=control,progress=progress,data_bytes=size,gateway=dict(pid=os.getpid()),
++                        checkpoint=dict(state='staged',new_fits=None,reused_fits=None,
++                                        note='별도 시험용 복구 도구 · 현재 12차 학습에는 미적용'),
++                        observed_at=datetime.now(timezone.utc).isoformat())
++
++    class Handler(BaseHTTPRequestHandler):
++        def respond(self,code,value,mime='application/json'):
++            raw=value if isinstance(value,bytes) else json.dumps(value,ensure_ascii=False,allow_nan=False).encode('utf-8')
++            self.send_response(code)
++            self.send_header('Content-Type',mime+('; charset=utf-8' if mime.startswith(('text/','application/json')) else ''))
++            self.send_header('Content-Length',str(len(raw)))
++            self.send_header('Cache-Control','no-store')
++            self.send_header('X-Content-Type-Options','nosniff')
++            self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; frame-ancestors 'none'")
++            self.end_headers(); self.wfile.write(raw)
++        def do_GET(self):
++            if not trusted(self.headers,self.server.server_port): return self.respond(403,{'error':'Untrusted origin'})
++            url=urlsplit(self.path)
++            if url.query or url.fragment: return self.respond(400,{'error':'Query not accepted'})
++            try:
++                if url.path=='/api/operations': return self.respond(200,operations())
++                if url.path=='/api/status':
++                    value=read(work/'status.json',dict(revision=12,updated_at=None,markets=[],errors=['서비스 상태 없음']))
++                    for key in ('training','collection'):
++                        value[key]=read(work/f'{key}.json',{})
++                    stamp=value.get('updated_at')
++                    age=time.time()-datetime.fromisoformat(stamp).timestamp() if stamp else None
++                    value.update(service_age_seconds=age,service_stale=age is None or age>30,dashboard_revision=13)
++                    controlled=controller.status()['state']
++                    if controlled in ('paused','stopping','stopped'):
++                        for key in ('paper','training','collection'):
++                            value.setdefault(key,{})['state']=controlled
++                    return self.respond(200,value)
++                path=unquote(url.path)
++                if '\\' in path or '\x00' in path or any(x in ('.','..') or x.startswith('.') for x in path.split('/') if x):
++                    return self.respond(404,{'error':'Not found'})
++                if path in ('/operations.js','/operations.css'):
++                    target=HERE/'web'/path.lstrip('/')
++                else:
++                    target=(web/('index.html' if path=='/' else path.lstrip('/'))).resolve()
++                    if not target.is_relative_to(web): return self.respond(404,{'error':'Not found'})
++                if target.suffix not in ('.html','.js','.css','.ttf','.woff','.woff2','.png','.jpg','.svg','.txt') or not target.is_file():
++                    return self.respond(404,{'error':'Not found'})
++                raw=target.read_bytes()
++                if path=='/':
++                    raw=raw.replace(b'</head>',b'<link rel="stylesheet" href="/operations.css"><script src="/operations.js" defer></script></head>')
++                return self.respond(200,raw,mimetypes.guess_type(target.name)[0] or 'application/octet-stream')
++            except Exception as error:
++                return self.respond(503,{'error':str(error)})
++        def do_POST(self):
++            if self.path!='/api/control': return self.respond(404,{'error':'Not found'})
++            if not trusted(self.headers,self.server.server_port,True): return self.respond(403,{'error':'Same-origin command required'})
++            if self.headers.get('Content-Type')!='application/json' or self.headers.get('Transfer-Encoding'):
++                return self.respond(400,{'error':'JSON body required'})
++            try:
++                lengths=self.headers.get_all('Content-Length',[])
++                if len(lengths)!=1 or not 0<int(lengths[0])<=4096: raise ValueError('Invalid body size')
++                self.connection.settimeout(3)
++                value=json.loads(self.rfile.read(int(lengths[0])))
++                if not isinstance(value,dict) or set(value)-{'action','instance','token','request_id','confirm'}:
++                    raise ValueError('Invalid command fields')
++                result=controller.command(**value)
++                return self.respond(200,dict(ok=True,control=result))
++            except ControlError as error: return self.respond(409,{'error':str(error)})
++            except (ValueError,TypeError) as error: return self.respond(400,{'error':str(error)})
++            except Exception as error: return self.respond(500,{'error':str(error)})
++        def log_message(self,*_): pass
++    server=ThreadingHTTPServer(('127.0.0.1',port),Handler)
++    server.controller=controller
++    return server
++
++
++if __name__=='__main__':
++    parser=argparse.ArgumentParser()
++    parser.add_argument('--port',type=int,default=8765)
++    parser.add_argument('--source',type=Path,default=HERE.parent/'12차')
++    args=parser.parse_args()
++    with make_server(args.port,args.source) as server:
++        print(f'Operations dashboard http://127.0.0.1:{server.server_port}/',flush=True)
++        server.serve_forever()
+--- /dev/null
++++ b/13차/requirements.txt
+@@ -0,0 +1,5 @@
++psutil==7.2.2
++numpy==2.3.5
++scipy==1.18.1
++xgboost==3.0.5
++scikit-learn==1.7.2
+--- /dev/null
++++ b/13차/switch_dashboard.py
+@@ -0,0 +1,124 @@
++"""Replace only our old read-only HTTP server, never the paper worker."""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import subprocess
++import sys
++import time
++from urllib.request import urlopen
++import psutil
++
++from controls import atomic,read
++
++HERE=Path(__file__).resolve().parent
++SOURCE=HERE.parent/'12차'
++
++
++def inspect_reader(port):
++    listeners=[c for c in psutil.net_connections(kind='tcp') if c.status=='LISTEN' and c.laddr.port==port]
++    if len(listeners)!=1 or listeners[0].laddr.ip!='127.0.0.1':
++        raise RuntimeError('Expected one owned loopback listener')
++    reader=psutil.Process(listeners[0].pid)
++    if Path(reader.cwd()).resolve()!=SOURCE.resolve() or reader.cmdline()[-3:]!=['server.py','--port',str(port)]:
++        raise RuntimeError('Not the original read-only dashboard; no process was changed')
++    return reader
++
++
++def fingerprints():
++    return {str(p.relative_to(SOURCE)):hashlib.sha256(p.read_bytes()).hexdigest()
++            for p in [SOURCE/'server.py',*(SOURCE/'runtime').glob('*.py')]}
++
++
++def listener(process,script,cwd,port=8765):
++    if not process.is_running() or Path(process.cwd()).resolve()!=Path(cwd).resolve() or process.cmdline()[-3:]!=[script,'--port',str(port)]:
++        raise RuntimeError('New server root identity mismatch')
++    group={p.pid for p in [process,*process.children(recursive=True)]}
++    entries=[c for c in psutil.net_connections(kind='tcp') if c.status=='LISTEN' and c.laddr.port==port]
++    if len(entries)!=1 or entries[0].laddr.ip!='127.0.0.1' or entries[0].pid not in group:
++        raise RuntimeError('Readiness listener is not owned by the new server')
++    owner=psutil.Process(entries[0].pid)
++    if Path(owner.cwd()).resolve()!=Path(cwd).resolve() or owner.cmdline()[-3:]!=[script,'--port',str(port)] or owner.create_time()<process.create_time():
++        raise RuntimeError('Listener process instance mismatch')
++    return dict(pid=owner.pid,created=owner.create_time())
++
++
++def ready(process,script,cwd,path):
++    deadline=time.time()+10
++    last=None
++    while time.time()<deadline:
++        try:
++            before=listener(process,script,cwd)
++            with urlopen('http://127.0.0.1:8765'+path,timeout=1) as response: value=json.load(response)
++            after=listener(process,script,cwd)
++            if before!=after: raise RuntimeError('Listener changed during readiness request')
++            if script=='gateway.py' and value.get('gateway',{}).get('pid')!=after['pid']:
++                raise RuntimeError('HTTP gateway identity does not match its listener')
++            return value,after
++        except Exception as error:
++            last=error; time.sleep(.1)
++    raise RuntimeError(f'Owned server readiness failed: {last}')
++
++
++def launch_gateway():
++    with (HERE/'work/gateway-live.stdout.log').open('ab') as out:
++        with (HERE/'work/gateway-live.stderr.log').open('ab') as error:
++            return subprocess.Popen([sys.executable,'-B','-X','utf8','gateway.py','--port','8765'],cwd=HERE,
++                                    stdout=out,stderr=error,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
++
++
++def restore_reader(original,reader):
++    if reader.is_running():
++        ready(reader,'server.py',SOURCE,'/api/status')
++        return
++    existing=[c for c in psutil.net_connections(kind='tcp') if c.status=='LISTEN' and c.laddr.port==8765]
++    if existing: raise RuntimeError('Foreign listener blocks rollback; no process was terminated')
++    restored=subprocess.Popen(original,cwd=SOURCE,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
++                              creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
++    ready(psutil.Process(restored.pid),'server.py',SOURCE,'/api/status')
++
++
++def apply_switch(reader,worker,before):
++    original=reader.cmdline()
++    new=None; new_created=None
++    try:
++        reader.terminate(); reader.wait(timeout=8)
++        new=launch_gateway()
++        root=psutil.Process(new.pid); new_created=root.create_time()
++        result,owner=ready(root,'gateway.py',HERE,'/api/operations')
++        if worker.create_time()!=before['worker_created'] or not worker.is_running() or fingerprints()!=before['source_sha256']:
++            raise RuntimeError('Research identity/source changed during dashboard replacement')
++        if listener(root,'gateway.py',HERE)!=owner: raise RuntimeError('Final listener ownership changed')
++        report=dict(before,gateway_pid=owner['pid'],gateway_created=owner['created'],
++                    worker_unchanged=True,source_unchanged=True,control_state=result['control']['state'])
++        atomic(HERE/'work/dashboard_switch_after.json',report)
++        return report
++    except Exception as cause:
++        errors=[]
++        if new is not None:
++            try:
++                root=psutil.Process(new.pid)
++                if new_created is not None and root.create_time()==new_created:
++                    for process in [*reversed(root.children(recursive=True)),root]:
++                        if Path(process.cwd()).resolve()!=HERE.resolve() or process.cmdline()[-3:]!=['gateway.py','--port','8765']:
++                            raise RuntimeError('Unrecognized new-server descendant; cleanup refused')
++                        process.terminate(); process.wait(timeout=5)
++            except psutil.NoSuchProcess: pass
++            except Exception as error: errors.append(str(error))
++        try: restore_reader(original,reader)
++        except Exception as error: errors.append('rollback: '+str(error))
++        raise RuntimeError(f'Dashboard switch failed: {cause}; '+('; '.join(errors) or 'original reader readiness verified')) from cause
++
++
++if __name__=='__main__':
++    parser=argparse.ArgumentParser(); parser.add_argument('--apply',action='store_true'); args=parser.parse_args()
++    reader=inspect_reader(8765)
++    worker_pid=read(SOURCE/'work/runtime12/service.json')['pid']
++    worker=psutil.Process(worker_pid)
++    before=dict(reader_pid=reader.pid,reader_created=reader.create_time(),worker_pid=worker_pid,
++                worker_created=worker.create_time(),source_sha256=fingerprints())
++    if not args.apply:
++        print(json.dumps(before,ensure_ascii=False)); raise SystemExit(0)
++    atomic(HERE/'work/dashboard_switch_before.json',before)
++    report=apply_switch(reader,worker,before)
++    print(json.dumps({k:report[k] for k in ('gateway_pid','worker_pid','worker_unchanged','source_unchanged')}))
+--- /dev/null
++++ b/13차/tests/fixture_service.py
+@@ -0,0 +1,19 @@
++"""Disposable counter, never a market or research worker."""
++import json
++import os
++from pathlib import Path
++import time
++
++work=Path.cwd()/'work'/'runtime12'
++work.mkdir(parents=True,exist_ok=True)
++(work/'service.json').write_text(json.dumps({'pid':os.getpid()}))
++(work/'service.lock').write_text(str(os.getpid()))
++counter=0
++try:
++    while not (work/'STOP').exists():
++        counter+=1
++        (work/'counter.txt').write_text(str(counter))
++        time.sleep(.1)
++finally:
++    (work/'service.lock').unlink(missing_ok=True)
++    (work/'service.json').write_text(json.dumps({'pid':os.getpid(),'state':'stopped'}))
+--- /dev/null
++++ b/13차/tests/gpu_checkpoint_probe.py
+@@ -0,0 +1,39 @@
++"""Isolated serialization probe, not a market performance experiment."""
++import argparse
++import json
++import os
++from pathlib import Path
++import sys
++import numpy as np
++
++sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
++from checkpoints import Checkpoints
++
++
++if __name__=='__main__':
++    parser=argparse.ArgumentParser()
++    parser.add_argument('phase',choices=['interrupt','restore'])
++    parser.add_argument('directory',type=Path)
++    args=parser.parse_args()
++    rng=np.random.default_rng(1303)
++    x=rng.normal(size=(1024,18)).astype(np.float32)
++    y=(x[:,0]*.02+x[:,1]*.003).astype(np.float32)
++    store=Checkpoints(args.directory)
++    item=store.fit(key='gpu_probe',x=x,y=y,split={'train':list(range(1024)),'test':list(range(1024,1056))},
++                   config={'device':'cuda:0','tree_method':'hist','n_estimators':16,'max_depth':3,'n_jobs':2},
++                   seed=1303,preprocessing={'kind':'identity','feature_count':18,'dtype':'float32'},
++                   code_paths=[Path(__file__),Path(__file__).resolve().parents[1]/'checkpoints.py'],reuse_only=args.phase=='restore')
++    prediction=item['model'].predict(x[:8])
++    condition=item['condition']
++    artifacts=store.restore_stage('prediction_probe',condition)
++    if args.phase=='interrupt':
++        store.save_stage('prediction_probe',condition,{'predictions.json':json.dumps(prediction.tolist()).encode()})
++        print(json.dumps({'phase':'interrupted_after_completed_fit','new_fits':store.new_fits,
++                          'reused_fits':store.reused_fits,'directory':item['directory']}),flush=True)
++        os._exit(17)
++    if artifacts is None: raise RuntimeError('Completed stage missing')
++    expected=np.asarray(json.loads(artifacts['predictions.json']))
++    if not np.allclose(prediction,expected,rtol=0,atol=1e-8): raise RuntimeError('Restored prediction mismatch')
++    if store.new_fits!=0 or store.reused_fits!=1: raise RuntimeError('Restore unexpectedly trained')
++    print(json.dumps({'phase':'restored_in_new_process','new_fits':store.new_fits,
++                      'reused_fits':store.reused_fits,'prediction_match':True}),flush=True)
+--- /dev/null
++++ b/13차/tests/test_checkpoint.py
+@@ -0,0 +1,91 @@
++import json
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import patch
++import numpy as np
++
++from checkpoints import Checkpoints, CheckpointError
++
++
++class Model:
++    fits=0
++    def __init__(self,**config): self.config=config
++    def fit(self,x,y): Model.fits+=1; return self
++    def save_model(self,path): Path(path).write_text(json.dumps(self.config))
++    def load_model(self,path): self.config=json.loads(Path(path).read_text())
++    def get_booster(self): return self
++    def save_config(self): return json.dumps({'learner':{'generic_param':{'device':'cuda:0'}}})
++
++
++class CheckpointTests(unittest.TestCase):
++    def setUp(self):
++        self.tmp=tempfile.TemporaryDirectory()
++        self.root=Path(self.tmp.name)
++        self.code=self.root/'source.py'; self.code.write_text('version1')
++        self.kw=dict(key='candidate3',x=np.ones((12,2)),y=np.zeros(12),split={'train':[1,2],'test':[3,4]},
++                     config={'device':'cuda:0','tree_method':'hist','n_estimators':2},seed=12,
++                     preprocessing={'kind':'causal_identity','features':2},code_paths=[self.code])
++        self.patch=patch('checkpoints.model_class',return_value=Model); self.patch.start()
++        self.runtime=patch('checkpoints.runtime_fingerprint',return_value={'python':'test','platform':'test',
++                           'numpy':'test','xgboost':'test','sklearn':'test','scipy':'test','build':{'USE_CUDA':True},'gpu':'testgpu'})
++        self.runtime.start()
++    def tearDown(self): self.patch.stop(); self.runtime.stop(); self.tmp.cleanup()
++    def test_finished_model_restores_in_new_store_without_fit(self):
++        store=Checkpoints(self.root/'cache')
++        result=store.fit(**self.kw)
++        before=Model.fits
++        new=Checkpoints(self.root/'cache')
++        restored=new.fit(**self.kw)
++        self.assertEqual(Model.fits,before)
++        self.assertEqual((store.new_fits,new.reused_fits),(1,1))
++        self.assertFalse(result['reused']); self.assertTrue(restored['reused'])
++    def test_conditions_change_never_reuses_old_fit(self):
++        store=Checkpoints(self.root/'cache'); store.fit(**self.kw)
++        for field,value in [('seed',99),('split',{'train':[2],'test':[9]}),('preprocessing',{'kind':'other'})]:
++            changed=dict(self.kw,**{field:value})
++            self.assertFalse(store.fit(**changed)['reused'])
++        self.code.write_text('version2')
++        self.assertFalse(store.fit(**self.kw)['reused'])
++    def test_tampered_or_incomplete_model_is_rejected(self):
++        store=Checkpoints(self.root/'cache'); result=store.fit(**self.kw)
++        Path(result['directory'],'model.ubj').write_bytes(b'broken')
++        with self.assertRaises(CheckpointError): Checkpoints(self.root/'cache').fit(**self.kw)
++        Path(result['directory'],'receipt.json').unlink()
++        with self.assertRaises(CheckpointError): Checkpoints(self.root/'cache').fit(**self.kw)
++    def test_stage_receipts_protect_actual_outputs(self):
++        store=Checkpoints(self.root/'cache')
++        condition=store.fit(**self.kw)['condition']
++        store.save_stage('validation',condition,{'prediction.json':b'[0.1,0.2]','metrics.json':b'{"trades":2}'})
++        self.assertEqual(store.restore_stage('validation',condition)['prediction.json'],b'[0.1,0.2]')
++        self.assertIsNone(store.restore_stage('validation',dict(condition,seed=2)))
++        receipt=next((self.root/'cache'/'stages').rglob('metrics.json')); receipt.write_bytes(b'changed')
++        with self.assertRaises(CheckpointError): store.restore_stage('validation',condition)
++
++    def test_empty_fingerprints_cannot_be_saved_or_restored(self):
++        store=Checkpoints(self.root/'cache')
++        condition={key:None for key in ['input','split','config','seed','runtime','code','preprocessing']}
++        with self.assertRaises(CheckpointError): store.save_stage('bad',condition,{'metrics.json':b'{}'})
++        with self.assertRaises(CheckpointError): store.restore_stage('bad',condition)
++
++    def test_restore_only_never_fits_changed_conditions(self):
++        store=Checkpoints(self.root/'cache'); store.fit(**self.kw)
++        before=Model.fits
++        with self.assertRaises(CheckpointError): store.fit(**dict(self.kw,seed=99),reuse_only=True)
++        self.assertEqual(Model.fits,before)
++
++    def test_fit_uses_frozen_copy_and_rejects_code_change(self):
++        store=Checkpoints(self.root/'cache')
++        original=Model.fit
++        def change_external(model,x,y):
++            self.kw['x'][:]=2
++            self.assertEqual(float(x.sum()),24)
++            return original(model,x,y)
++        with patch.object(Model,'fit',change_external): store.fit(**self.kw)
++        self.kw['x'][:]=1
++        self.assertTrue(store.fit(**self.kw)['reused'])
++        def change_code(model,x,y):
++            self.code.write_text('changed during fit')
++            return original(model,x,y)
++        with patch.object(Model,'fit',change_code):
++            with self.assertRaises(CheckpointError): store.fit(**dict(self.kw,seed=77))
+--- /dev/null
++++ b/13차/tests/test_controls.py
+@@ -0,0 +1,137 @@
++import json
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import patch
++
++from controls import Controller, ControlError
++
++
++class Process:
++    def __init__(self, pid, root, command, born=12):
++        self.pid, self.root, self.command, self.born = pid, root, command, born
++        self.paused, self.alive, self.descendants = False, True, []
++    def create_time(self): return self.born
++    def cmdline(self): return ['python', '-m', 'runtime.service', self.command]
++    def cwd(self): return str(self.root)
++    def children(self, recursive=True): return self.descendants
++    def is_running(self): return self.alive
++    def suspend(self): self.paused = True
++    def resume(self): self.paused = False
++    def status(self): return 'stopped' if self.paused else 'running'
++
++
++class ControlsTests(unittest.TestCase):
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory()
++        self.root = Path(self.tmp.name)/'revision12'
++        self.work = self.root/'work'/'runtime12'
++        self.work.mkdir(parents=True)
++        (self.work/'service.json').write_text(json.dumps({'pid':123}))
++        (self.work/'service.lock').write_text('123')
++        self.process = Process(123,self.root,'run')
++        self.child = Process(124,self.root,'train-once')
++        self.process.descendants = [self.child]
++        self.procmap = {123:self.process,124:self.child}
++        self.control = Controller(self.root,Path(self.tmp.name)/'control.json',self.procmap.__getitem__)
++    def tearDown(self): self.tmp.cleanup()
++    def command(self, action, ident='one', **changes):
++        state = self.control.status()
++        args = dict(instance=state['instance'],token=state['token'],request_id=ident.ljust(8,'_'),confirm=True)
++        args.update(changes)
++        return self.control.command(action,**args)
++    def test_pause_resume_same_instance_and_children(self):
++        before = self.control.status()['instance']
++        self.command('pause')
++        self.assertTrue(self.process.paused and self.child.paused)
++        self.assertEqual(self.control.status()['state'],'paused')
++        self.command('resume','two')
++        self.assertFalse(self.process.paused or self.child.paused)
++        self.assertEqual(before,self.control.status()['instance'])
++    def test_bad_token_duplicate_and_pid_reuse_rejected(self):
++        with self.assertRaises(ControlError): self.command('pause',token='wrong')
++        self.command('pause')
++        with self.assertRaises(ControlError): self.command('resume')
++        self.process.born += 1
++        with self.assertRaises(ControlError): self.command('resume','new')
++        self.assertTrue(self.process.paused)
++    def test_other_child_rejected_with_rollback(self):
++        self.child.command = 'unrelated'
++        with self.assertRaises(ControlError): self.command('pause')
++        self.assertFalse(self.process.paused or self.child.paused)
++    def test_stop_requires_confirmation_and_preserves_intent(self):
++        with self.assertRaises(ControlError): self.command('stop',confirm=False)
++        self.command('pause','pause')
++        self.command('stop','stop')
++        self.assertTrue((self.work/'STOP').exists())
++        self.assertFalse(self.process.paused)
++        self.process.alive = False
++        self.assertEqual(self.control.status()['state'],'stopped')
++        with self.assertRaises(ControlError): self.command('resume','resume')
++    def test_controller_restart_does_not_resume_user_pause(self):
++        self.command('pause')
++        other = Controller(self.root,self.control.path,self.procmap.__getitem__)
++        self.assertEqual(other.status()['state'],'paused')
++        self.assertTrue(self.process.paused)
++
++    def test_two_controllers_observe_same_user_intent(self):
++        other=Controller(self.root,self.control.path,self.procmap.__getitem__)
++        self.command('pause')
++        self.assertEqual(other.status()['state'],'paused')
++
++    def test_interprocess_command_lock_refuses_duplicate_control(self):
++        with self.control.command_lock():
++            with self.assertRaises(ControlError): self.command('pause')
++        self.assertFalse(self.process.paused)
++
++    def test_resume_failure_never_claims_running(self):
++        self.command('pause')
++        with patch.object(self.child,'resume',side_effect=PermissionError('denied')):
++            with self.assertRaises(ControlError): self.command('resume','resume-fail')
++        self.assertNotEqual(self.control.status()['state'],'running')
++        self.assertTrue(self.control.status()['can_resume'])
++        self.assertTrue(self.process.paused)
++
++    def test_pause_rollback_attempts_root_after_child_failure(self):
++        other=Process(125,self.root,'train-once')
++        self.procmap[125]=other; self.process.descendants=[self.child,other]
++        with patch.object(other,'suspend',side_effect=PermissionError('suspend denied')):
++            with patch.object(self.child,'resume',side_effect=PermissionError('rollback denied')):
++                with self.assertRaises(ControlError): self.command('pause')
++        self.assertFalse(self.process.paused)
++        self.assertNotEqual(self.control.status()['state'],'running')
++
++    def test_pause_journal_precedes_os_suspend(self):
++        with patch('controls.atomic',side_effect=KeyboardInterrupt('crash')):
++            with self.assertRaises(KeyboardInterrupt): self.command('pause')
++        self.assertFalse(self.process.paused or self.child.paused)
++
++    def test_stop_intent_write_failure_does_not_strand_a_stop_file(self):
++        self.command('pause')
++        with patch('controls.atomic',side_effect=OSError('disk failure')):
++            with self.assertRaises(OSError): self.command('stop','stop-write')
++        self.assertFalse((self.work/'STOP').exists())
++        self.assertEqual(self.control.status()['state'],'paused')
++
++    def test_stale_lock_file_does_not_override_kernel_ownership(self):
++        self.command('pause')
++        self.control.path.with_suffix('.command.lock').write_text('dead-owner')
++        self.command('resume','resume-stale')
++        self.assertFalse(self.process.paused)
++
++    def test_crash_after_root_suspend_is_visible_and_explicitly_recoverable(self):
++        from controls import atomic as original
++        calls=[]
++        def interrupted(path,value):
++            calls.append(1)
++            if len(calls)==2: raise KeyboardInterrupt('process interrupted')
++            return original(path,value)
++        with patch('controls.atomic',side_effect=interrupted):
++            with self.assertRaises(KeyboardInterrupt): self.command('pause')
++        other=Controller(self.root,self.control.path,self.procmap.__getitem__)
++        self.assertEqual(other.status()['state'],'error')
++        self.assertIsNone(other.status()['paused_seconds'])
++        self.assertTrue(other.status()['can_resume'])
++        self.assertTrue(self.process.paused)
++        self.command('resume','explicit-recover')
++        self.assertFalse(self.process.paused)
+--- /dev/null
++++ b/13차/tests/test_gateway.py
+@@ -0,0 +1,63 @@
++import http.client
++import json
++from pathlib import Path
++import tempfile
++import threading
++import unittest
++from gateway import make_server, Estimate
++
++
++class GatewayTests(unittest.TestCase):
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory()
++        self.source = Path(self.tmp.name)/'source'
++        (self.source/'work/runtime12').mkdir(parents=True)
++        (self.source/'web').mkdir()
++        (self.source/'web/index.html').write_text('<html><head></head><body>test</body></html>')
++        self.server = make_server(0,self.source,Path(self.tmp.name)/'control.json')
++        self.thread = threading.Thread(target=self.server.serve_forever,daemon=True)
++        self.thread.start()
++    def tearDown(self):
++        self.server.shutdown(); self.server.server_close(); self.thread.join(); self.tmp.cleanup()
++    def request(self, method, path, body=None, origin=None, host=None):
++        con=http.client.HTTPConnection('127.0.0.1',self.server.server_port,timeout=3)
++        headers={'Host':host or f'127.0.0.1:{self.server.server_port}'}
++        if origin: headers['Origin']=origin
++        if body is not None: headers['Content-Type']='application/json'
++        con.request(method,path,body=json.dumps(body) if body is not None else None,headers=headers)
++        response=con.getresponse(); result=(response.status,response.read()); con.close(); return result
++    def test_same_address_serves_overlay(self):
++        status,raw=self.request('GET','/')
++        self.assertEqual(status,200)
++        self.assertIn(b'operations.js',raw)
++    def test_control_rejects_origin_token_and_wrong_instance(self):
++        self.assertEqual(self.request('POST','/api/control',{},origin='https://evil.test')[0],403)
++        self.assertEqual(self.request('POST','/api/control',{})[0],403)
++        origin=f'http://127.0.0.1:{self.server.server_port}'
++        body={'action':'pause','instance':'foreign','token':'bad','request_id':'12345678'}
++        self.assertEqual(self.request('POST','/api/control',body,origin=origin)[0],409)
++    def test_host_and_private_paths_rejected(self):
++        self.assertEqual(self.request('GET','/',host='evil.test')[0],403)
++        self.assertEqual(self.request('GET','/../controls.py')[0],404)
++        self.assertEqual(self.request('GET','/work/control.json')[0],404)
++
++
++class EstimateTests(unittest.TestCase):
++    def test_requires_advancing_observations_and_discards_paused_eta(self):
++        estimate=Estimate()
++        self.assertIsNone(estimate.observe('run',0,4,100,'training')['eta_seconds'])
++        self.assertIsNone(estimate.observe('run',1,4,110,'training')['eta_seconds'])
++        got=estimate.observe('run',2,4,120,'training')
++        self.assertAlmostEqual(got['eta_seconds'],20)
++        self.assertIsNone(estimate.observe('run',2,4,500,'paused')['eta_seconds'])
++        self.assertIsNone(estimate.observe('run',3,4,510,'training')['eta_seconds'])
++    def test_infinite_or_waiting_never_gets_eta(self):
++        estimate=Estimate()
++        for state in ['waiting_new_data','stopped','error','ready']:
++            self.assertIsNone(estimate.observe('run',1,4,100,state)['estimated_end'])
++
++    def test_eta_counts_down_and_overdue_is_unknown_not_zero(self):
++        estimate=Estimate()
++        for now,done in [(100,0),(110,1),(120,2)]: estimate.observe('run',done,4,now,'training')
++        self.assertAlmostEqual(estimate.observe('run',2,4,130,'training')['eta_seconds'],10)
++        self.assertIsNone(estimate.observe('run',2,4,150,'training')['estimated_end'])
+--- /dev/null
++++ b/13차/tests/test_real_controls.py
+@@ -0,0 +1,58 @@
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import tempfile
++import time
++import unittest
++import uuid
++
++from controls import Controller
++
++
++class RealProcessTests(unittest.TestCase):
++    def test_kernel_lock_releases_on_owner_process_exit(self):
++        with tempfile.TemporaryDirectory() as directory:
++            code=("import os,sys; from pathlib import Path; from controls import Controller; "
++                  "c=Controller(Path(sys.argv[1]),Path(sys.argv[1])/'control.json'); "
++                  "guard=c.command_lock(); guard.__enter__(); os._exit(9)")
++            child=subprocess.run([sys.executable,'-B','-X','utf8','-c',code,directory],cwd=Path(__file__).parents[1],timeout=8)
++            self.assertEqual(child.returncode,9)
++            control=Controller(Path(directory),Path(directory)/'control.json')
++            with control.command_lock():
++                self.assertTrue(control.path.with_suffix('.command.lock').exists())
++
++    def test_separate_counter_pause_resume_stop_and_no_auto_resume(self):
++        with tempfile.TemporaryDirectory() as directory:
++            root=Path(directory)
++            (root/'runtime').mkdir()
++            (root/'runtime/__init__.py').write_text('')
++            shutil.copyfile(Path(__file__).with_name('fixture_service.py'),root/'runtime/service.py')
++            worker=subprocess.Popen([sys.executable,'-m','runtime.service','run'],cwd=root,
++                                    stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
++            try:
++                work=root/'work/runtime12'
++                deadline=time.time()+8
++                while not (work/'counter.txt').exists() and time.time()<deadline: time.sleep(.05)
++                self.assertTrue((work/'counter.txt').exists())
++                control=Controller(root,root/'controller.json')
++                def command(action):
++                    state=control.status()
++                    return control.command(action,instance=state['instance'],token=state['token'],
++                                           request_id=uuid.uuid4().hex,confirm=True)
++                command('pause')
++                first=(work/'counter.txt').read_text(); time.sleep(.35)
++                self.assertEqual(first,(work/'counter.txt').read_text())
++                reloaded=Controller(root,root/'controller.json')
++                self.assertEqual(reloaded.status()['state'],'paused')
++                command('resume'); time.sleep(.35)
++                self.assertGreater(int((work/'counter.txt').read_text()),int(first))
++                command('stop'); self.assertEqual(worker.wait(timeout=8),0)
++                self.assertEqual(control.status()['state'],'stopped')
++                self.assertTrue((work/'STOP').exists())
++            finally:
++                if worker.poll() is None:
++                    import psutil
++                    owned=psutil.Process(worker.pid)
++                    if Path(owned.cwd()).resolve()==root.resolve():
++                        owned.resume(); worker.terminate(); worker.wait(timeout=5)
+--- /dev/null
++++ b/13차/tests/test_switch.py
+@@ -0,0 +1,21 @@
++from pathlib import Path
++from types import SimpleNamespace
++import unittest
++from unittest.mock import Mock,patch
++import switch_dashboard as switch
++
++
++class SwitchTests(unittest.TestCase):
++    def test_launch_failure_still_restores_original_reader(self):
++        reader=Mock(); reader.cmdline.return_value=['python','server.py','--port','8765']
++        with patch.object(switch,'launch_gateway',side_effect=OSError('launch denied')):
++            with patch.object(switch,'restore_reader') as restore:
++                with self.assertRaises(RuntimeError): switch.apply_switch(reader,None,{})
++                restore.assert_called_once()
++    def test_foreign_listener_cannot_satisfy_readiness(self):
++        root=Mock(pid=101); root.is_running.return_value=True; root.create_time.return_value=10
++        root.cmdline.return_value=['python','gateway.py','--port','8765']; root.cwd.return_value=str(switch.HERE)
++        root.children.return_value=[]
++        connection=SimpleNamespace(status='LISTEN',laddr=SimpleNamespace(ip='127.0.0.1',port=8765),pid=202)
++        with patch('switch_dashboard.psutil.net_connections',return_value=[connection]):
++            with self.assertRaises(RuntimeError): switch.listener(root,'gateway.py',switch.HERE)
+--- /dev/null
++++ b/13차/web/operations.css
+@@ -0,0 +1,45 @@
++.ops-strip { margin:-12px 0 24px; padding:0 0 16px; border-bottom:1px solid var(--color-border); color:var(--color-text-primary); font:inherit; min-width:0; }
++.ops-strip * { box-sizing:border-box; letter-spacing:0; }
++.ops-head { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; margin-bottom:12px; }
++.ops-head h2 { font-size:14px; }
++#ops-state { color:var(--color-primary); font-size:12px; }
++.ops-muted,.ops-count,.ops-end,.ops-details { color:var(--color-text-secondary); font-size:11px; }
++.ops-controls { display:flex; flex-wrap:wrap; gap:6px; margin-left:auto; }
++.ops-strip button { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:40px; padding:8px 10px; border:1px solid var(--color-border); border-radius:6px; background:var(--color-background-surface); color:var(--color-text-primary); font:inherit; font-size:12px; cursor:pointer; }
++.ops-strip button svg { width:16px; height:16px; flex:none; }
++.ops-strip button:hover:not(:disabled) { background:var(--color-background-hover); border-color:var(--color-primary); }
++.ops-strip button:focus-visible,.ops-details summary:focus-visible { outline:2px solid var(--color-primary); outline-offset:3px; }
++.ops-strip button:disabled { opacity:0.48; cursor:not-allowed; }
++.ops-progress { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
++.ops-stage { min-width:0; }
++.ops-stage-head { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 12px; min-height:26px; font-size:11px; }
++.ops-stage-head h3 { font-size:12px; }
++.ops-stage-head>strong { margin-left:auto; font-size:14px; }
++.ops-stage-head>span { color:var(--color-text-secondary); }
++.ops-meter { height:7px; overflow:hidden; background:var(--color-background-hover); border-radius:3px; margin:4px 0 6px; }
++.ops-meter>span { display:block; height:100%; width:0; }
++.ops-training>span { background:linear-gradient(90deg,#187cb0,#32bca4); }
++.ops-collection>span { background:linear-gradient(90deg,#9a7512,#d56b7b); }
++.ops-meter[data-unknown="true"] { border:1px dashed var(--color-border); background:transparent; }
++.ops-eta { display:block; font-size:16px; line-height:1.5; margin-top:4px; font-variant-numeric:tabular-nums; }
++.ops-end { display:block; min-height:18px; }
++.ops-strip strong,.ops-count { font-variant-numeric:tabular-nums; }
++.ops-strip p,.ops-strip dd,.ops-end,.ops-eta,.ops-count { overflow-wrap:anywhere; }
++.ops-details { margin-top:12px; }
++.ops-details summary { cursor:pointer; width:fit-content; padding:4px 0; min-height:30px; color:var(--color-text-primary); }
++.ops-details p { margin:10px 0; line-height:1.7; }
++.ops-facts { display:grid; gap:8px; margin:12px 0; }
++.ops-facts>div { display:grid; grid-template-columns:120px minmax(0,1fr); gap:12px; }
++.ops-facts dt { color:var(--color-text-primary); }
++.ops-facts dd { margin:0; }
++.ops-error { margin:10px 0 0; padding:8px 12px; border-left:3px solid var(--negative); color:var(--negative); font-size:12px; white-space:pre-wrap; }
++.ops-strip[data-unavailable="true"] #ops-state { color:var(--negative); }
++#ops-dialog { width:min(480px,calc(100% - 32px)); max-height:calc(100dvh - 32px); overflow:auto; padding:24px; border:1px solid var(--color-border); border-radius:8px; background:var(--color-background-surface); color:var(--color-text-primary); font:inherit; }
++#ops-dialog::backdrop { background:rgb(0 0 0 / 45%); }
++#ops-dialog h2 { font-size:17px; margin:0 0 12px; }
++#ops-dialog p { font-size:13px; line-height:1.7; margin:12px 0; }
++.ops-dialog-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:20px; }
++#ops-confirm { color:var(--negative); }
++@media(max-width:1000px) { .ops-head { gap:8px 12px; } .ops-controls { margin-left:0; } .ops-progress { gap:16px; } }
++@media(max-width:600px) { .ops-strip { margin-top:-8px; } .ops-progress { grid-template-columns:minmax(0,1fr); gap:16px; } .ops-controls { width:100%; } .ops-controls button { flex:1; min-width:0; padding-inline:6px; } .ops-facts>div { grid-template-columns:minmax(0,1fr); gap:2px; } .ops-eta { font-size:15px; } #ops-dialog { padding:20px; } }
++@media(prefers-reduced-motion:reduce) { .ops-strip * { animation:none!important; transition:none!important; } }
+--- /dev/null
++++ b/13차/web/operations.js
+@@ -0,0 +1,235 @@
++(function (root) {
++  'use strict';
++  const finite = value => typeof value === 'number' && Number.isFinite(value) && value >= 0;
++  const count = value => finite(value) && Number.isInteger(value);
++  const format = value => finite(value) ? value.toLocaleString('ko-KR', {maximumFractionDigits:1}) : '미확인';
++  const text = value => typeof value === 'string' && value.trim() ? value : '미확인';
++  function time(value) {
++    return typeof value === 'string' && /T.*(?:Z|[+-]\d{2}:\d{2})$/.test(value) ? Date.parse(value) : NaN;
++  }
++  function fresh(value, now) {
++    const age = now - time(value);
++    return Number.isFinite(age) && age >= -5000 && age <= 10000;
++  }
++  function duration(seconds) {
++    if (!finite(seconds)) return '미확정';
++    if (seconds < 60) return seconds === 0 ? '0분' : '1분 미만';
++    if (seconds < 3600) return format(seconds / 60) + '분';
++    if (seconds < 86400) return format(seconds / 3600) + '시간';
++    return format(seconds / 86400) + '일';
++  }
++  function bytes(value) {
++    if (!finite(value)) return '용량 미확인';
++    const divisor = value >= 1e12 ? 1e12 : value >= 1e9 ? 1e9 : 1e6;
++    const unit = divisor === 1e12 ? 'TB' : divisor === 1e9 ? 'GB' : 'MB';
++    return (value > 0 && value / divisor < 0.1 ? '0.1 미만' : format(value / divisor)) + ' ' + unit;
++  }
++  function speed(value,unit) {
++    if (!finite(value) || value === 0) return '속도 미확인';
++    if (value >= 1) return format(value) + ' ' + unit + '/초';
++    if (value * 60 >= 1) return format(value * 60) + ' ' + unit + '/분';
++    if (value * 3600 >= 1) return format(value * 3600) + ' ' + unit + '/시간';
++    return (value * 86400 < 0.1 ? '0.1 미만' : format(value * 86400)) + ' ' + unit + '/일';
++  }
++  function date(value) {
++    const ms = time(value);
++    return Number.isFinite(ms) ? new Intl.DateTimeFormat('ko-KR', {
++      timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'
++    }).format(ms) + ' (Asia/Seoul · KST)' : null;
++  }
++  const labels = {running:'실행 중',paused:'일시정지',stopping:'중지 처리 중',stopped:'중지됨',
++    changed:'실행 변경됨',unavailable:'확인 불가',training:'학습 중',collecting:'수집 중',waiting:'대기',
++    waiting_data:'자료 대기',waiting_new_data:'새 평가 자료 대기',ready:'초기 목표 달성',idle:'대기',error:'오류',failed:'실패',complete:'완료',completed:'완료'};
++  function progressView(value, unit, active, now) {
++    const p = value || {};
++    const ratio = count(p.done) && count(p.total) && p.total > 0 && p.done <= p.total ? p.done / p.total : null;
++    const eligible = active && fresh(p.observed_at, now) && ['running','training','collecting'].includes(p.state) && ratio !== null;
++    const eta = eligible && finite(p.eta_seconds) ? duration(p.eta_seconds) : '미확정';
++    const range = eligible && finite(p.eta_low_seconds) && finite(p.eta_high_seconds) && p.eta_low_seconds <= p.eta_high_seconds ?
++      duration(p.eta_low_seconds) + ' ~ ' + duration(p.eta_high_seconds) : '';
++    return {ratio, count:(count(p.done) ? format(p.done) : '미확인') + ' / ' + (count(p.total) && p.total > 0 ? format(p.total) : '미확정') + ' ' + unit +
++        (unit === '행' && count(p.accumulated_rows) ? ' · 총 누적 ' + format(p.accumulated_rows) + '행' : ''),
++      percent:ratio === null ? '진행률 미확정' : (ratio * 100).toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1}) + '%',
++      eta:'남은 시간 ' + eta + (range ? ' · ' + range : ''),
++      end:eligible && finite(p.eta_seconds) && date(p.estimated_end) ? '예상 종료 ' + date(p.estimated_end) : '예상 종료 미확정',
++      state:labels[p.state] || text(p.state), reason:text(p.reason),
++      rate:speed(p.rate,unit), observed:date(p.observed_at) || '관측 시각 없음'};
++  }
++  function viewModel(data, {now = Date.now(), failed = false, pending = false} = {}) {
++    const p = data || {}, c = p.control || {};
++    const stale = !fresh(p.observed_at, now);
++    const valid = !stale && !failed && !pending && c.scope === 'whole_service' &&
++      typeof c.instance === 'string' && Boolean(c.instance.trim()) && typeof c.token === 'string' && Boolean(c.token);
++    const active = !stale && !failed && !pending && c.state === 'running';
++    const checkpoint = p.checkpoint || {};
++    return {stale, state:labels[c.state] || '확인 불가',
++      allowed:{pause:Boolean(valid && c.state === 'running' && c.can_pause === true),
++        resume:Boolean(valid && ['paused','error'].includes(c.state) && c.can_resume === true),
++        stop:Boolean(valid && ['running','paused','error','stopping'].includes(c.state) && c.can_stop === true)},
++      training:progressView(p.progress && p.progress.training, '후보', active, now),
++      collection:progressView(p.progress && p.progress.collection, '행', active, now),
++      checkpoint:'체크포인트 ' + (checkpoint.state === 'staged' ? '별도 시험 준비' : '미확인') +
++        ' · 신규 ' + (count(checkpoint.new_fits) ? format(checkpoint.new_fits) : '미확인') +
++        ' · 재사용 ' + (count(checkpoint.reused_fits) ? format(checkpoint.reused_fits) : '미확인') +
++        ' · ' + (typeof checkpoint.note === 'string' ? checkpoint.note : '별도 시험 검증 · 현재12차 미적용'),
++      bytes:bytes(p.data_bytes), paused:'누적 일시정지 ' + duration(c.paused_seconds),
++      controlError:typeof c.error === 'string' ? c.error : '',
++      observed:date(p.observed_at) || '관측 시각 없음'};
++  }
++  // 조회 시작 시 세대 번호를 고정하여 제어 전의 늦은 응답이 제어 결과를 덮지 않게 합니다.
++  function createSession({fetcher, now = Date.now, uuid = () => root.crypto.randomUUID(), onChange = () => {}}) {
++    let data = null, pending = false, failed = true, error = '', generation = 0;
++    const snapshot = () => ({data,pending,failed,error});
++    const publish = () => onChange(snapshot());
++    const target = () => data && data.control ? {instance:data.control.instance,token:data.control.token} : null;
++    const matches = value => value && target() && value.instance === target().instance && value.token === target().token;
++    return {snapshot, target, matches, version:() => generation,
++      update(value, version = generation) {
++        if (pending || version !== generation) return;
++        if (!value || !value.control || !value.progress) { this.fail('운영 상태 응답 형식 오류'); return; }
++        data = value; failed = false; error = ''; publish();
++      },
++      fail(message, version = generation) {
++        if (pending || version !== generation) return;
++        failed = true; error = String(message); publish();
++      },
++      async act(action, confirmed = false, expected = target()) {
++        const view = viewModel(data, {now:now(),failed,pending});
++        if (!Object.hasOwn(view.allowed,action) || !view.allowed[action] || !matches(expected) || (action === 'stop' && confirmed !== true)) return false;
++        const c = data.control;
++        pending = true; generation++; error = ''; publish();
++        const controller = new AbortController();
++        const timer = setTimeout(() => controller.abort(), 8000);
++        try {
++          const body = {action,instance:c.instance,token:c.token,request_id:uuid()};
++          if (action === 'stop') body.confirm = true;
++          const response = await fetcher('/api/control', {method:'POST',credentials:'same-origin',
++            headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:controller.signal});
++          const result = await response.json();
++          if (!response.ok || result.ok !== true || !result.control) throw new Error(typeof result.error === 'string' ? result.error : 'HTTP ' + response.status);
++          data = {...data,control:result.control};
++          return true;
++        } catch (cause) {
++          failed = true;
++          error = cause.name === 'AbortError' ? '제어 응답 시간 초과 · 실제 상태를 다시 확인합니다. 자동 재전송하지 않습니다.' : String(cause.message || cause);
++          return false;
++        } finally { clearTimeout(timer); pending = false; generation++; publish(); }
++      }};
++  }
++  function createPoller({fetcher, onData, onError, version = () => 0, schedule = setTimeout, cancel = clearTimeout}) {
++    let busy = false, disposed = false, timer = null, controller = null;
++    async function request() {
++      if (disposed || busy) return false;
++      if (timer !== null) cancel(timer);
++      timer = null; busy = true; const current = version();
++      controller = new AbortController();
++      const timeout = schedule(() => controller && controller.abort(), 8000);
++      try {
++        const response = await fetcher('/api/operations', {method:'GET',cache:'no-store',credentials:'same-origin',headers:{Accept:'application/json'},signal:controller.signal});
++        if (!response.ok) throw new Error('HTTP ' + response.status);
++        const value = await response.json();
++        if (!disposed) onData(value,current);
++      } catch (cause) {
++        if (!disposed) onError(cause.name === 'AbortError' ? '운영 상태 조회 시간 초과' : String(cause.message || cause),current);
++      } finally {
++        cancel(timeout); busy = false; controller = null;
++        if (!disposed) timer = schedule(request,1000);
++      }
++      return true;
++    }
++    return {request,dispose() { disposed = true; if (timer !== null) cancel(timer); if (controller) controller.abort(); }};
++  }
++  const markup = `
++    <div class="ops-head"><h2 id="ops-title">서비스 운영</h2><span id="ops-state" role="status">상태 확인 중</span>
++      <span id="ops-bytes" class="ops-muted">용량 미확인</span>
++      <div class="ops-controls" aria-label="전체 서비스 제어">
++        <button id="ops-pause" type="button" title="수집·학습·모의판단 전체 일시정지" disabled><i data-lucide="pause" aria-hidden="true"></i><span>일시정지</span></button>
++        <button id="ops-resume" type="button" title="일시정지한 같은 PID 재개" disabled><i data-lucide="play" aria-hidden="true"></i><span>재개</span></button>
++        <button id="ops-stop" type="button" title="전체 서비스 중지 확인" disabled><i data-lucide="flag" aria-hidden="true"></i><span>중지</span></button>
++      </div>
++    </div>
++    <div class="ops-progress">
++      <div class="ops-stage"><div class="ops-stage-head"><h3>후보 학습</h3><span id="ops-training-state"></span><strong id="ops-training-percent"></strong></div>
++        <div id="ops-training-meter" class="ops-meter ops-training" role="progressbar" aria-label="완료 후보 비율" aria-valuemin="0" aria-valuemax="100"><span id="ops-training-fill"></span></div>
++        <div class="ops-count" id="ops-training-count"></div><strong class="ops-eta" id="ops-training-eta"></strong><span class="ops-end" id="ops-training-end"></span></div>
++      <div class="ops-stage"><div class="ops-stage-head"><h3>자료 수집</h3><span id="ops-collection-state"></span><strong id="ops-collection-percent"></strong></div>
++        <div id="ops-collection-meter" class="ops-meter ops-collection" role="progressbar" aria-label="수집 행 비율" aria-valuemin="0" aria-valuemax="100"><span id="ops-collection-fill"></span></div>
++        <div class="ops-count" id="ops-collection-count"></div><strong class="ops-eta" id="ops-collection-eta"></strong><span class="ops-end" id="ops-collection-end"></span></div>
++    </div>
++    <p id="ops-error" class="ops-error" role="alert" hidden></p>
++    <details class="ops-details"><summary>운영 근거 · 제어 범위 · 복구</summary>
++      <p>제어 범위는 자료 수집·학습·모의판단 전체 서비스입니다. 실제 주문은 없으며 강제 매도를 수행하지 않습니다. 재개는 일시정지한 같은 PID에만 적용됩니다. 종료한 PID는 재개할 수 없으며 재시작 버튼은 제공하지 않습니다.</p>
++      <p>완료 후보 수는 부스팅 라운드 진행률이 아닙니다. 무기한 수집·모의판단에는 전체 분모나 종료 ETA가 없습니다. 유한 작업의 예상 시간은 서버의 실제 관측 속도를 사용하며 확정 종료를 보장하지 않습니다. 일시정지 시간은 활성 처리시간에서 제외합니다.</p>
++      <dl class="ops-facts"><div><dt>학습 근거</dt><dd id="ops-training-reason"></dd></div><div><dt>수집 근거</dt><dd id="ops-collection-reason"></dd></div><div><dt>일시정지</dt><dd id="ops-paused"></dd></div><div><dt>상태 관측</dt><dd id="ops-observed"></dd></div><div><dt>복구 체크포인트</dt><dd id="ops-checkpoint"></dd></div></dl>
++      <p>조회는 1초 간격이며 이전 응답 후 다음 조회를 예약합니다. 조회 실패 또는 10초 초과 자료에서는 제어와 과거 ETA를 숨깁니다. 제어 응답이 불확실하면 상태만 다시 조회하고 명령을 자동 재전송하지 않습니다.</p>
++    </details>
++    <dialog id="ops-dialog" aria-labelledby="ops-dialog-title" aria-describedby="ops-dialog-description"><h2 id="ops-dialog-title">전체 서비스를 중지할까요?</h2>
++      <p id="ops-dialog-description">자료 수집·학습·모의판단 전체를 중지합니다. 미완료 작업은 손실될 수 있습니다. 실제 주문이나 강제 매도는 수행하지 않습니다. 종료한 PID는 재개할 수 없으며 현재 12차에는 복구 체크포인트가 적용되지 않았습니다.</p>
++      <p id="ops-dialog-status" role="status"></p><div class="ops-dialog-actions"><button id="ops-cancel" type="button" autofocus>취소</button><button id="ops-confirm" type="button"><i data-lucide="flag" aria-hidden="true"></i>전체 중지</button></div>
++    </dialog>`;
++  function boot() {
++    const doc = root.document;
++    const anchor = doc.querySelector('.service-strip');
++    if (!anchor || doc.getElementById('operations-strip')) return null;
++    const strip = doc.createElement('section');
++    strip.id = 'operations-strip'; strip.className = 'ops-strip'; strip.setAttribute('aria-labelledby','ops-title');
++    strip.innerHTML = markup; anchor.insertAdjacentElement('afterend',strip);
++    const $ = id => doc.getElementById('ops-' + id);
++    const put = (id,value) => { $(id).textContent = value; };
++    const dialog = $('dialog'); let confirmationTarget = null;
++    function render(state) {
++      const v = viewModel(state.data, {failed:state.failed,pending:state.pending});
++      put('state',state.pending ? '제어 처리 중' : state.failed ? '조회 실패 · 제어 잠금' : v.stale ? '오래된 자료 · 제어 잠금' : v.state);
++      strip.dataset.unavailable = String(state.failed || v.stale);
++      strip.setAttribute('aria-busy',String(state.pending));
++      put('bytes',v.bytes); put('paused',v.paused); put('observed',v.observed); put('checkpoint',v.checkpoint);
++      for (const key of ['training','collection']) {
++        const p = v[key];
++        for (const field of ['state','percent','count','eta','end']) put(key + '-' + field,p[field]);
++        put(key + '-reason',p.reason + ' · ' + p.rate + ' · ' + p.observed);
++        const meter = $(key + '-meter'); meter.dataset.unknown = String(p.ratio === null);
++        $(key + '-fill').style.width = (p.ratio === null ? 0 : p.ratio * 100) + '%';
++        meter.setAttribute('aria-valuetext',p.percent + ' · ' + p.count);
++        if (p.ratio === null) meter.removeAttribute('aria-valuenow');
++        else meter.setAttribute('aria-valuenow',String(p.ratio * 100));
++      }
++      for (const action of ['pause','resume','stop']) $(action).disabled = !v.allowed[action];
++      $('confirm').disabled = !v.allowed.stop || !session.matches(confirmationTarget);
++      if (dialog.open) put('dialog-status',$('confirm').disabled ? '상태 또는 대상이 변경되어 중지할 수 없습니다. 취소 후 최신 상태를 확인해 주세요.' : '');
++      const error = state.error || v.controlError;
++      $('error').hidden = !error; put('error',error);
++    }
++    const session = createSession({fetcher:root.fetch.bind(root),onChange:render});
++    const poller = createPoller({fetcher:root.fetch.bind(root),version:session.version,
++      onData:(value,version) => session.update(value,version),onError:(message,version) => session.fail(message,version)});
++    async function act(action,confirmed,target) {
++      await session.act(action,confirmed,target);
++      poller.request();
++    }
++    $('pause').addEventListener('click',() => act('pause'));
++    $('resume').addEventListener('click',() => act('resume'));
++    $('stop').addEventListener('click',() => {
++      if (!viewModel(session.snapshot().data,session.snapshot()).allowed.stop) return;
++      confirmationTarget = session.target(); render(session.snapshot());
++      dialog.showModal(); $('cancel').focus();
++    });
++    const close = () => { dialog.close(); confirmationTarget = null; $('stop').focus(); };
++    $('cancel').addEventListener('click',close);
++    dialog.addEventListener('cancel',event => { event.preventDefault(); close(); });
++    $('confirm').addEventListener('click',() => { const target = confirmationTarget; close(); act('stop',true,target); });
++    const vendors = root.UpbitVendors;
++    if (vendors && vendors.createIcons) vendors.createIcons({icons:vendors.icons});
++    render(session.snapshot()); poller.request();
++    const freshnessTimer = root.setInterval(() => render(session.snapshot()),1000);
++    const dispose = () => { poller.dispose(); root.clearInterval(freshnessTimer); };
++    root.addEventListener('pagehide',dispose,{once:true});
++    root.addEventListener('pageshow',event => { if (event.persisted) root.location.reload(); });
++    return {session,poller,dispose};
++  }
++  const api = {duration,bytes,viewModel,createSession,createPoller,markup,boot};
++  if (typeof module === 'object' && module.exports) module.exports = api;
++  else if (root.document) {
++    if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded',boot,{once:true});
++    else boot();
++  }
++})(typeof window !== 'undefined' ? window : globalThis);
+--- /dev/null
++++ b/13차/web/operations.test.cjs
+@@ -0,0 +1,206 @@
++'use strict';
++const {test} = require('node:test');
++const assert = require('node:assert/strict');
++const fs = require('node:fs');
++const vm = require('node:vm');
++const op = require('./operations.js');
++const NOW = Date.parse('2026-12-02T22:00:00Z');
++const stamp = new Date(NOW).toISOString();
++function payload(state = 'running') {
++  return {control:{state, instance:'pid:123:start', token:'token', scope:'whole_service', paused_seconds:120,
++    can_pause:true, can_resume:true, can_stop:true}, observed_at:stamp, data_bytes:1500000000,
++    progress:{training:{state:'training', done:2,total:8,unit:'후보',eta_seconds:3600,
++      eta_low_seconds:3000,eta_high_seconds:4000,estimated_end:'2026-12-02T23:00:00Z',rate:0.01,reason:'실측',observed_at:stamp},
++    collection:{state:'collecting',done:125,total:null,unit:'행',eta_seconds:100,estimated_end:stamp,observed_at:stamp}},
++    checkpoint:{state:'staged',new_fits:null,reused_fits:null,note:'별도 시험 검증 · 현재12차 미적용'}};
++}
++test('유한 후보 분모만 진행률과 서울 시간 ETA로 표시', () => {
++  const view = op.viewModel(payload(), {now:NOW});
++  assert.equal(view.training.ratio,0.25);
++  assert.match(view.training.count,/2 \/ 8 후보/);
++  assert.match(view.training.eta,/시간/);
++  assert.match(view.training.end,/2026.*12.*03.*Asia\/Seoul/);
++  assert.equal(view.collection.ratio,null);
++  assert.match(view.collection.eta,/미확정/);
++  assert.doesNotMatch(view.collection.end,/2026/);
++});
++test('작은 양의 관측 속도를 0으로 표시하지 않고 진행률은 한 자리 소수', () => {
++  const view=op.viewModel(payload(),{now:NOW});
++  assert.equal(view.training.percent,'25.0%');
++  assert.match(view.training.rate,/36.*후보\/시간/);
++});
++test('대기·중지·오류·일시정지와 오래된 자료는 과거 ETA를 숨김', () => {
++  for (const state of ['waiting','stopped','error','failed','paused','idle','waiting_data']) {
++    const p = payload(); p.progress.training.state = state;
++    assert.equal(op.viewModel(p,{now:NOW}).training.end,'예상 종료 미확정');
++  }
++  for (const state of ['paused','stopping','stopped','changed','unavailable']) {
++    assert.equal(op.viewModel(payload(state),{now:NOW}).training.end,'예상 종료 미확정');
++  }
++  for (const options of [{now:NOW+10001},{now:NOW,failed:true}]) {
++    const view=op.viewModel(payload(),options);
++    assert.deepEqual(view.allowed,{pause:false,resume:false,stop:false});
++    assert.equal(view.training.end,'예상 종료 미확정');
++  }
++  const p=payload(); p.progress.training.observed_at=new Date(NOW-10001).toISOString();
++  assert.equal(op.viewModel(p,{now:NOW}).training.end,'예상 종료 미확정');
++});
++test('상태·권한·인스턴스·범위·토큰을 함께 검사', () => {
++  assert.deepEqual(op.viewModel(payload(),{now:NOW}).allowed,{pause:true,resume:false,stop:true});
++  assert.deepEqual(op.viewModel(payload('paused'),{now:NOW}).allowed,{pause:false,resume:true,stop:true});
++  for (const edit of [p=>p.control.instance=null,p=>p.control.token='',p=>p.control.scope='training',p=>p.control.can_pause=false]) {
++    const p=payload(); edit(p); assert.equal(op.viewModel(p,{now:NOW}).allowed.pause,false);
++  }
++  assert.equal(op.viewModel(payload(),{now:NOW,pending:true}).allowed.stop,false);
++});
++test('잘못된 분모와 누락된 체크포인트 수치는 꾸미지 않음', () => {
++  for (const total of [null,0,-1,Infinity,1,2.5]) {
++    const p=payload(); p.progress.training.total=total;
++    assert.equal(op.viewModel(p,{now:NOW}).training.ratio,null);
++  }
++  const view=op.viewModel(payload(),{now:NOW});
++  assert.match(view.checkpoint,/미확인/);
++  assert.match(view.checkpoint,/현재12차 미적용/);
++  assert.doesNotMatch(view.checkpoint,/신규 0/);
++});
++test('용량은 MB·GB·TB, 시간은 분·시간·일이며 null은 미확정', () => {
++  assert.equal(op.bytes(0),'0 MB');
++  assert.equal(op.bytes(1500000),'1.5 MB');
++  assert.equal(op.bytes(1500000000),'1.5 GB');
++  assert.equal(op.bytes(1500000000000),'1.5 TB');
++  assert.equal(op.bytes(null),'용량 미확인');
++  assert.match(op.duration(30),/분/);
++  assert.match(op.duration(7200),/시간/);
++  assert.match(op.duration(172800),/일/);
++  assert.equal(op.duration(null),'미확정');
++});
++function clock() {
++  const timers=new Map(); let id=0;
++  return {timers,schedule:(fn,ms)=>{timers.set(++id,{fn,ms}); return id;},cancel:id=>timers.delete(id)};
++}
++test('1초 폴링은 중복되지 않고 실패 후에도 1초, dispose 후 갱신 없음', async () => {
++  const c=clock(); let resolve, calls=0, received=0;
++  const poll=op.createPoller({...c,fetcher:()=>{calls++;return new Promise(r=>resolve=r);},onData:()=>received++,onError:()=>{}});
++  const first=poll.request(); await poll.request(); assert.equal(calls,1);
++  resolve({ok:true,json:async()=>payload()}); await first;
++  assert.equal(received,1); assert.ok([...c.timers.values()].some(t=>t.ms===1000));
++  const second=poll.request(); poll.dispose(); resolve({ok:true,json:async()=>payload()}); await second;
++  assert.equal(received,1); assert.equal(c.timers.size,0);
++  const failed=op.createPoller({...c,fetcher:async()=>{throw Error('offline');},onData:()=>{},onError:()=>received++});
++  await failed.request(); assert.equal(received,2); assert.ok([...c.timers.values()].some(t=>t.ms===1000)); failed.dispose();
++});
++test('명시적 제어 요청에만 JSON POST, 동일 인스턴스와 UUID, 중지는 확인 필수', async () => {
++  const requests=[]; let resolve; const changes=[];
++  const session=op.createSession({now:()=>NOW,uuid:()=> 'uuid-1',onChange:s=>changes.push(s),
++    fetcher:(url,opts)=>{requests.push({url,opts});return new Promise(r=>resolve=r);}});
++  session.update(payload()); assert.equal(requests.length,0);
++  assert.equal(await session.act('stop'),false); assert.equal(requests.length,0);
++  const running=session.act('pause'); assert.equal(session.snapshot().pending,true);
++  assert.equal(await session.act('pause'),false); assert.equal(requests.length,1);
++  assert.equal(requests[0].url,'/api/control');
++  assert.equal(requests[0].opts.headers['Content-Type'],'application/json');
++  assert.deepEqual(JSON.parse(requests[0].opts.body),{action:'pause',instance:'pid:123:start',token:'token',request_id:'uuid-1'});
++  resolve({ok:true,json:async()=>({ok:true,control:payload('paused').control})}); await running;
++  const resumed=session.act('resume');
++  assert.equal(JSON.parse(requests[1].opts.body).instance,'pid:123:start');
++  resolve({ok:true,json:async()=>({ok:true,control:payload().control})}); await resumed;
++  const stopped=session.act('stop',true);
++  assert.equal(JSON.parse(requests[2].opts.body).confirm,true);
++  resolve({ok:true,json:async()=>({ok:true,control:payload('stopped').control})}); await stopped;
++  assert.equal(await session.act('resume'),false);
++});
++test('409/403/500 원문 오류 표시 및 성공한 새 조회까지 제어 잠금', async () => {
++  for (const status of [409,403,500]) {
++    const session=op.createSession({now:()=>NOW,uuid:()=> 'uuid',onChange:()=>{},
++      fetcher:async()=>({ok:false,status,json:async()=>({error:'instance changed <unsafe>'})})});
++    session.update(payload()); await session.act('pause');
++    assert.match(session.snapshot().error,/instance changed <unsafe>/);
++    assert.equal(session.snapshot().failed,true);
++    assert.equal(await session.act('pause'),false);
++    session.update(payload()); assert.equal(session.snapshot().failed,false);
++  }
++});
++test('조회와 POST 경합에서 늦은 조회는 제어 결과를 덮어쓰지 않음', async () => {
++  const session=op.createSession({now:()=>NOW,uuid:()=> 'uuid',onChange:()=>{},
++    fetcher:async()=>({ok:true,json:async()=>({ok:true,control:payload('paused').control})})});
++  session.update(payload()); const old=session.version();
++  await session.act('pause'); session.update(payload(),old);
++  assert.equal(session.snapshot().data.control.state,'paused');
++});
++test('동결된 확인창의 대상이 바뀌면 중지 요청을 보내지 않음', async () => {
++  let calls=0;
++  const session=op.createSession({now:()=>NOW,uuid:()=> 'uuid',onChange:()=>{},fetcher:async()=>{calls++;}});
++  session.update(payload()); const target=session.target();
++  const changed=payload(); changed.control.instance='pid:456:start'; session.update(changed);
++  assert.equal(await session.act('stop',true,target),false); assert.equal(calls,0);
++});
++test('삽입 위치·Lucide·접힌 설명·중지 확인 접근성·기존 토큰을 보존', () => {
++  assert.match(op.markup,/data-lucide="pause"/);
++  assert.match(op.markup,/data-lucide="play"/);
++  assert.match(op.markup,/data-lucide="flag"/);
++  assert.match(op.markup,/<details/);
++  assert.doesNotMatch(op.markup,/<details[^>]* open/);
++  assert.match(op.markup,/<dialog[^>]*aria-labelledby/);
++  assert.match(op.markup,/강제 매도/);
++  assert.match(op.markup,/같은 PID/);
++  assert.match(op.markup,/부스팅/);
++  const source=fs.readFileSync(require.resolve('./operations.js'),'utf8');
++  assert.match(source,/insertAdjacentElement\('afterend'/);
++  assert.doesNotMatch(source,/\/api\/(status|order|restart)/);
++  const css=fs.readFileSync(__dirname+'/operations.css','utf8');
++  assert.match(css,/var\(--color-/); assert.match(css,/:focus-visible/);
++  assert.match(css,/@media/); assert.match(css,/prefers-reduced-motion/);
++  assert.equal((css.match(/linear-gradient/g)||[]).length,2);
++});
++async function mounted() {
++  const elements=new Map(), requests=[], intervals=[]; let icons=0, focused=null;
++  const c=clock();
++  class Element {
++    constructor() { this.handlers={}; this.dataset={}; this.style={}; this.attributes={}; this.disabled=false; this.open=false; }
++    set id(value) { this.name=value; elements.set(value,this); }
++    get id() { return this.name; }
++    set innerHTML(value) {
++      for (const match of value.matchAll(/id="([^"]+)"/g)) { const el=new Element(); el.id=match[1]; }
++    }
++    setAttribute(key,value) { this.attributes[key]=value; }
++    removeAttribute(key) { delete this.attributes[key]; }
++    addEventListener(key,fn) { this.handlers[key]=fn; }
++    showModal() { this.open=true; }
++    close() { this.open=false; }
++    focus() { focused=this.id; }
++  }
++  const anchor={insertAdjacentElement:(position,el)=>{assert.equal(position,'afterend');assert.equal(el.id,'operations-strip');}};
++  const document={readyState:'complete',querySelector:selector=>selector==='.service-strip'?anchor:null,
++    createElement:()=>new Element(),getElementById:id=>elements.get(id)||null};
++  const window={document,crypto:{randomUUID:()=> 'dom-uuid'},
++    UpbitVendors:{icons:{Pause:true},createIcons:opts=>{assert.ok(opts.icons.Pause);icons++;}},
++    setInterval:fn=>{intervals.push(fn);return intervals.length;},clearInterval:()=>{},addEventListener:()=>{},
++    fetch:async(url,opts)=>{
++      requests.push({url,opts});
++      return {ok:true,json:async()=>url==='/api/operations'?payload():{ok:true,control:payload('stopped').control}};
++    }};
++  const source=fs.readFileSync(require.resolve('./operations.js'),'utf8');
++  vm.runInNewContext(source,{window,AbortController,Intl,Date:class extends Date {static now(){return NOW;}},
++    setTimeout:c.schedule,clearTimeout:c.cancel});
++  for(let i=0;i<8;i++) await Promise.resolve();
++  return {elements,requests,intervals,icons,focused:()=>focused,$:id=>elements.get('ops-'+id)};
++}
++test('기존 vendor로 Lucide 생성, 상태 렌더, 확인 취소는 POST하지 않음', async () => {
++  const ui=await mounted();
++  assert.equal(ui.icons,1);
++  assert.equal(ui.$('pause').disabled,false);
++  assert.equal(ui.$('resume').disabled,true);
++  assert.equal(ui.$('training-fill').style.width,'25%');
++  ui.$('stop').handlers.click(); assert.equal(ui.$('dialog').open,true);
++  assert.equal(ui.focused(),'ops-cancel');
++  ui.$('cancel').handlers.click(); assert.equal(ui.$('dialog').open,false);
++  assert.equal(ui.requests.filter(r=>r.opts.method==='POST').length,0);
++  assert.equal(ui.focused(),'ops-stop');
++});
++test('명시적 중지 확인만 POST하고 종료 후 모든 제어 비활성', async () => {
++  const ui=await mounted(); ui.$('stop').handlers.click(); ui.$('confirm').handlers.click();
++  for(let i=0;i<8;i++) await Promise.resolve();
++  const post=ui.requests.filter(r=>r.opts.method==='POST');
++  assert.equal(post.length,1); assert.equal(JSON.parse(post[0].opts.body).confirm,true);
++  assert.equal(ui.$('resume').disabled,true);
++});
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,9 @@
++> 최신 운영 화면: [13차](13차/README.md). 기존 주소의 실제 화면·제어를 개선했으며 연구 실행과 동결 코드는 보존했습니다. 별도 체크포인트 시험과 현재 12차 미적용 범위를 구분합니다. 아래 이전 안내는 차수 이력입니다.
++
++| 차수 | 폴더 | 상세 설명 | 전체 비교 |
++|---|---|---|---|
++| 13차 | [코드](13차) | [다섯 수준 설명](13차/docs/reading-levels.md) | [전체 비교](13차/전체비교.md) |
++
+ > 최신 실험: [12차](12차/README.md). 새 CUDA 연구와 가상계좌 화면이며 첫 후보는 미채택했습니다. 상시 실행·수정판 수익 검증은 미완료입니다. 아래 기존 소개는 이전 차수 이력으로 보존합니다.
+ 
+ 
+--- a/docs/REVISION_INDEX.md
++++ b/docs/REVISION_INDEX.md
+@@ -64,3 +64,10 @@
+ 
+ 실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
+ <!-- revision12-pending:end -->
++
++
++## 13차 운영 화면 · 기존 연구 유지
++
++| 차수 | 폴더 | 상세 | 전체 비교 |
++|---|---|---|---|
++| 13차 | [코드](../13차/) | [다섯 수준 설명](../13차/docs/reading-levels.md) | [전체 비교](../13차/전체비교.md) |
+--- /dev/null
++++ b/docs/changes/2026-12-03_operations13.md
+@@ -0,0 +1,10 @@
++# 13차 운영 화면 변경
++
++| 영역 | 변경 | 검증 범위 |
++|---|---|---|
++| 화면 | 기존8765에 진행·ETA·제어와 접힌 근거 | PC 라이트·다크 실제 화면, 좁은 폭 렌더 별도 미확인 |
++| 실행 | 소유 실행만 일시정지·재개·확인 중지 | 별도 카운터 프로세스 실제 제어, 운영 연구는 시험 중단하지 않음 |
++| 복구 | 완료 모델·전처리·조건·단계 출력 해시 | 별도 GPU 저장 후 비정상 종료·같은 환경 새 프로세스 복원; 현재12차 미적용 |
++| 12차 보완 | 파일 공유 잠금 읽기 재시도·오류 보고 복구 | 기존 검증29개; 이전 GPU 성능 수치 재사용하지 않음 |
++
++[다섯 수준](../../13차/docs/reading-levels.md) · [제약과 실패 이력](../../13차/docs/details.md) · [전체 비교](../../13차/전체비교.md)
+--- a/docs/읽기안내/레벨1.md
++++ b/docs/읽기안내/레벨1.md
+@@ -1598,3 +1598,8 @@
+ 
+ 실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
+ <!-- revision12-pending:end -->
++
++
++| Revision | Same-Level Details |
++|---|---|
++| 13 | [LEVEL 1](../../13차/docs/reading-levels.md#reading-level-1) |
+--- a/docs/읽기안내/레벨2.md
++++ b/docs/읽기안내/레벨2.md
+@@ -2016,3 +2016,8 @@
+ 
+ 실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
+ <!-- revision12-pending:end -->
++
++
++| Revision | Same-Level Details |
++|---|---|
++| 13 | [LEVEL 2](../../13차/docs/reading-levels.md#reading-level-2) |
+--- a/docs/읽기안내/레벨3.md
++++ b/docs/읽기안내/레벨3.md
+@@ -1866,3 +1866,8 @@
+ 
+ 실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
+ <!-- revision12-pending:end -->
++
++
++| Revision | Same-Level Details |
++|---|---|
++| 13 | [LEVEL 3](../../13차/docs/reading-levels.md#reading-level-3) |
+--- a/docs/읽기안내/레벨4.md
++++ b/docs/읽기안내/레벨4.md
+@@ -1920,3 +1920,8 @@
+ 
+ 실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
+ <!-- revision12-pending:end -->
++
++
++| Revision | Same-Level Details |
++|---|---|
++| 13 | [LEVEL 4](../../13차/docs/reading-levels.md#reading-level-4) |
+--- a/docs/읽기안내/레벨5.md
++++ b/docs/읽기안내/레벨5.md
+@@ -2020,3 +2020,8 @@
+ 
+ 실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
+ <!-- revision12-pending:end -->
++
++
++| Revision | Same-Level Details |
++|---|---|
++| 13 | [LEVEL 5](../../13차/docs/reading-levels.md#reading-level-5) |
+--- a/en/README.md
++++ b/en/README.md
+@@ -1,3 +1,9 @@
++> Latest operations layer: [revision 13](../13차/en/README.md). Applied at the existing dashboard address without restarting research. The separately tested checkpoint utility is not wired into revision 12. Earlier notices below are history.
++
++| Revision | Source | Details | Full comparison |
++|---|---|---|---|
++| 13차 / Revision 13 | [Code](../13차) | [English five levels](../13차/en/docs/reading-levels.md) · [Korean source](../13차/docs/reading-levels.md) | [Full diff index, Korean](../13차/전체비교.md) |
++
+ > Latest experiment: [revision12](12차/README.md). New CUDA research and a paper-account dashboard; first candidate rejected. Continuous operation and repaired-strategy profitability remain unverified. Earlier material below is preserved history.
+ 
+ <a name="-upbit-paper-trading-project"></a>
+--- a/en/docs/REVISION_INDEX.md
++++ b/en/docs/REVISION_INDEX.md
+@@ -23,3 +23,10 @@
+ 
+ No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
+ <!-- revision12-pending:end -->
++
++
++## Revision 13 Operations
++
++| Revision | Source | Details | Full comparison |
++|---|---|---|---|
++| 13차 / Revision 13 | [Source](../../13차) | [Five levels](../../13차/en/docs/reading-levels.md) · [Korean source](../../13차/docs/reading-levels.md) | [Full diff index, Korean](../../13차/전체비교.md) |
+--- a/en/docs/읽기안내/레벨1.md
++++ b/en/docs/읽기안내/레벨1.md
+@@ -33,3 +33,8 @@
+ 
+ No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
+ <!-- revision12-pending:end -->
++
++
++| Revision | Same-Level Details |
++|---|---|
++| 13 | [LEVEL 1](../../../13차/en/docs/reading-levels.md#reading-level-1) |
+--- a/en/docs/읽기안내/레벨2.md
++++ b/en/docs/읽기안내/레벨2.md
+@@ -33,3 +33,8 @@
+ 
+ No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
+ <!-- revision12-pending:end -->
++
++
++| Revision | Same-Level Details |
++|---|---|
++| 13 | [LEVEL 2](../../../13차/en/docs/reading-levels.md#reading-level-2) |
+--- a/en/docs/읽기안내/레벨3.md
++++ b/en/docs/읽기안내/레벨3.md
+@@ -33,3 +33,8 @@
+ 
+ No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
+ <!-- revision12-pending:end -->
++
++
++| Revision | Same-Level Details |
++|---|---|
++| 13 | [LEVEL 3](../../../13차/en/docs/reading-levels.md#reading-level-3) |
+--- a/en/docs/읽기안내/레벨4.md
++++ b/en/docs/읽기안내/레벨4.md
+@@ -33,3 +33,8 @@
+ 
+ No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
+ <!-- revision12-pending:end -->
++
++
++| Revision | Same-Level Details |
++|---|---|
++| 13 | [LEVEL 4](../../../13차/en/docs/reading-levels.md#reading-level-4) |
+--- a/en/docs/읽기안내/레벨5.md
++++ b/en/docs/읽기안내/레벨5.md
+@@ -33,3 +33,8 @@
+ 
+ No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
+ <!-- revision12-pending:end -->
++
++
++| Revision | Same-Level Details |
++|---|---|
++| 13 | [LEVEL 5](../../../13차/en/docs/reading-levels.md#reading-level-5) |
