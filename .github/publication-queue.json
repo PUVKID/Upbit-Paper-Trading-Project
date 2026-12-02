@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "repository": "PUVKID/Upbit-Paper-Trading-Project",
+  "entries": [
+    {
+      "id": "upbit13-operations",
+      "date": "2026-12-03",
+      "not_before": "2026-12-03T09:00:00+09:00",
+      "payload_commit": "3a85d72e2e5a4a5e36f5984fd93988228c7741d0",
+      "payload_sha256": "b82b4c0a1ef0e6620745d9b9387feca87b8ec07d5b3f9e0118dbcdb7089bde16"
+    }
+  ]
+}
