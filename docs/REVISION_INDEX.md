@@ -41,3 +41,26 @@
 11차는 [코드·자료·예산·저장·재로드 상세](../11차/README.md), [원래 10차 이후 전체 비교](../11차/전체비교.md), [이번 안내 보강 기록](changes/2026-11-03_차수별_독립안내.md)을 구분해 읽을 수 있습니다.
 
 새 GPU 실행 없이 고정 공개 결과를 설명하며 원 7 +잔여 2 +대체 1 과 미채택·중지 상태를 보존합니다.
+
+
+<!-- revision12-pending:start -->
+## 12차 · GPU 연구와 가상계좌
+
+공개 시세 기반 연구와 현물 모의계좌를 분리했습니다. 기존 본문과 결과는 이전 차수 이력입니다.
+
+| 차수 | 자료 폴더 | 상세 설명 | 직전 비교 |
+|---|---|---|---|
+| 12차 | [소스](../12차/) | [상세](../12차/docs/12차_설명.md) | [11차 비교](../12차/docs/11차_비교.md) · [전체 바이트 비교](../12차/전체비교.md) |
+
+완료5분봉30,000개를 수집하고 CUDA 후보4개를 학습했습니다. 첫 회고 후보는 비용 스트레스에서 탈락하여 미채택했습니다. 그 뒤 수정판의 백엔드24개·화면 로직19개 검사를 통과했으며, 수정판 수익성·상시 운영은 미검증입니다. 실제 시세 단발 판단은 승인 모델 부재로 관망했습니다.
+
+| 수준 | 새 12차 상세 | 같은 수준 비교 |
+|---|---|---|
+| LEVEL 1 - Beginner | [설명](../12차/docs/12차_설명.md#user-content-reading-level-1) | [비교](../12차/docs/11차_비교.md#user-content-reading-level-1) |
+| LEVEL 2 - Explorer | [설명](../12차/docs/12차_설명.md#user-content-reading-level-2) | [비교](../12차/docs/11차_비교.md#user-content-reading-level-2) |
+| LEVEL 3 - Practitioner | [설명](../12차/docs/12차_설명.md#user-content-reading-level-3) | [비교](../12차/docs/11차_비교.md#user-content-reading-level-3) |
+| LEVEL 4 - Advanced | [설명](../12차/docs/12차_설명.md#user-content-reading-level-4) | [비교](../12차/docs/11차_비교.md#user-content-reading-level-4) |
+| LEVEL 5 - Expert | [설명](../12차/docs/12차_설명.md#user-content-reading-level-5) | [비교](../12차/docs/11차_비교.md#user-content-reading-level-5) |
+
+실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
+<!-- revision12-pending:end -->

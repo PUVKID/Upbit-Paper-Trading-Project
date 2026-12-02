@@ -1,0 +1,30 @@
+{
+  "revision": 12,
+  "observed_run": "20261202T110749Z-455afd53",
+  "mode": "retrospective_spot_paper_evaluation",
+  "source_stage": "pre_independent_review_repairs_not_final_strategy_validation",
+  "live_trading_profit": false,
+  "data": {"source": "Upbit public completed five-minute candles", "markets": 5, "rows_per_market": 6000, "total_rows": 30000},
+  "training": {"candidates_completed": 4, "total_candidates": 4, "actual_device": "cuda:0", "training_rows": 14333, "model": "XGBoost return regression"},
+  "selected_candidate": {"depth": 3, "rounds": 256, "threshold": 0.0025},
+  "evaluation": {
+    "samples": 7149,
+    "closed_trades": 21,
+    "return_fraction": 0.0022786119409461403,
+    "maximum_drawdown_fraction": 0.0043498829170964814,
+    "double_cost_return_fraction": -0.0019217449260682251,
+    "directional_accuracy_fraction": 0.4989509022240873,
+    "accepted": false
+  },
+  "model_sha256": "d28b69a1166ed2f1064f95d532321e18ffd7ada2a8ccdca2982a0fab69f5bf34",
+  "limitations": [
+    "A single retrospective period is not evidence of future profitability.",
+    "Overlapping forecast horizons are not independent samples; directional accuracy is not trade win rate.",
+    "The candidate failed double-cost stress and was not promoted.",
+    "Independent review found validation/live exit-rule mismatch; later shared-rule repairs were not evaluated in this historical GPU run.",
+    "This historical stress used an added price-cost approximation; the repaired evaluator doubles fee and slippage rates explicitly and was not used for these figures.",
+    "Paper execution was checked in bounded single cycles with actual quotes and no approved model, producing hold decisions, not fills.",
+    "Continuous worker launch was blocked by tool policy; Docker engine connection was unavailable.",
+    "The GPU run preceded a warning-filter-only source change; no claim that every later source revision was GPU-rerun."
+  ]
+}

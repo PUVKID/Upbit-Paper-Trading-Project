@@ -1,0 +1,680 @@
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,5 @@
++> 최신 실험: [12차](12차/README.md). 새 CUDA 연구와 가상계좌 화면이며 첫 후보는 미채택했습니다. 상시 실행·수정판 수익 검증은 미완료입니다. 아래 기존 소개는 이전 차수 이력으로 보존합니다.
++
+ 
+ 
+ <a name="-upbit-paper-trading-project"></a>
+@@ -557,3 +559,26 @@
+ ### 차수별 화면과 검증 이미지
+ 
+ [원문 이미지·차수별 출처·파일 해시](docs/IMAGE_MATERIALS.md)에서 화면과 합성 테스트 입력을 확인할 수 있습니다.
++
++
++<!-- revision12-pending:start -->
++## 12차 · GPU 연구와 가상계좌
++
++공개 시세 기반 연구와 현물 모의계좌를 분리했습니다. 기존 본문과 결과는 이전 차수 이력입니다.
++
++| 차수 | 자료 폴더 | 상세 설명 | 직전 비교 |
++|---|---|---|---|
++| 12차 | [소스](12차/) | [상세](12차/docs/12차_설명.md) | [11차 비교](12차/docs/11차_비교.md) · [전체 바이트 비교](12차/전체비교.md) |
++
++완료5분봉30,000개를 수집하고 CUDA 후보4개를 학습했습니다. 첫 회고 후보는 비용 스트레스에서 탈락하여 미채택했습니다. 그 뒤 수정판의 백엔드24개·화면 로직19개 검사를 통과했으며, 수정판 수익성·상시 운영은 미검증입니다. 실제 시세 단발 판단은 승인 모델 부재로 관망했습니다.
++
++| 수준 | 새 12차 상세 | 같은 수준 비교 |
++|---|---|---|
++| LEVEL 1 - Beginner | [설명](12차/docs/12차_설명.md#user-content-reading-level-1) | [비교](12차/docs/11차_비교.md#user-content-reading-level-1) |
++| LEVEL 2 - Explorer | [설명](12차/docs/12차_설명.md#user-content-reading-level-2) | [비교](12차/docs/11차_비교.md#user-content-reading-level-2) |
++| LEVEL 3 - Practitioner | [설명](12차/docs/12차_설명.md#user-content-reading-level-3) | [비교](12차/docs/11차_비교.md#user-content-reading-level-3) |
++| LEVEL 4 - Advanced | [설명](12차/docs/12차_설명.md#user-content-reading-level-4) | [비교](12차/docs/11차_비교.md#user-content-reading-level-4) |
++| LEVEL 5 - Expert | [설명](12차/docs/12차_설명.md#user-content-reading-level-5) | [비교](12차/docs/11차_비교.md#user-content-reading-level-5) |
++
++실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
++<!-- revision12-pending:end -->
+--- a/docs/REVISION_INDEX.md
++++ b/docs/REVISION_INDEX.md
+@@ -41,3 +41,26 @@
+ 11차는 [코드·자료·예산·저장·재로드 상세](../11차/README.md), [원래 10차 이후 전체 비교](../11차/전체비교.md), [이번 안내 보강 기록](changes/2026-11-03_차수별_독립안내.md)을 구분해 읽을 수 있습니다.
+ 
+ 새 GPU 실행 없이 고정 공개 결과를 설명하며 원 7 +잔여 2 +대체 1 과 미채택·중지 상태를 보존합니다.
++
++
++<!-- revision12-pending:start -->
++## 12차 · GPU 연구와 가상계좌
++
++공개 시세 기반 연구와 현물 모의계좌를 분리했습니다. 기존 본문과 결과는 이전 차수 이력입니다.
++
++| 차수 | 자료 폴더 | 상세 설명 | 직전 비교 |
++|---|---|---|---|
++| 12차 | [소스](../12차/) | [상세](../12차/docs/12차_설명.md) | [11차 비교](../12차/docs/11차_비교.md) · [전체 바이트 비교](../12차/전체비교.md) |
++
++완료5분봉30,000개를 수집하고 CUDA 후보4개를 학습했습니다. 첫 회고 후보는 비용 스트레스에서 탈락하여 미채택했습니다. 그 뒤 수정판의 백엔드24개·화면 로직19개 검사를 통과했으며, 수정판 수익성·상시 운영은 미검증입니다. 실제 시세 단발 판단은 승인 모델 부재로 관망했습니다.
++
++| 수준 | 새 12차 상세 | 같은 수준 비교 |
++|---|---|---|
++| LEVEL 1 - Beginner | [설명](../12차/docs/12차_설명.md#user-content-reading-level-1) | [비교](../12차/docs/11차_비교.md#user-content-reading-level-1) |
++| LEVEL 2 - Explorer | [설명](../12차/docs/12차_설명.md#user-content-reading-level-2) | [비교](../12차/docs/11차_비교.md#user-content-reading-level-2) |
++| LEVEL 3 - Practitioner | [설명](../12차/docs/12차_설명.md#user-content-reading-level-3) | [비교](../12차/docs/11차_비교.md#user-content-reading-level-3) |
++| LEVEL 4 - Advanced | [설명](../12차/docs/12차_설명.md#user-content-reading-level-4) | [비교](../12차/docs/11차_비교.md#user-content-reading-level-4) |
++| LEVEL 5 - Expert | [설명](../12차/docs/12차_설명.md#user-content-reading-level-5) | [비교](../12차/docs/11차_비교.md#user-content-reading-level-5) |
++
++실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
++<!-- revision12-pending:end -->
+--- a/docs/changes/2026-12-02_12차_재구성.md
++++ b/docs/changes/2026-12-02_12차_재구성.md
+@@ -0,0 +1,12 @@
++# 2026-12-02 · 12차
++
++| 영역 | 추가·변경 | 검증과 한계 |
++|---|---|---|
++| 자료·학습 | 공개 완료 봉 누적, CUDA 회귀 후보, 시험·정답 격리와 사전 예약 |30,000봉·4후보 실험은 수리 전 결과, 후보 미채택 |
++| 계좌 | 독립 가상1,000만 원, 공통 위험 판단, 장부/연구 잠금 | 단발 실제 시세 관망 확인, 체결·상시 운영 미검증 |
++| 서버·화면 | Loopback Host/Origin, 주제별 화면, 저장 테마, 실측 그래프·진행 바 | 백엔드24·UI 로직19검사. 기존 격리 브라우저27개와 실제 운영을 구분 |
++| 문서 | 한국어·영어5수준, 같은 수준 연결, 전체 소스·바이너리 비교 | 이전 차수와 원격 기준 바이트 보존 |
++
++실제 주문과 비밀키는 사용하지 않습니다. Docker 연결·상시 기동은 해결되지 않았으며, 새로운 미사용 시험 자료의 수익 검증이 남아 있습니다. 과거 근사 스트레스 음수 결과를 수정판 성능으로 소급하지 않습니다.
++
++[12차](../../12차/README.md) · [상세](../../12차/docs/12차_설명.md) · [전체 비교](../../12차/전체비교.md) · [전체 차수](../REVISION_INDEX.md)
+--- a/docs/읽기안내/레벨1.md
++++ b/docs/읽기안내/레벨1.md
+@@ -1579,3 +1579,22 @@
+ ### 차수별 화면과 검증 이미지
+ 
+ [원문 이미지·차수별 출처·파일 해시](../IMAGE_MATERIALS.md)에서 화면과 합성 테스트 입력을 확인할 수 있습니다.
++
++
++<!-- revision12-pending:start -->
++## 12차 · GPU 연구와 가상계좌
++
++공개 시세 기반 연구와 현물 모의계좌를 분리했습니다. 기존 본문과 결과는 이전 차수 이력입니다.
++
++| 차수 | 자료 폴더 | 상세 설명 | 직전 비교 |
++|---|---|---|---|
++| 12차 | [소스](../../12차/) | [상세](../../12차/docs/12차_설명.md#user-content-reading-level-1) | [11차 비교](../../12차/docs/11차_비교.md#user-content-reading-level-1) · [전체 바이트 비교](../../12차/전체비교.md) |
++
++완료5분봉30,000개를 수집하고 CUDA 후보4개를 학습했습니다. 첫 회고 후보는 비용 스트레스에서 탈락하여 미채택했습니다. 그 뒤 수정판의 백엔드24개·화면 로직19개 검사를 통과했으며, 수정판 수익성·상시 운영은 미검증입니다. 실제 시세 단발 판단은 승인 모델 부재로 관망했습니다.
++
++| 수준 | 새 12차 상세 | 같은 수준 비교 |
++|---|---|---|
++| LEVEL 1 - Beginner | [설명](../../12차/docs/12차_설명.md#user-content-reading-level-1) | [비교](../../12차/docs/11차_비교.md#user-content-reading-level-1) |
++
++실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
++<!-- revision12-pending:end -->
+--- a/docs/읽기안내/레벨2.md
++++ b/docs/읽기안내/레벨2.md
+@@ -1997,3 +1997,22 @@
+ ### 차수별 화면과 검증 이미지
+ 
+ [원문 이미지·차수별 출처·파일 해시](../IMAGE_MATERIALS.md)에서 화면과 합성 테스트 입력을 확인할 수 있습니다.
++
++
++<!-- revision12-pending:start -->
++## 12차 · GPU 연구와 가상계좌
++
++공개 시세 기반 연구와 현물 모의계좌를 분리했습니다. 기존 본문과 결과는 이전 차수 이력입니다.
++
++| 차수 | 자료 폴더 | 상세 설명 | 직전 비교 |
++|---|---|---|---|
++| 12차 | [소스](../../12차/) | [상세](../../12차/docs/12차_설명.md#user-content-reading-level-2) | [11차 비교](../../12차/docs/11차_비교.md#user-content-reading-level-2) · [전체 바이트 비교](../../12차/전체비교.md) |
++
++완료5분봉30,000개를 수집하고 CUDA 후보4개를 학습했습니다. 첫 회고 후보는 비용 스트레스에서 탈락하여 미채택했습니다. 그 뒤 수정판의 백엔드24개·화면 로직19개 검사를 통과했으며, 수정판 수익성·상시 운영은 미검증입니다. 실제 시세 단발 판단은 승인 모델 부재로 관망했습니다.
++
++| 수준 | 새 12차 상세 | 같은 수준 비교 |
++|---|---|---|
++| LEVEL 2 - Explorer | [설명](../../12차/docs/12차_설명.md#user-content-reading-level-2) | [비교](../../12차/docs/11차_비교.md#user-content-reading-level-2) |
++
++실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
++<!-- revision12-pending:end -->
+--- a/docs/읽기안내/레벨3.md
++++ b/docs/읽기안내/레벨3.md
+@@ -1847,3 +1847,22 @@
+ ### 차수별 화면과 검증 이미지
+ 
+ [원문 이미지·차수별 출처·파일 해시](../IMAGE_MATERIALS.md)에서 화면과 합성 테스트 입력을 확인할 수 있습니다.
++
++
++<!-- revision12-pending:start -->
++## 12차 · GPU 연구와 가상계좌
++
++공개 시세 기반 연구와 현물 모의계좌를 분리했습니다. 기존 본문과 결과는 이전 차수 이력입니다.
++
++| 차수 | 자료 폴더 | 상세 설명 | 직전 비교 |
++|---|---|---|---|
++| 12차 | [소스](../../12차/) | [상세](../../12차/docs/12차_설명.md#user-content-reading-level-3) | [11차 비교](../../12차/docs/11차_비교.md#user-content-reading-level-3) · [전체 바이트 비교](../../12차/전체비교.md) |
++
++완료5분봉30,000개를 수집하고 CUDA 후보4개를 학습했습니다. 첫 회고 후보는 비용 스트레스에서 탈락하여 미채택했습니다. 그 뒤 수정판의 백엔드24개·화면 로직19개 검사를 통과했으며, 수정판 수익성·상시 운영은 미검증입니다. 실제 시세 단발 판단은 승인 모델 부재로 관망했습니다.
++
++| 수준 | 새 12차 상세 | 같은 수준 비교 |
++|---|---|---|
++| LEVEL 3 - Practitioner | [설명](../../12차/docs/12차_설명.md#user-content-reading-level-3) | [비교](../../12차/docs/11차_비교.md#user-content-reading-level-3) |
++
++실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
++<!-- revision12-pending:end -->
+--- a/docs/읽기안내/레벨4.md
++++ b/docs/읽기안내/레벨4.md
+@@ -1901,3 +1901,22 @@
+ ### 차수별 화면과 검증 이미지
+ 
+ [원문 이미지·차수별 출처·파일 해시](../IMAGE_MATERIALS.md)에서 화면과 합성 테스트 입력을 확인할 수 있습니다.
++
++
++<!-- revision12-pending:start -->
++## 12차 · GPU 연구와 가상계좌
++
++공개 시세 기반 연구와 현물 모의계좌를 분리했습니다. 기존 본문과 결과는 이전 차수 이력입니다.
++
++| 차수 | 자료 폴더 | 상세 설명 | 직전 비교 |
++|---|---|---|---|
++| 12차 | [소스](../../12차/) | [상세](../../12차/docs/12차_설명.md#user-content-reading-level-4) | [11차 비교](../../12차/docs/11차_비교.md#user-content-reading-level-4) · [전체 바이트 비교](../../12차/전체비교.md) |
++
++완료5분봉30,000개를 수집하고 CUDA 후보4개를 학습했습니다. 첫 회고 후보는 비용 스트레스에서 탈락하여 미채택했습니다. 그 뒤 수정판의 백엔드24개·화면 로직19개 검사를 통과했으며, 수정판 수익성·상시 운영은 미검증입니다. 실제 시세 단발 판단은 승인 모델 부재로 관망했습니다.
++
++| 수준 | 새 12차 상세 | 같은 수준 비교 |
++|---|---|---|
++| LEVEL 4 - Advanced | [설명](../../12차/docs/12차_설명.md#user-content-reading-level-4) | [비교](../../12차/docs/11차_비교.md#user-content-reading-level-4) |
++
++실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
++<!-- revision12-pending:end -->
+--- a/docs/읽기안내/레벨5.md
++++ b/docs/읽기안내/레벨5.md
+@@ -2001,3 +2001,22 @@
+ ### 차수별 화면과 검증 이미지
+ 
+ [원문 이미지·차수별 출처·파일 해시](../IMAGE_MATERIALS.md)에서 화면과 합성 테스트 입력을 확인할 수 있습니다.
++
++
++<!-- revision12-pending:start -->
++## 12차 · GPU 연구와 가상계좌
++
++공개 시세 기반 연구와 현물 모의계좌를 분리했습니다. 기존 본문과 결과는 이전 차수 이력입니다.
++
++| 차수 | 자료 폴더 | 상세 설명 | 직전 비교 |
++|---|---|---|---|
++| 12차 | [소스](../../12차/) | [상세](../../12차/docs/12차_설명.md#user-content-reading-level-5) | [11차 비교](../../12차/docs/11차_비교.md#user-content-reading-level-5) · [전체 바이트 비교](../../12차/전체비교.md) |
++
++완료5분봉30,000개를 수집하고 CUDA 후보4개를 학습했습니다. 첫 회고 후보는 비용 스트레스에서 탈락하여 미채택했습니다. 그 뒤 수정판의 백엔드24개·화면 로직19개 검사를 통과했으며, 수정판 수익성·상시 운영은 미검증입니다. 실제 시세 단발 판단은 승인 모델 부재로 관망했습니다.
++
++| 수준 | 새 12차 상세 | 같은 수준 비교 |
++|---|---|---|
++| LEVEL 5 - Expert | [설명](../../12차/docs/12차_설명.md#user-content-reading-level-5) | [비교](../../12차/docs/11차_비교.md#user-content-reading-level-5) |
++
++실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
++<!-- revision12-pending:end -->
+--- a/en/12차/README.md
++++ b/en/12차/README.md
+@@ -0,0 +1,28 @@
++# Upbit 5-Coin Project · Revision 12
++
++Public-quote GPU research and an isolated KRW10 million spot-paper account for BTC, SOL, ETH, XRP and DOGE. There are no real orders, private API keys or Telegram integration.
++
++| Area | Implementation | Observed limits |
++|---|---|---|
++| Data | Completed five-minute candles, deduplication and incremental collection | 6,000 per coin, 30,000 total; not a completed 50GB archive |
++| Training | Four CUDA XGBoost return-regression candidates | First run predates the independent-review repairs |
++| Validation | Chronological isolation, protected labels, shared exits and exact double-cost rates | Repaired strategy profitability is not yet tested |
++| Paper account | Fees, slippage, stop/take, exposure, drawdown and writer locks | Actual-quote single-cycle checks held cash; no approved model or fills |
++| Dashboard | Astryx styling, Nanum Gothic700, saved light/dark theme and measured chart | 19 UI-logic tests; earlier 27 isolated browser checks are not current live screenshots |
++| Operation | Independent collection, research and paper workers | Continuous launch was blocked; Docker connectivity remains unresolved |
++
++The pre-repair candidate returned +0.227861%, with 0.434988% drawdown, 21 retrospective closes and -0.192174% approximate cost stress. It was rejected. Directional accuracy was 49.895090% on 7,149 overlapping samples, not trade win rate. These are not live profits or repaired-strategy results. See the [raw summary](../../12차/실험결과.json).
++
++The repaired implementation passed 24 backend and 19 UI-logic tests; the five independently reported defects were checked after repair. This does not establish future profitability, 100% accuracy or a guaranteed loss limit.
++
++| Level | Details | Comparison |
++|---|---|---|
++| LEVEL 1 - Beginner | [Account and status](docs/details.md#user-content-reading-level-1) | [Purpose](docs/comparison.md#user-content-reading-level-1) |
++| LEVEL 2 - Explorer | [Data flows](docs/details.md#user-content-reading-level-2) | [Architecture](docs/comparison.md#user-content-reading-level-2) |
++| LEVEL 3 - Practitioner | [Operation](docs/details.md#user-content-reading-level-3) | [Boundaries](docs/comparison.md#user-content-reading-level-3) |
++| LEVEL 4 - Advanced | [Model and risk](docs/details.md#user-content-reading-level-4) | [Validation](docs/comparison.md#user-content-reading-level-4) |
++| LEVEL 5 - Expert | [Evidence and limits](docs/details.md#user-content-reading-level-5) | [Reproducibility](docs/comparison.md#user-content-reading-level-5) |
++
++[Korean](../../12차/README.md) · [Full source comparison](../../12차/전체비교.md)
++
++This English documentation covers revision12, not every historical guide. Earlier results and STOP files are preserved. Raw data, weights, ledgers, logs and private instructions are not published.
+--- a/en/12차/docs/comparison.md
++++ b/en/12차/docs/comparison.md
+@@ -0,0 +1,69 @@
++# Revision 11 vs 12
++
++The datasets, targets and periods differ. Accuracy and return figures are not directly comparable rankings. Revision11 is preserved.
++
++<a id="reading-level-1"></a>
++<details><summary>LEVEL 1 - Beginner · Purpose</summary>
++
++| Area | Revision11 | Revision12 |
++|---|---|---|
++| Research | Pretrained-model comparison | New CUDA return-regression candidates |
++| UI | Earlier status viewer | Assets, learning, data and trade views |
++| Approval | Previous model not adopted | First new candidate also rejected; held cash |
++
++[Same-level details](details.md#user-content-reading-level-1)
++</details>
++
++<a id="reading-level-2"></a>
++<details><summary>LEVEL 2 - Explorer · Data and state</summary>
++
++| Area | Preserved11 | New12 |
++|---|---|---|
++| Data | Prior research and ledgers |30,000completed five-minute candles checked |
++| Account | Original STOP and history | Independent KRW10M virtual account, actual-quote holds |
++| State | Historical observations | Request time, service time, research and approval separated |
++| Operation | Earlier pause preserved | Continuous-launch and Docker failures disclosed |
++
++[Same-level details](details.md#user-content-reading-level-2)
++</details>
++
++<a id="reading-level-3"></a>
++<details><summary>LEVEL 3 - Practitioner · Boundaries</summary>
++
++| Area | Change | Limit |
++|---|---|---|
++| Entry points | `server.py`, `runtime.service` | No automatic revision11/container restart |
++| Storage | Separate `work/runtime12` | No deletion of original account, weights or STOP |
++| Account | Restore after lock, persistent decision keys | Verify owner before clearing a stale lock |
++| HTTP | Loopback Host/Origin checks | No order or worker-control API |
++
++[Same-level details](details.md#user-content-reading-level-3)
++</details>
++
++<a id="reading-level-4"></a>
++<details><summary>LEVEL 4 - Advanced · Validation</summary>
++
++| Area | Revision11 | Repaired12 |
++|---|---|---|
++| Model | Fixed TimesFM-2.5-200m comparison, zero fit calls | Four actual CUDA XGBoost fits |
++| Target | Pretrained forecast comparison |60-minute return above estimated costs |
++| Repeated tests | Earlier research contract | Protect prior decisions and label tails; reserve new tests |
++| Exits/costs | Earlier evaluation/operation rules | Shared stop/take/horizon/risk decisions; exact double-rate costs |
++| Approval | No previous promotion | First candidate rejected; new strategy score unverified |
++
++[Same-level details](details.md#user-content-reading-level-4)
++</details>
++
++<a id="reading-level-5"></a>
++<details><summary>LEVEL 5 - Expert · Evidence</summary>
++
++| Evidence | Meaning | Limit |
++|---|---|---|
++| Previous ten GPU studies | Historical11records preserved | Different data, targets and periods |
++| First12GPU result | Cost-stress failure, accepted=false | Pre-repair result, not final strategy performance |
++|24backend/19UI tests | Functional and safety regression evidence | Not live profit or long-term operation |
++| Same-quote replay | Matching paper/evaluation decision fills | Does not reconstruct ten-second paths from five-minute bars |
++| Full source comparison | Comments, whitespace and binary hashes | Separate from execution evidence |
++
++[Full comparison](../../../12차/전체비교.md) · [Same-level details](details.md#user-content-reading-level-5)
++</details>
+--- a/en/12차/docs/details.md
++++ b/en/12차/docs/details.md
+@@ -0,0 +1,102 @@
++# Revision 12 Details
++
++Research completion, model approval, quote observation and continuous operation are different states.
++
++<a id="reading-level-1"></a>
++<details><summary>LEVEL 1 - Beginner · Account and status</summary>
++
++| View | Meaning | Caution |
++|---|---|---|
++| Assets | Virtual equity, profit/loss and drawdown | Initial KRW10 million is not real money |
++| Learning | Completed candidates, total candidates and approval | Completed research may still be rejected |
++| Market/data | Five quotes, accumulated rows and initial goal | A successful page request does not prove a running service |
++| Trades | Buy, sell or hold reasons | Holds are neither fills nor an outage |
++
++On December2,2026, completed candles and single actual-quote paper decisions were checked. No model was approved, so the account held cash and had no fills. Continuous launch was blocked. Stale observations are labelled rather than presented as live operation.
++
++[Same-level comparison](comparison.md#user-content-reading-level-1)
++</details>
++
++<a id="reading-level-2"></a>
++<details><summary>LEVEL 2 - Explorer · Independent flows</summary>
++
++| Flow | Processing | Dependency |
++|---|---|---|
++| Research | Candles → causal features → GPU candidates → chronological evaluation | Waits for adequate unseen evaluation data |
++| Paper | Public ticker → approved model and risk rules → virtual ledger | Designed to run separately from training |
++| Dashboard | Saved status → non-overlapping one-second requests → tables/bars/chart | Does not issue orders or control workers |
++
++The ticker loop uses a ten-second interval. Initial preparation targets6,000 completed five-minute candles per coin,30,000 total. `rows` is actual accumulated data; `goal_rows` is the part contributing to the initial goal. New candles may increase total rows beyond that goal.
++
++Features combine multiple lookback scales, including15/30/60-minute changes, from five-minute candles. This is not a claim that new raw one-minute/15-minute feeds or a50GB external archive were integrated. Each study trains new candidates from retained history; a single neural model is not continually growing in size.
++
++[Same-level comparison](comparison.md#user-content-reading-level-2)
++</details>
++
++<a id="reading-level-3"></a>
++<details><summary>LEVEL 3 - Practitioner · Run and stop</summary>
++
++Python3.12 and a compatible CUDA environment are required. Install `12차/requirements.txt` in a dedicated environment. The read-only dashboard runs independently with `python server.py --port 8765` from the revision12 folder.
++
++| Command | Effect | Limit |
++|---|---|---|
++| `python -m runtime.service collect-once` | One public candle collection batch | Maximum200 candles per request, rate-limited |
++| `python -m runtime.service train-once` | One study or an explicit data-wait state | No silent CPU-training fallback |
++| `python -m runtime.service paper-once` | One actual-quote paper decision | `checked_once` is not continuous operation |
++| `python -m runtime.service run` | Independent collector, trainer and paper loops | Continuous launch was blocked in this environment |
++
++Account restoration occurs after exclusive writer-lock acquisition. A `work/runtime12/STOP` file requests shutdown. Do not delete a stale lock until its owner process is confirmed stopped; do not erase a ledger to make it look like a new account.
++
++The server accepts only loopback hosts with the correct port and permitted Origin. It exposes no order, start, restart or account-mutation API. Windows-native CUDA execution is distinct from Docker; Docker engine connectivity was not restored here.
++
++[Same-level comparison](comparison.md#user-content-reading-level-3)
++</details>
++
++<a id="reading-level-4"></a>
++<details><summary>LEVEL 4 - Advanced · Model and risk</summary>
++
++| Item | Contract |
++|---|---|
++| Target | Close-to-close return12five-minute bars ahead, a60-minute horizon |
++| Features18 | Past1/3/6/12/36/72/192-bar changes; mean, volatility, range/body/volume and time |
++| Candidates | CUDA hist XGBoost depth3/5 ×256/512trees, learning rate0.03 |
++| Selection | Four entry thresholds selected only on tune data |
++| Isolation | Common timestamps, initially about60/20/20, gap greater than12bars |
++| Repeated studies | Prior test decisions and label tails excluded from train/tune; reserve test before observing it |
++| Promotion | At least20closes, positive normal and exact double-cost returns, drawdown below10%; compare incumbent on common data |
++
++I/O and feature preparation use the CPU. CUDA build, warnings and actual booster device are checked for training. A small dataset does not imply100% GPU utilization.
++
++| Paper rule | Assumption |
++|---|---|
++| Fees/slippage |0.05% each, on both entry and exit |
++| Per-coin budget | At most10% of initial capital and10% of current equity, limited by cash |
++| Exits | -2% stop, +3% take,60-minute horizon, risk halt |
++| Drawdown | At10% observed drawdown, block new entry; not a guaranteed maximum loss |
++| Freshness | Ticker60seconds, completed signal candle650seconds |
++
++Paper and validation use the same decision function and do not re-enter immediately after an exit in the same pass. However, historical five-minute opens cannot reconstruct a live ten-second intrabar path. Liquidity, gaps and actual fill quality are not verified by this simulation.
++
++[Same-level comparison](comparison.md#user-content-reading-level-4)
++</details>
++
++<a id="reading-level-5"></a>
++<details><summary>LEVEL 5 - Expert · Evidence and limitations</summary>
++
++| Evidence | Observed | Boundary |
++|---|---|---|
++| GPU run | `20261202T110749Z-455afd53`, cuda:0, four candidates,14,333training rows | Before independent-review repairs |
++| Retrospective evaluation |7,149overlapping samples,21closes,+0.227861%,0.434988%drawdown | Not win rate, live profit or repaired-strategy validation |
++| Old stress | -0.192174%, accepted=false | Added price-cost approximation, not the repaired exact-rate stress |
++| Repaired tests |24backend and19UI logic; five reported defects checked after repair | Not long-run operational or profitability approval |
++| Rendering | Bundled CSS/font, measured Three.js chart, two actual Rust theme-compiler calls | Not a Rust GPU engine; earlier27browser fixtures are not current live screenshots |
++| Operation | Actual-quote single-cycle holds, KRW10Mvirtual cash | Continuous launch/Docker unresolved; fills unverified |
++
++The selected historical candidate used depth3,256trees and threshold0.0025. Its weight SHA-256 was `d28b69a1166ed2f1064f95d532321e18ffd7ada2a8ccdca2982a0fab69f5bf34`. The DMatrix device warning concerned prediction input, not proof of CPU training.
++
++New approved models must match `shared_exit_v1` and their hashes. Prior evaluation timestamps are protected from `a-H` through `b+H`; exclusive study locks and pre-observation reservations prevent repeated tests after a crash. The consumed test was not reused to claim a repaired-strategy score.
++
++Reproduction needs source, input candle hashes/timestamps, versions, driver, splits, thresholds, costs and model hashes. Raw data, weights, ledger and private instructions are excluded from publication; these aggregate numbers are not sufficient for full reproduction. Original JSON fractions and the pre-repair stage marker are preserved.
++
++[Same-level comparison](comparison.md#user-content-reading-level-5)
++</details>
+--- a/en/README.md
++++ b/en/README.md
+@@ -1,3 +1,5 @@
++> Latest experiment: [revision12](12차/README.md). New CUDA research and a paper-account dashboard; first candidate rejected. Continuous operation and repaired-strategy profitability remain unverified. Earlier material below is preserved history.
++
+ <a name="-upbit-paper-trading-project"></a>
+ <a id="upbit-paper-trading-project"></a>
+ <!-- readme-header32:start -->
+@@ -559,3 +561,26 @@
+ ### Screens and verification images by revision
+ 
+ [Original images, revision-specific sources, and file hashes (Korean source)](../docs/IMAGE_MATERIALS.md) provide screens and synthetic test inputs.
++
++
++<!-- revision12-pending:start -->
++## Revision 12 · GPU research and paper account
++
++The original text below/above remains historical. Revision 12 is a new, independent paper-only research runtime. This English addition covers revision 12 only, not a translation of the complete historical guides.
++
++| Revision | Source | Details | Comparison |
++|---|---|---|---|
++| 12 | [Source](../12차/) | [English details](../en/12차/docs/details.md) | [English comparison](../en/12차/docs/comparison.md) · [Byte comparison](../12차/전체비교.md) |
++
++Collected 30,000 completed five-minute candles and trained four CUDA candidates. The first retrospective candidate failed cost stress and was not adopted. The repaired implementation passed 24 backend and 19 UI-logic tests, not a new profitability test. Single actual-quote paper checks held cash because no model was approved.
++
++| Level | English revision 12 | Same-level Korean source |
++|---|---|---|
++| LEVEL 1 - Beginner | [Details](../en/12차/docs/details.md#user-content-reading-level-1) | [Korean](../12차/docs/12차_설명.md#user-content-reading-level-1) |
++| LEVEL 2 - Explorer | [Details](../en/12차/docs/details.md#user-content-reading-level-2) | [Korean](../12차/docs/12차_설명.md#user-content-reading-level-2) |
++| LEVEL 3 - Practitioner | [Details](../en/12차/docs/details.md#user-content-reading-level-3) | [Korean](../12차/docs/12차_설명.md#user-content-reading-level-3) |
++| LEVEL 4 - Advanced | [Details](../en/12차/docs/details.md#user-content-reading-level-4) | [Korean](../12차/docs/12차_설명.md#user-content-reading-level-4) |
++| LEVEL 5 - Expert | [Details](../en/12차/docs/details.md#user-content-reading-level-5) | [Korean](../12차/docs/12차_설명.md#user-content-reading-level-5) |
++
++No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
++<!-- revision12-pending:end -->
+--- a/en/docs/REVISION_INDEX.md
++++ b/en/docs/REVISION_INDEX.md
+@@ -0,0 +1,25 @@
++# Revision index · English navigation
++
++The original 14 history entries remain in the [canonical index](../../docs/REVISION_INDEX.md). No past English revision content is replaced.
++
++<!-- revision12-pending:start -->
++## Revision 12 · GPU research and paper account
++
++The original text below/above remains historical. Revision 12 is a new, independent paper-only research runtime. This English addition covers revision 12 only, not a translation of the complete historical guides.
++
++| Revision | Source | Details | Comparison |
++|---|---|---|---|
++| 12 | [Source](../../12차/) | [English details](../../en/12차/docs/details.md) | [English comparison](../../en/12차/docs/comparison.md) · [Byte comparison](../../12차/전체비교.md) |
++
++Collected 30,000 completed five-minute candles and trained four CUDA candidates. The first retrospective candidate failed cost stress and was not adopted. The repaired implementation passed 24 backend and 19 UI-logic tests, not a new profitability test. Single actual-quote paper checks held cash because no model was approved.
++
++| Level | English revision 12 | Same-level Korean source |
++|---|---|---|
++| LEVEL 1 - Beginner | [Details](../../en/12차/docs/details.md#user-content-reading-level-1) | [Korean](../../12차/docs/12차_설명.md#user-content-reading-level-1) |
++| LEVEL 2 - Explorer | [Details](../../en/12차/docs/details.md#user-content-reading-level-2) | [Korean](../../12차/docs/12차_설명.md#user-content-reading-level-2) |
++| LEVEL 3 - Practitioner | [Details](../../en/12차/docs/details.md#user-content-reading-level-3) | [Korean](../../12차/docs/12차_설명.md#user-content-reading-level-3) |
++| LEVEL 4 - Advanced | [Details](../../en/12차/docs/details.md#user-content-reading-level-4) | [Korean](../../12차/docs/12차_설명.md#user-content-reading-level-4) |
++| LEVEL 5 - Expert | [Details](../../en/12차/docs/details.md#user-content-reading-level-5) | [Korean](../../12차/docs/12차_설명.md#user-content-reading-level-5) |
++
++No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
++<!-- revision12-pending:end -->
+--- a/en/docs/changes/2026-12-02_revision12.md
++++ b/en/docs/changes/2026-12-02_revision12.md
+@@ -0,0 +1,12 @@
++# 2026-12-02 · Revision12
++
++| Area | Changes | Evidence and limits |
++|---|---|---|
++| Data/research | Completed public candles, CUDA regressors, protected labels and reserved tests |30,000candles and four candidates are pre-repair evidence; no adoption |
++| Account | Independent KRW10Mvirtual capital, shared risk decisions and locks | Actual-quote single-cycle holds, no verified fills or continuous operation |
++| Server/UI | Loopback Host/Origin, topic views, saved theme and measured charts/progress |24backend and19UI-logic tests;27earlier browser fixtures are separate |
++| Docs | Korean/English five levels, same-level links, full textual/binary comparison | Previous revisions and immutable remote baseline preserved |
++
++No real orders or private keys. Docker connectivity and continuous launch remain unresolved. Fresh unseen evaluation data and repaired-strategy profitability are still required; old approximate stress results are not new performance claims.
++
++[Revision12](../../12차/README.md) · [Details](../../12차/docs/details.md) · [Canonical full comparison](../../../12차/전체비교.md) · [Revision index](../REVISION_INDEX.md)
+--- a/en/docs/읽기안내/레벨1.md
++++ b/en/docs/읽기안내/레벨1.md
+@@ -0,0 +1,35 @@
++
++
++# LEVEL 1 - Beginner
++
++The account starts with virtual KRW10 million. No real orders are possible. Read equity, profit/loss, drawdown and the observation time first. Research completion is not approval: the first candidate was rejected and single actual-quote checks held cash. A stale service badge must not be read as current operation.
++
++| Navigate | Destination |
++|---|---|
++| LEVEL 1 - Beginner | [Guide](레벨1.md) |
++| LEVEL 2 - Explorer | [Guide](레벨2.md) |
++| LEVEL 3 - Practitioner | [Guide](레벨3.md) |
++| LEVEL 4 - Advanced | [Guide](레벨4.md) |
++| LEVEL 5 - Expert | [Guide](레벨5.md) |
++
++[Project home](../../README.md) · [Revision12 details](../../12차/docs/details.md#user-content-reading-level-1) · [Same-level profile (Korean)](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨1.md)
++
++This English guide explains this project at the selected level; the linked profile guide is Korean. Historical project material is preserved separately.
++
++<!-- revision12-pending:start -->
++## Revision 12 · GPU research and paper account
++
++The original text below/above remains historical. Revision 12 is a new, independent paper-only research runtime. This English addition covers revision 12 only, not a translation of the complete historical guides.
++
++| Revision | Source | Details | Comparison |
++|---|---|---|---|
++| 12 | [Source](../../../12차/) | [English details](../../../en/12차/docs/details.md#user-content-reading-level-1) | [English comparison](../../../en/12차/docs/comparison.md#user-content-reading-level-1) · [Byte comparison](../../../12차/전체비교.md) |
++
++Collected 30,000 completed five-minute candles and trained four CUDA candidates. The first retrospective candidate failed cost stress and was not adopted. The repaired implementation passed 24 backend and 19 UI-logic tests, not a new profitability test. Single actual-quote paper checks held cash because no model was approved.
++
++| Level | English revision 12 | Same-level Korean source |
++|---|---|---|
++| LEVEL 1 - Beginner | [Details](../../../en/12차/docs/details.md#user-content-reading-level-1) | [Korean](../../../12차/docs/12차_설명.md#user-content-reading-level-1) |
++
++No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
++<!-- revision12-pending:end -->
+--- a/en/docs/읽기안내/레벨2.md
++++ b/en/docs/읽기안내/레벨2.md
+@@ -0,0 +1,35 @@
++
++
++# LEVEL 2 - Explorer
++
++The collector stores completed five-minute candles for five coins and keeps timestamp duplicates out. Research creates causal features and tests CUDA candidates; the paper loop reads actual quotes and only approved models. The dashboard requests status every second, separately from the ten-second quote loop. The initial goal is30,000rows, not a50GB archive.
++
++| Navigate | Destination |
++|---|---|
++| LEVEL 1 - Beginner | [Guide](레벨1.md) |
++| LEVEL 2 - Explorer | [Guide](레벨2.md) |
++| LEVEL 3 - Practitioner | [Guide](레벨3.md) |
++| LEVEL 4 - Advanced | [Guide](레벨4.md) |
++| LEVEL 5 - Expert | [Guide](레벨5.md) |
++
++[Project home](../../README.md) · [Revision12 details](../../12차/docs/details.md#user-content-reading-level-2) · [Same-level profile (Korean)](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨2.md)
++
++This English guide explains this project at the selected level; the linked profile guide is Korean. Historical project material is preserved separately.
++
++<!-- revision12-pending:start -->
++## Revision 12 · GPU research and paper account
++
++The original text below/above remains historical. Revision 12 is a new, independent paper-only research runtime. This English addition covers revision 12 only, not a translation of the complete historical guides.
++
++| Revision | Source | Details | Comparison |
++|---|---|---|---|
++| 12 | [Source](../../../12차/) | [English details](../../../en/12차/docs/details.md#user-content-reading-level-2) | [English comparison](../../../en/12차/docs/comparison.md#user-content-reading-level-2) · [Byte comparison](../../../12차/전체비교.md) |
++
++Collected 30,000 completed five-minute candles and trained four CUDA candidates. The first retrospective candidate failed cost stress and was not adopted. The repaired implementation passed 24 backend and 19 UI-logic tests, not a new profitability test. Single actual-quote paper checks held cash because no model was approved.
++
++| Level | English revision 12 | Same-level Korean source |
++|---|---|---|
++| LEVEL 2 - Explorer | [Details](../../../en/12차/docs/details.md#user-content-reading-level-2) | [Korean](../../../12차/docs/12차_설명.md#user-content-reading-level-2) |
++
++No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
++<!-- revision12-pending:end -->
+--- a/en/docs/읽기안내/레벨3.md
++++ b/en/docs/읽기안내/레벨3.md
+@@ -0,0 +1,35 @@
++
++
++# LEVEL 3 - Practitioner
++
++Use the dedicated Python environment and revision12 folder. collect-once, train-once and paper-once are bounded commands; run starts independent loops when permitted. Restore the account only after the exclusive lock. A STOP file requests shutdown. Confirm lock ownership before recovery. Continuous launch and Docker connectivity remain blocked in the observed environment.
++
++| Navigate | Destination |
++|---|---|
++| LEVEL 1 - Beginner | [Guide](레벨1.md) |
++| LEVEL 2 - Explorer | [Guide](레벨2.md) |
++| LEVEL 3 - Practitioner | [Guide](레벨3.md) |
++| LEVEL 4 - Advanced | [Guide](레벨4.md) |
++| LEVEL 5 - Expert | [Guide](레벨5.md) |
++
++[Project home](../../README.md) · [Revision12 details](../../12차/docs/details.md#user-content-reading-level-3) · [Same-level profile (Korean)](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨3.md)
++
++This English guide explains this project at the selected level; the linked profile guide is Korean. Historical project material is preserved separately.
++
++<!-- revision12-pending:start -->
++## Revision 12 · GPU research and paper account
++
++The original text below/above remains historical. Revision 12 is a new, independent paper-only research runtime. This English addition covers revision 12 only, not a translation of the complete historical guides.
++
++| Revision | Source | Details | Comparison |
++|---|---|---|---|
++| 12 | [Source](../../../12차/) | [English details](../../../en/12차/docs/details.md#user-content-reading-level-3) | [English comparison](../../../en/12차/docs/comparison.md#user-content-reading-level-3) · [Byte comparison](../../../12차/전체비교.md) |
++
++Collected 30,000 completed five-minute candles and trained four CUDA candidates. The first retrospective candidate failed cost stress and was not adopted. The repaired implementation passed 24 backend and 19 UI-logic tests, not a new profitability test. Single actual-quote paper checks held cash because no model was approved.
++
++| Level | English revision 12 | Same-level Korean source |
++|---|---|---|
++| LEVEL 3 - Practitioner | [Details](../../../en/12차/docs/details.md#user-content-reading-level-3) | [Korean](../../../12차/docs/12차_설명.md#user-content-reading-level-3) |
++
++No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
++<!-- revision12-pending:end -->
+--- a/en/docs/읽기안내/레벨4.md
++++ b/en/docs/읽기안내/레벨4.md
+@@ -0,0 +1,35 @@
++
++
++# LEVEL 4 - Advanced
++
++The model forecasts12five-minute bars using18causal features. Depth3/5 and256/512trees form four CUDA candidates; tune data selects entry thresholds. Purge the horizon between chronological splits, exclude prior test labels, and require positive normal and exact double-cost returns. Shared exit rules reduce validation/live mismatch, but five-minute opens cannot reconstruct ten-second intrabar paths.
++
++| Navigate | Destination |
++|---|---|
++| LEVEL 1 - Beginner | [Guide](레벨1.md) |
++| LEVEL 2 - Explorer | [Guide](레벨2.md) |
++| LEVEL 3 - Practitioner | [Guide](레벨3.md) |
++| LEVEL 4 - Advanced | [Guide](레벨4.md) |
++| LEVEL 5 - Expert | [Guide](레벨5.md) |
++
++[Project home](../../README.md) · [Revision12 details](../../12차/docs/details.md#user-content-reading-level-4) · [Same-level profile (Korean)](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨4.md)
++
++This English guide explains this project at the selected level; the linked profile guide is Korean. Historical project material is preserved separately.
++
++<!-- revision12-pending:start -->
++## Revision 12 · GPU research and paper account
++
++The original text below/above remains historical. Revision 12 is a new, independent paper-only research runtime. This English addition covers revision 12 only, not a translation of the complete historical guides.
++
++| Revision | Source | Details | Comparison |
++|---|---|---|---|
++| 12 | [Source](../../../12차/) | [English details](../../../en/12차/docs/details.md#user-content-reading-level-4) | [English comparison](../../../en/12차/docs/comparison.md#user-content-reading-level-4) · [Byte comparison](../../../12차/전체비교.md) |
++
++Collected 30,000 completed five-minute candles and trained four CUDA candidates. The first retrospective candidate failed cost stress and was not adopted. The repaired implementation passed 24 backend and 19 UI-logic tests, not a new profitability test. Single actual-quote paper checks held cash because no model was approved.
++
++| Level | English revision 12 | Same-level Korean source |
++|---|---|---|
++| LEVEL 4 - Advanced | [Details](../../../en/12차/docs/details.md#user-content-reading-level-4) | [Korean](../../../12차/docs/12차_설명.md#user-content-reading-level-4) |
++
++No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
++<!-- revision12-pending:end -->
+--- a/en/docs/읽기안내/레벨5.md
++++ b/en/docs/읽기안내/레벨5.md
+@@ -0,0 +1,35 @@
++
++
++# LEVEL 5 - Expert
++
++Keep the pre-repair run20261202T110749Z-455afd53 separate from repaired-strategy evidence. Its21closes,7,149overlapping directional samples and negative approximate stress did not justify promotion. Reproduction needs raw-data hashes, versions, splits and the weight digest. The repaired code reserves unseen evaluation before observation and records a strategy version. Unit tests and source hashes do not prove future profit or long-term service reliability.
++
++| Navigate | Destination |
++|---|---|
++| LEVEL 1 - Beginner | [Guide](레벨1.md) |
++| LEVEL 2 - Explorer | [Guide](레벨2.md) |
++| LEVEL 3 - Practitioner | [Guide](레벨3.md) |
++| LEVEL 4 - Advanced | [Guide](레벨4.md) |
++| LEVEL 5 - Expert | [Guide](레벨5.md) |
++
++[Project home](../../README.md) · [Revision12 details](../../12차/docs/details.md#user-content-reading-level-5) · [Same-level profile (Korean)](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨5.md)
++
++This English guide explains this project at the selected level; the linked profile guide is Korean. Historical project material is preserved separately.
++
++<!-- revision12-pending:start -->
++## Revision 12 · GPU research and paper account
++
++The original text below/above remains historical. Revision 12 is a new, independent paper-only research runtime. This English addition covers revision 12 only, not a translation of the complete historical guides.
++
++| Revision | Source | Details | Comparison |
++|---|---|---|---|
++| 12 | [Source](../../../12차/) | [English details](../../../en/12차/docs/details.md#user-content-reading-level-5) | [English comparison](../../../en/12차/docs/comparison.md#user-content-reading-level-5) · [Byte comparison](../../../12차/전체비교.md) |
++
++Collected 30,000 completed five-minute candles and trained four CUDA candidates. The first retrospective candidate failed cost stress and was not adopted. The repaired implementation passed 24 backend and 19 UI-logic tests, not a new profitability test. Single actual-quote paper checks held cash because no model was approved.
++
++| Level | English revision 12 | Same-level Korean source |
++|---|---|---|
++| LEVEL 5 - Expert | [Details](../../../en/12차/docs/details.md#user-content-reading-level-5) | [Korean](../../../12차/docs/12차_설명.md#user-content-reading-level-5) |
++
++No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit. Revision 11 and its STOP are preserved.
++<!-- revision12-pending:end -->

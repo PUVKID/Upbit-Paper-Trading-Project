@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="5코인 모의계좌의 자산, 성과, 위험과 연구 상태">
+  <title>5코인 모의계좌 | 12차</title>
+  <link rel="icon" href="data:,">
+  <script src="/vendor.bundle.js"></script>
+  <link rel="stylesheet" href="/astryx-official.css">
+  <link rel="stylesheet" href="/astryx-theme.css">
+  <link rel="stylesheet" href="/astryx-adapter.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/scene.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <aside class="rail">
+    <a class="brand" href="#overview"><i data-lucide="activity" aria-hidden="true"></i><span>5코인<span class="brand-sub">모의계좌 · 12차</span></span></a>
+    <nav aria-label="주요 화면" class="view-nav">
+      <a href="#overview" aria-current="page"><i data-lucide="layout-dashboard" aria-hidden="true"></i>자산 현황</a>
+      <a href="#learning"><i data-lucide="cpu" aria-hidden="true"></i>학습</a>
+      <a href="#data"><i data-lucide="database" aria-hidden="true"></i>시장 · 자료</a>
+      <a href="#trades"><i data-lucide="receipt-text" aria-hidden="true"></i>거래 기록</a>
+    </nav>
+    <div class="rail-foot"><i data-lucide="shield-check" aria-hidden="true"></i><span>현물 가상계좌<br>실제 주문 없음</span></div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="topbar">
+      <h1 id="page-title">자산 현황</h1>
+      <div class="tools">
+        <label class="auto"><input id="auto" type="checkbox" checked>자동 조회</label>
+        <button id="refresh" type="button" title="상태 새로고침" aria-label="상태 새로고침"><i data-lucide="refresh-cw" aria-hidden="true"></i></button>
+        <button id="theme-toggle" type="button" title="테마 전환" aria-label="다크 모드" aria-pressed="false"><i data-lucide="moon" aria-hidden="true"></i></button>
+      </div>
+    </header>
+    <div class="connection-strip"><span id="connection" role="status">상태 확인 중</span><span id="freshness">상태 시각 확인 불가</span><span id="received">수신 기록 없음</span><span id="service-freshness">서비스 지연 확인 불가</span></div>
+    <div id="request-error" class="notice error" role="alert" hidden></div>
+    <section class="service-strip" aria-label="운용 상태">
+      <div><span>가상계좌</span><b id="paper-state">확인 불가</b><small id="paper-age">시각 없음</small></div>
+      <div><span>자료 수집</span><b id="collection-state">확인 불가</b><small id="collection-age">시각 없음</small></div>
+      <div><span>GPU 학습</span><b id="training-state">확인 불가</b><small id="training-age">시각 없음</small></div>
+    </section>
+    <section id="overview" class="view" aria-labelledby="page-title">
+      <section class="wealth-band" aria-label="자산과 성과">
+        <div class="wealth-total"><h2>총 평가자산</h2><strong id="equity">확인 불가</strong><span class="unit">KRW</span><p id="account-time">계좌 관측 시각 없음</p></div>
+        <dl class="wealth-details">
+          <div><dt>누적 손익</dt><dd id="pnl">확인 불가</dd></div>
+          <div><dt>원금 대비 수익률</dt><dd id="return">확인 불가</dd></div>
+          <div><dt>가용 현금</dt><dd id="cash">확인 불가</dd></div>
+          <div><dt>초기 자금</dt><dd id="initial-cash">확인 불가</dd></div>
+        </dl>
+      </section>
+      <div class="overview-grid">
+        <section class="chart-section" aria-labelledby="chart-title">
+          <div class="section-head"><h2 id="chart-title">평가자산 추이</h2><label class="chart-select">관측 대상<select id="chart-source"><option value="equity">평가자산</option><option value="KRW-BTC">BTC</option><option value="KRW-ETH">ETH</option><option value="KRW-SOL">SOL</option><option value="KRW-XRP">XRP</option><option value="KRW-DOGE">DOGE</option></select></label></div>
+          <div id="chart-stage"><canvas id="equity-chart" role="img" aria-label="실측 평가자산 시계열" aria-describedby="chart-summary"></canvas><p id="chart-empty">서로 다른 시각의 실측 기록 2개 이상 필요</p></div>
+          <div class="chart-axis"><time id="chart-start">시작 시각 없음</time><time id="chart-end">종료 시각 없음</time></div>
+          <p id="chart-summary" class="caption">이 화면을 연 뒤 수신한 기록 · 과거 이력 미제공</p>
+        </section>
+        <section class="risk-section" aria-labelledby="risk-title">
+          <div class="section-head"><h2 id="risk-title">위험 현황</h2><i data-lucide="shield-check" aria-hidden="true"></i></div>
+          <div class="risk-value"><span>현재 낙폭</span><strong id="drawdown">확인 불가</strong></div>
+          <div id="risk-meter" class="meter risk-meter" role="progressbar" aria-label="낙폭 목표 10% 대비" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+          <p id="risk-detail" class="caption">낙폭 확인 불가 / 목표 10%</p>
+          <div class="risk-divider"></div>
+          <dl class="risk-facts"><div><dt>현금 비중</dt><dd id="cash-ratio">확인 불가</dd></div><div><dt>체결 기록</dt><dd id="trade-count">확인 불가</dd></div><div><dt>검증 모델</dt><dd id="model-state">확인 불가</dd></div></dl>
+          <p class="caption">낙폭 10%는 운용 목표이며 보장값이 아닙니다.</p>
+        </section>
+      </div>
+      <section class="quotes-section" aria-labelledby="quotes-title"><div class="section-head"><h2 id="quotes-title">공개 시세</h2><span class="caption">KRW · 시세 수집 10초 / 화면 조회 1초</span></div><div id="quote-list" class="quote-list"></div></section>
+    </section>
+    <section id="learning" class="view" aria-labelledby="page-title" hidden>
+      <div class="section-head"><h2>GPU 후보 학습</h2><span id="learning-state">확인 불가</span></div>
+      <div class="progress-summary"><strong id="training-percent">분모 확인 불가</strong><span id="training-count">확인 불가 / 확인 불가 단계</span></div>
+      <div id="training-meter" class="meter training-meter" role="progressbar" aria-label="학습 진행률" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+      <p id="training-progress-note" class="caption">완료량과 전체량 확인 중</p>
+      <p id="training-error" class="notice error" hidden></p>
+      <div class="section-head"><h2>실측 지표</h2><span id="learning-time" class="caption">관측 시각 없음</span></div>
+      <div class="table-scroll"><table><thead><tr><th scope="col">지표</th><th scope="col">기록값</th></tr></thead><tbody id="metrics"></tbody></table></div>
+    </section>
+    <section id="data" class="view" aria-labelledby="page-title" hidden>
+      <div class="section-head"><h2>자료 수집</h2><span id="data-state">확인 불가</span></div>
+      <div class="progress-summary"><strong id="collection-percent">분모 확인 불가</strong><span id="collection-count">확인 불가 / 확인 불가 행</span></div>
+      <div id="collection-meter" class="meter collection-meter" role="progressbar" aria-label="수집 진행률" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+      <p id="collection-progress-note" class="caption">완료량과 전체량 확인 중</p>
+      <div class="section-head"><h2>시장 관측</h2><span id="data-time" class="caption">관측 시각 없음</span></div>
+      <div class="table-scroll"><table><thead><tr><th scope="col">시장</th><th scope="col">현재가 · KRW</th><th scope="col">관측 시각 · KST</th><th scope="col">신선도</th></tr></thead><tbody id="market-rows"></tbody></table></div>
+    </section>
+    <section id="trades" class="view" aria-labelledby="page-title" hidden>
+      <div class="section-head"><h2>모의 체결</h2><div class="filters"><label>시장<select id="trade-market"><option value="all">전체</option><option value="KRW-BTC">BTC</option><option value="KRW-ETH">ETH</option><option value="KRW-SOL">SOL</option><option value="KRW-XRP">XRP</option><option value="KRW-DOGE">DOGE</option></select></label><label>방향<select id="trade-side"><option value="all">전체</option><option value="buy">매수</option><option value="sell">매도</option></select></label></div></div>
+      <p id="trade-scope" class="caption">기록 확인 불가</p>
+      <div class="table-scroll"><table><thead><tr><th scope="col">시각 · KST</th><th scope="col">시장</th><th scope="col">방향</th><th scope="col">체결가 · KRW</th><th scope="col">수량</th><th scope="col">수수료 · KRW</th><th scope="col">사유</th></tr></thead><tbody id="trade-rows"></tbody></table></div>
+      <div class="section-head"><h2>최근 운용 판단</h2><span id="decision-scope" class="caption">기록 확인 불가</span></div>
+      <div class="table-scroll"><table><thead><tr><th scope="col">시각 · KST</th><th scope="col">시장</th><th scope="col">판단</th><th scope="col">사유</th></tr></thead><tbody id="decision-rows"></tbody></table></div>
+    </section>
+    <section id="service-errors" class="service-errors" aria-label="서비스 오류" hidden><h2>서비스 오류</h2><ul id="errors"></ul></section>
+    <footer><span>가상계좌 · 수수료 반영 현물 모의계좌</span><span>수익과 정확도는 보장되지 않습니다.</span></footer>
+    <noscript>상태를 표시하려면 JavaScript가 필요합니다. 현재 실측값을 확인할 수 없습니다.</noscript>
+  </main>
+</body>
+</html>

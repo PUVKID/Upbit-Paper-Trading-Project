@@ -1,0 +1,360 @@
+-.learning-information{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;padding:0 0 12px}.learning-information>section{min-width:0;padding:16px;background:var(--glass)}.learning-information .learning-now{background:var(--tint)}.learning-information h2{font-size:23px;display:flex;gap:15px;align-items:center;margin-bottom:13px}.learning-information h2::before{content:'';width:5px;height:24px;border-radius:2px;background:var(--muted)}.learning-now h2::before{background:var(--teal)}.learning-information h3{margin-bottom:2px}.learning-information p{font-size:13px;line-height:1.65}.learning-coins{margin:6px 0 11px}.timeframe-row,.classification-row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:12px}.timeframes{display:flex;align-items:center;flex-wrap:wrap;gap:5px}.timeframes span{font-size:11px;padding:6px 7px;border:1px solid var(--line);background:var(--glass);border-radius:4px;white-space:nowrap}.class-swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.class-swatches>div{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:12px 5px 10px;border-radius:6px;min-width:0;background:var(--down-tint)}.class-swatches>.flat{background:var(--flat-tint)}.class-swatches>.up{background:var(--tint-strong)}.class-swatches small{width:100%;text-align:center;font-size:10px;color:var(--muted);line-height:1.6}.class-swatches b{font-size:14px}.class-swatches svg{width:18px;height:18px}
+-.experiment-summary{margin-top:12px}.experiment-summary>div{display:grid;grid-template-columns:100px minmax(0,1fr);border-bottom:1px solid var(--line);font-size:13px;line-height:1.6}.experiment-summary dt{padding:10px 10px 10px 0;display:flex;align-items:center}.experiment-summary dd{margin:0;padding:10px 0 10px 12px;border-left:1px solid var(--line);overflow-wrap:anywhere;color:var(--muted)}.learning-information .details{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-recent>.raw-details{margin-top:10px}.learning-recent>.raw-details>summary{color:var(--ink)}
+-.workflow-caption{font-size:11px;line-height:1.6;color:var(--muted);margin:0 0 10px}
+-@media(prefers-reduced-motion:no-preference){button,.tabs button{transition:background .18s,color .18s}.view{animation:appear .2s ease-out}@keyframes appear{from{opacity:.7}to{opacity:1}}}.motion-paused *{animation:none!important;transition:none!important}
+-@media(max-width:1150px){.sidebar{width:150px}.tabs button{padding:12px;gap:12px;font-size:16px}main{margin-left:150px;padding:20px}.heading{gap:12px;margin-bottom:24px}.header-tools{gap:6px}.auto{font-size:10px}.tag{font-size:11px;padding:7px 9px}.overview{grid-template-columns:1.15fr 1fr .85fr;gap:18px}.balance{font-size:30px}.allocation,.current-status{padding-left:16px}.allocation-content{grid-template-columns:1fr}.allocation-legend{display:flex;gap:18px;justify-content:center}.allocation-legend>div{margin:0;gap:8px}.allocation-legend dd{font-size:14px}#allocation-stage{height:155px}.status-copy{gap:7px}.status-copy strong{font-size:19px}.coin-headings{padding:0;gap:5px}.coin-heading{gap:7px}.coin-heading img{width:27px;height:27px}.coin-heading b{font-size:12px}.market-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.details{grid-template-columns:repeat(3,minmax(0,1fr))}.training-overview{grid-template-columns:24px 1fr minmax(80px,160px) auto;gap:11px}.services{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-strip>div{padding:4px 9px;grid-template-columns:1fr;gap:5px}.learning-strip svg{display:none}.learning-strip dd{grid-column:1;font-size:18px}.workflow-steps li{padding:0 7px}.workflow-steps b{font-size:13px}.workflow-steps span{font-size:11px}.learning-information{gap:14px}.learning-information>section{padding:14px}.timeframe-row,.classification-row{grid-template-columns:1fr;gap:9px}.timeframe-row>b br,.classification-row>b br{display:none}.experiment-summary>div{grid-template-columns:80px minmax(0,1fr)}}
+-@media(max-width:760px){.sidebar{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px 0}.brand{margin:0 0 8px;width:36px;height:32px}.brand svg{width:27px;height:27px}.tabs{flex-direction:row;gap:0;justify-content:space-between}.tabs button{flex:1;justify-content:center;padding:10px 5px;font-size:13px;min-height:43px;gap:8px}.tabs svg{width:18px;height:18px}main{margin-left:0;padding:19px 16px 12px}.heading{flex-wrap:wrap;margin-bottom:23px;gap:13px}h1{font-size:30px}.header-tools{width:100%;flex-wrap:wrap;justify-content:flex-end;gap:6px}.tag{margin-right:auto;font-size:10px}.auto{font-size:10px}.header-tools button{width:32px;height:32px;min-height:32px}.learning-workspace h2{font-size:25px;line-height:1.45}.workflow-subtitle{font-size:16px;margin-top:7px}.training-stage,.training-stage.workflow-fallback{aspect-ratio:3.95;min-height:110px;margin-top:16px}.workflow-steps{margin:12px 0 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;padding-bottom:0}.workflow-steps::after,.workflow-steps li::after{display:none}.workflow-steps li{padding:0}.workflow-steps b{font-size:14px;padding:6px}.workflow-steps span{font-size:12px;line-height:1.6}.learning-strip{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 0;margin-top:22px}.learning-strip>div{padding:9px 12px;grid-template-columns:20px minmax(0,1fr);gap:5px 9px}.learning-strip svg{display:block;width:19px;height:19px}.learning-strip dd{grid-column:2;font-size:18px}.learning-strip>div:nth-child(2n){border-right:0}.learning-strip>div:nth-child(n+3){border-top:1px solid var(--line)}.learning-strip>div:nth-child(4) dd{font-size:13px}.learning-strip dt{font-size:11px}.learning-information{grid-template-columns:1fr;gap:18px}.learning-information h2{font-size:22px}.learning-information p{font-size:13px}.timeframes span{font-size:12px}.experiment-summary>div{grid-template-columns:88px minmax(0,1fr)}.learning-information .details{grid-template-columns:1fr}.overview{grid-template-columns:1fr;gap:26px;margin-bottom:28px;min-height:0}.overview h2{font-size:16px;margin-bottom:8px}.balance{font-size:36px;margin:12px 0 18px}.funds{padding-bottom:6px}.changes{max-width:none}.allocation{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.allocation-content{grid-template-columns:minmax(140px,1fr) 100px;gap:12px}.allocation-legend{display:block}.allocation-legend>div{margin:15px 0}.allocation-legend dd{font-size:18px}#allocation-stage{height:210px}.current-status{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.status-copy{margin:14px 0 7px}.status-copy strong{font-size:22px}.current-status p{max-width:none;font-size:13px}.current-status .text-button{margin-top:8px}.section-head{align-items:flex-start;flex-wrap:wrap;gap:9px;margin-bottom:10px}.section-head h2{font-size:16px}.section-head p{font-size:11px}.legend{gap:17px;font-size:11px}.coin-headings{grid-template-columns:repeat(2,minmax(0,1fr));padding:0;gap:5px;position:absolute;inset:105px 0 auto;z-index:1;row-gap:130px;pointer-events:none}.coin-heading{justify-content:flex-start;padding-left:12px;min-height:48px}.coin-heading:last-child{grid-column:1/3;justify-content:center;padding-left:0}.coin-heading b{font-size:13px}.coin-heading img{width:29px;height:29px}.scene-stage{height:560px;margin-top:55px}.scene-label{font-size:10px}.scene-counts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.scene-counts>div:last-child{grid-column:1/3}.training-overview{grid-template-columns:23px 1fr auto;padding:13px 11px;gap:10px}.training-overview progress{grid-column:2/4;grid-row:2}.training-overview .text-button{grid-column:3;grid-row:1}.health-warning{padding:10px;font-size:11px}.details{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.market-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.market-row:last-child{grid-column:1/3}.market-price{font-size:14px}.services{grid-template-columns:1fr}.progress-line,.filters{flex-wrap:wrap;gap:8px}.stage-rail{grid-template-columns:repeat(2,1fr)}footer{flex-direction:column;gap:7px}.chart-wrap{height:210px}.allocation-fallback{margin:80px 5px}.scene-stage.fallback{height:420px}.prediction-workspace:has(.fallback) .coin-headings{position:static;row-gap:0}}
+-
+-
+-@media(min-width:1151px){h1{font-size:48px}.heading{margin-bottom:14px}}
+-@media(min-width:761px) and (max-width:1150px){.learning-workspace h2{font-size:30px}.workflow-subtitle{font-size:20px}}
+-
+-.workflow-steps li{--stage-accent:var(--teal)}
+-.workflow-steps li:nth-child(2){--stage-accent:#246b9d}
+-.workflow-steps li:nth-child(3){--stage-accent:var(--coral)}
+-.workflow-steps li:nth-child(4){--stage-accent:#806019}
+-:root[data-theme=dark] .workflow-steps li:nth-child(2){--stage-accent:var(--blue)}
+-:root[data-theme=dark] .workflow-steps li:nth-child(4){--stage-accent:var(--gold)}
+-.workflow-steps .current b{background:var(--stage-accent);border-color:var(--stage-accent);color:var(--page)}
+-.workflow-steps li.current::after{background:var(--stage-accent);outline-color:var(--stage-accent)}
+-.workflow-steps b{display:inline-block;box-sizing:border-box;width:min(150px,100%);padding:5px 10px;border-radius:999px;font-size:15px}
+-.workflow-steps span{font-size:15px;line-height:1.45;margin-top:8px}
+-@media(min-width:761px){.workflow-steps{margin-top:-8%}.workflow-steps li{padding:0 5px}}
+-@media(max-width:760px){.workflow-steps b{font-size:15px;padding:5px 10px}.workflow-steps span{font-size:13px;line-height:1.5}}
+-:root{--teal:#087e59;--sidebar:#f3faf7;--tint:#e8f8f0;--tint-strong:#d9f4e7;--line:#e0e9e5}
+-:root[data-theme=dark]{--teal:#74dfb1;--sidebar:#202a27;--tint:#253a31;--tint-strong:#304c3d;--line:#41504a}
+-.sidebar{width:200px;padding:32px 14px}.brand{margin:0 0 42px 14px;width:48px;height:48px;background:var(--tint-strong);border-radius:8px}.brand svg{width:34px;height:34px}.tabs button{font-size:17px;min-height:60px;gap:14px}
+-main{margin-left:200px;padding:28px 28px 18px;max-width:1900px}.heading{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:24px}h1{font-size:36px}.tag{background:var(--tint);color:var(--teal)}
+-.research-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:0 0 22px}.research-heading>div{min-width:0}.eyebrow{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}.learning-workspace h2{font-size:32px;line-height:1.45;overflow-wrap:anywhere}.workflow-subtitle{font-size:15px;line-height:1.7;margin-top:6px}.research-state{font-size:12px;white-space:nowrap;padding:6px 10px;background:var(--surface);border:1px solid var(--line);border-radius:5px;margin-top:8px}
+-.research-layout{display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:22px;align-items:stretch}.workflow-main{min-width:0;background:var(--tint);border-radius:8px;overflow:hidden;align-self:stretch;display:flex;flex-direction:column;justify-content:center}.training-stage,.training-stage.workflow-fallback{aspect-ratio:2.45;min-height:0;margin:0;width:100%;position:relative}.training-stage canvas{width:100%;height:100%;display:block}#training-scene-fallback{inset:20px;display:grid;place-items:center;background:transparent;font-size:14px;text-align:center}
+-.workflow-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0;padding:0 18px 26px;list-style:none;position:static}.workflow-steps::after,.workflow-steps li::after{display:none}.workflow-steps li{padding:0;min-width:0;text-align:center}.workflow-steps b{background:var(--page);color:var(--muted);border:1px solid var(--line);border-radius:6px;font-size:12px;line-height:1.5;padding:8px 4px;display:block;width:100%;overflow-wrap:anywhere}.workflow-steps b::before{content:'';display:inline-block;width:7px;height:7px;border:1px solid currentColor;border-radius:50%;margin-right:5px}.workflow-steps span{font-size:11px;line-height:1.5;margin-top:7px}.workflow-steps .current b{background:var(--page);color:var(--muted);border-color:var(--line)}.workflow-steps [data-state=active] b{color:var(--teal);border-color:var(--teal)}.workflow-steps [data-state=active] b::before,.workflow-steps [data-state=complete] b::before{background:currentColor}.workflow-steps [data-state=complete] b{color:var(--teal)}.workflow-steps [data-state=error] b,.research-state[data-state=error]{color:var(--coral);border-color:var(--coral)}.workflow-steps [data-state=retry] b,.research-state[data-state=retry]{color:var(--warning-ink);border-color:var(--warning-ink)}.research-state[data-state=active]{color:var(--teal);background:var(--tint)}
+-.research-progress{border-left:1px solid var(--line);padding:18px 0 8px 22px;min-width:0}.research-progress h3{font-size:15px;margin-bottom:10px}.research-progress>strong{display:block;font-size:42px;line-height:1.3;color:var(--teal);margin-bottom:10px;overflow-wrap:anywhere}.research-progress progress{height:12px;margin-bottom:8px}.research-progress>p{font-size:12px}.next-stage,.foundation-status{border-top:1px solid var(--line);padding-top:17px;margin-top:20px}.next-stage strong,.foundation-status>strong{display:block;font-size:16px;line-height:1.65;overflow-wrap:anywhere}.next-stage svg,.foundation-status svg{width:18px;height:18px;margin-right:7px}.foundation-status .experiment-summary{margin-top:10px}.foundation-status .experiment-summary>div{grid-template-columns:56px minmax(0,1fr);font-size:11px}.foundation-status .experiment-summary dt,.foundation-status .experiment-summary dd{padding-top:7px;padding-bottom:7px}.foundation-status .experiment-summary dd{padding-left:9px}
+-.learning-strip{margin:18px 0 0;padding:12px 0;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}.learning-strip>div{padding:3px 12px}.learning-strip dd{font-size:16px}.learning-strip dt{font-size:11px}.learning-strip svg{width:19px;height:19px}.learning-strip>div:nth-child(4) dd{font-size:12px}
+-.dashboard-bottom{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;padding:26px 0;margin-bottom:8px}.dashboard-bottom>section{min-width:0}.dashboard-bottom h2{font-size:21px}.dashboard-bottom h2 svg{margin-right:9px;width:22px;height:22px}.research-account{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.research-account>div{padding:16px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px;min-width:0}.research-account dt{font-size:12px;color:var(--muted)}.research-account dd{font-size:20px;line-height:1.6;margin:14px 0 0;overflow-wrap:anywhere}.recent-activity table{white-space:normal;table-layout:fixed;font-size:11px}.recent-activity th,.recent-activity td{padding:10px 8px;overflow-wrap:anywhere}.recent-activity th:first-child{width:39%}.recent-activity th:last-child{width:22%}.recent-activity tbody tr:first-child{background:var(--tint)}
+-.learning-information{border-top:1px solid var(--line);padding-top:22px}.learning-information>section,.learning-information .learning-now{background:transparent}.learning-information h2{font-size:20px}.learning-information h2::before{display:none}#workflow-status{position:static;width:auto;height:auto;clip-path:none;font-size:11px;margin-top:9px;color:var(--muted)}
+-@media(max-width:1200px){.sidebar{width:164px;padding:24px 10px}.tabs button{font-size:15px;gap:12px}main{margin-left:164px;padding:22px}.research-layout{grid-template-columns:minmax(0,1fr) 225px;gap:18px}.research-progress{padding-left:18px}.learning-workspace h2{font-size:28px}.workflow-steps{gap:5px;padding:0 10px 18px}.workflow-steps b{font-size:11px}.workflow-steps b::before{display:none}.research-account{grid-template-columns:1fr}.research-account>div{display:flex;align-items:center;justify-content:space-between;gap:12px}.research-account dd{margin:0;font-size:18px}.dashboard-bottom{grid-template-columns:.8fr 1.2fr}.training-stage{aspect-ratio:2}}
+-@media(max-width:950px) and (min-width:761px){.research-layout{grid-template-columns:1fr}.research-progress{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;border:0;padding:0}.research-progress>strong{font-size:30px}.research-progress>progress,.research-progress>p{grid-column:1}.next-stage{grid-column:2;grid-row:1/5;margin:0}.foundation-status{grid-column:1/-1}.foundation-status .experiment-summary{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.training-stage{aspect-ratio:2.5}.dashboard-bottom{grid-template-columns:1fr}}
+-@media(max-width:760px){.sidebar{width:auto;position:static;padding:10px 14px 0}.brand{margin:0 0 8px;width:36px;height:36px}.brand svg{width:27px;height:27px}.tabs button{min-height:44px;font-size:13px;gap:7px}main{margin:0;padding:20px 16px}.heading{gap:12px;margin-bottom:22px;padding-bottom:16px}h1{font-size:28px}.research-heading{gap:8px;margin-bottom:17px}.learning-workspace h2{font-size:25px}.workflow-subtitle{font-size:13px}.research-state{font-size:10px;padding:4px 6px}.eyebrow{font-size:11px}.research-layout{grid-template-columns:1fr;gap:20px}.training-stage,.training-stage.workflow-fallback{aspect-ratio:1.8;min-height:0;margin:0}.workflow-steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:0 8px 16px}.workflow-steps b{font-size:11px;padding:7px 3px;word-break:keep-all;overflow-wrap:anywhere;min-height:49px;display:flex;justify-content:center;align-items:center}.workflow-steps span{font-size:10px}.research-progress{padding:0;border:0}.research-progress>strong{font-size:36px}.foundation-status .experiment-summary{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.foundation-status .experiment-summary>div{grid-template-columns:42px minmax(0,1fr)}.learning-strip{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 0}.learning-strip dd{font-size:15px}.learning-strip>div{padding:8px}.dashboard-bottom{grid-template-columns:1fr;gap:24px;padding:22px 0}.dashboard-bottom h2{font-size:20px}.research-account{grid-template-columns:1fr}.research-account>div{padding:12px}.research-account dd{font-size:19px}.header-tools .tag{white-space:normal}.learning-information{padding-top:15px}}
+-.foundation-status .experiment-summary>div{grid-template-columns:76px minmax(0,1fr)}
+-.foundation-status .experiment-summary dt{word-break:keep-all}
+-.foundation-status>strong[data-warning=true]{color:var(--warning-ink)}
++/* 공식 Astryx 토큰을 사용하며 이전 화면 어댑터의 배치만 새 화면에 맞춥니다. */
++:root { --positive:#087e59; --negative:#c03447; --chart:#087e59; }
++[data-theme="dark"] { --positive:#74dfb1; --negative:#ff9ca8; --chart:#74dfb1; }
++* { box-sizing:border-box; }
++body,body * { letter-spacing:0; }
++html { min-width:320px; }
++body { margin:0; font-size:14px; line-height:1.6; }
++button,select,input { font:inherit; }
++button,select { border-radius:6px; }
++button { display:inline-flex; align-items:center; justify-content:center; }
++svg { width:20px; height:20px; flex-shrink:0; }
++a { color:inherit; text-decoration:none; }
++h1,h2,h3,p,dl { margin:0; }
++h1 { font-size:24px; line-height:1.4; }
++h2 { font-size:16px; line-height:1.5; }
++dd { margin:0; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
++[hidden] { display:none!important; }
++.skip { position:fixed; top:-80px; left:20px; z-index:20; background:var(--color-background-body); padding:12px; }
++.skip:focus { top:12px; }
++.rail { position:fixed; inset:0 auto 0 0; width:216px; background:var(--color-background-surface); border-right:1px solid var(--color-border); display:flex; flex-direction:column; padding:32px 18px 24px; }
++.brand { display:flex; align-items:center; gap:12px; padding:0 12px 36px; font-size:21px; }
++.brand>svg { width:28px; height:28px; color:var(--color-primary); }
++.brand-sub { display:block; margin-top:2px; font-size:11px; color:var(--color-text-secondary); }
++.view-nav { display:grid; gap:8px; }
++.view-nav a { display:flex; align-items:center; gap:12px; padding:12px; min-height:48px; border-radius:6px; color:var(--color-text-secondary); }
++.view-nav a:hover { background:var(--color-background-hover); color:var(--color-text-primary); }
++.view-nav a[aria-current="page"] { background:var(--color-background-selected); color:var(--color-primary); }
++.rail-foot { display:flex; align-items:center; gap:12px; margin-top:auto; padding:20px 12px 0; border-top:1px solid var(--color-border); font-size:11px; color:var(--color-text-secondary); }
++main { margin-left:216px; padding:28px 40px 20px; max-width:1900px; min-width:0; }
++.topbar { display:flex; align-items:center; justify-content:space-between; gap:20px; padding-bottom:20px; }
++.tools { display:flex; align-items:center; gap:8px; }
++.tools button { padding:10px; width:44px; height:44px; }
++.auto { display:flex; align-items:center; gap:8px; min-height:44px; font-size:12px; margin-right:10px; }
++input[type="checkbox"] { accent-color:var(--color-primary); width:16px; height:16px; }
++.connection-strip { display:flex; flex-wrap:wrap; gap:8px 20px; padding:12px 0; border-top:1px solid var(--color-border); font-size:11px; color:var(--color-text-secondary); }
++#connection { color:var(--color-primary); }
++#connection[data-state="error"],.negative { color:var(--negative); }
++#connection[data-state="paused"],#freshness[data-stale="true"] { color:var(--color-text-secondary); }
++.positive { color:var(--positive); }
++.service-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0 0 28px; border-block:1px solid var(--color-border); }
++.service-strip>div { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; padding:16px 20px; border-left:1px solid var(--color-border); min-width:0; }
++.service-strip>div:first-child { border-left:0; padding-left:0; }
++.service-strip span { font-size:12px; color:var(--color-text-secondary); }
++.service-strip b { text-align:right; overflow-wrap:anywhere; }
++.service-strip small { grid-column:1/-1; font-size:10px; color:var(--color-text-secondary); }
++.view { min-height:420px; }
++.wealth-band { display:grid; grid-template-columns:minmax(260px,1fr) minmax(320px,1.2fr); gap:40px; padding:8px 0 32px; border-bottom:1px solid var(--color-border); }
++.wealth-total h2 { color:var(--color-text-secondary); font-size:13px; margin-bottom:12px; }
++.wealth-total strong { font-size:36px; line-height:1.4; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
++.unit { font-size:12px; color:var(--color-text-secondary); margin-left:8px; }
++.wealth-total p { color:var(--color-text-secondary); font-size:10px; margin-top:10px; }
++.wealth-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 28px; align-content:center; }
++.wealth-details dt { font-size:12px; color:var(--color-text-secondary); margin-bottom:5px; }
++.wealth-details dd { font-size:18px; }
++.overview-grid { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:32px; padding:28px 0; border-bottom:1px solid var(--color-border); }
++.section-head { display:flex; justify-content:space-between; align-items:center; gap:16px; margin:0 0 20px; min-height:32px; }
++.chart-select { display:flex; align-items:center; gap:10px; color:var(--color-text-secondary); font-size:11px; }
++select { max-width:100%; font-size:12px; padding:8px 28px 8px 10px; }
++#chart-stage { position:relative; width:100%; height:218px; overflow:hidden; }
++#equity-chart { display:block; width:100%; height:100%; }
++#chart-empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; color:var(--color-text-secondary); font-size:12px; pointer-events:none; }
++.chart-axis { display:flex; justify-content:space-between; gap:16px; font-size:10px; color:var(--color-text-secondary); margin:8px 0; }
++.caption { color:var(--color-text-secondary); font-size:11px; line-height:1.8; overflow-wrap:anywhere; }
++.risk-section { border-left:1px solid var(--color-border); padding-left:28px; }
++.risk-section>.section-head svg { color:var(--color-primary); }
++.risk-value { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:24px 0 14px; font-size:12px; color:var(--color-text-secondary); }
++.risk-value strong { font-size:25px; color:var(--color-text-primary); }
++.meter { height:9px; border-radius:3px; overflow:hidden; background:var(--color-background-hover); margin-bottom:10px; }
++.meter>span { display:block; width:0; height:100%; }
++.risk-meter>span { background:linear-gradient(90deg,#da9417,#d83d65); }
++.training-meter>span { background:linear-gradient(90deg,#146ac4,#7b4ab9); }
++.collection-meter>span { background:linear-gradient(90deg,#087e59,#28adba); }
++.meter[data-unavailable="true"] { background:transparent; border:1px dashed var(--color-border); }
++.risk-divider { border-top:1px solid var(--color-border); margin:24px 0 18px; }
++.risk-facts>div { display:flex; gap:16px; justify-content:space-between; margin-bottom:12px; font-size:12px; }
++.risk-facts dt { color:var(--color-text-secondary); }
++.quotes-section { padding:26px 0; }
++.quote-list { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:20px; }
++.quote { min-width:0; border-right:1px solid var(--color-border); padding-right:16px; }
++.quote:last-child { border-right:0; }
++.quote-heading { display:flex; align-items:center; gap:8px; font-size:12px; margin-bottom:10px; }
++.quote img { width:24px; height:24px; }
++.quote strong { display:block; font-size:17px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
++.quote small { display:block; font-size:10px; color:var(--color-text-secondary); margin-top:6px; }
++.notice { padding:12px 16px; margin:8px 0 20px; border-left:3px solid var(--negative); background:var(--color-background-surface); font-size:12px; overflow-wrap:anywhere; white-space:pre-wrap; }
++.error { color:var(--negative); }
++.progress-summary { display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:12px 0 20px; }
++.progress-summary strong { font-size:30px; }
++.progress-summary span { font-size:13px; color:var(--color-text-secondary); }
++#learning>.section-head:not(:first-child),#data>.section-head:not(:first-child),#trades>.section-head:not(:first-child) { margin-top:32px; }
++.table-scroll { background:transparent; border:0; border-radius:0; border-block:1px solid var(--color-border); }
++table { border-collapse:collapse; width:100%; text-align:left; font-size:12px; }
++th { font-size:11px; white-space:nowrap; background:var(--color-background-surface); }
++th,td { padding:14px 16px; border-bottom:1px solid var(--color-border); vertical-align:top; }
++td { overflow-wrap:anywhere; max-width:360px; min-width:110px; }
++tbody tr:last-child td { border-bottom:0; }
++td[colspan] { text-align:center; padding:36px 16px; color:var(--color-text-secondary); }
++.filters { display:flex; gap:16px; }
++.filters label { display:flex; align-items:center; gap:8px; font-size:12px; }
++#trade-scope { margin-bottom:12px; }
++.service-errors { border-top:1px solid var(--color-border); padding-top:20px; color:var(--negative); }
++.service-errors h2 { font-size:13px; }
++.service-errors ul { padding-left:20px; font-size:12px; overflow-wrap:anywhere; }
++footer { display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:space-between; border-top:1px solid var(--color-border); padding:20px 0 0; margin-top:16px; font-size:10px; color:var(--color-text-secondary); }
++@media(min-width:1600px) { main { padding-inline:56px; } #chart-stage { height:260px; } .overview-grid { grid-template-columns:minmax(0,1fr) 320px; } }
++@media(max-width:1200px) { main { padding-inline:24px; } .wealth-band { gap:24px; } .wealth-total strong { font-size:30px; } .overview-grid { gap:20px; grid-template-columns:minmax(0,1fr) 240px; } .risk-section { padding-left:20px; } .quote-list { gap:12px; } .quote strong { font-size:14px; } }
++@media(max-width:1000px) { .rail { width:180px; padding-inline:12px; } main { margin-left:180px; } .wealth-band { grid-template-columns:1fr; } .overview-grid { grid-template-columns:1fr; } .risk-section { border-left:0; padding:20px 0 0; border-top:1px solid var(--color-border); } .risk-value { margin-top:10px; } .quote-list { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:24px; } .service-strip>div { padding-inline:12px; } }
++@media(max-width:760px) { .rail { position:static; width:auto; padding:18px 16px 0; border-right:0; border-bottom:1px solid var(--color-border); } .brand { padding:0 0 18px; font-size:19px; } .brand-sub { display:inline; margin-left:12px; } .rail-foot { display:none; } .view-nav { grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; padding-bottom:12px; } .view-nav a { flex-direction:column; gap:5px; padding:10px 2px; font-size:11px; text-align:center; } main { margin:0; padding:22px 16px 20px; } h1 { font-size:21px; } .topbar { flex-wrap:wrap; gap:12px; } .tools { margin-left:auto; } .auto { margin-right:0; } .connection-strip { gap:6px 12px; } .service-strip { grid-template-columns:1fr; margin-bottom:24px; } .service-strip>div,.service-strip>div:first-child { grid-template-columns:90px 1fr; padding:12px 0; border-left:0; border-bottom:1px solid var(--color-border); } .service-strip>div:last-child { border-bottom:0; } .service-strip small { grid-column:2; text-align:right; } .wealth-total strong { font-size:30px; } .wealth-details dd { font-size:16px; } .wealth-details { gap:20px 16px; } .quote-list { grid-template-columns:repeat(2,minmax(0,1fr)); } .quote:nth-child(2n) { border-right:0; } .section-head { flex-wrap:wrap; gap:12px; } .chart-select { margin-left:auto; } #chart-stage { height:190px; } .progress-summary { align-items:flex-start; flex-direction:column; gap:8px; } .progress-summary strong { font-size:25px; } .filters { flex-wrap:wrap; } }
++@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+--- /dev/null
++++ 12차/web/ui.test.cjs
+@@ -0,0 +1,175 @@
++// 서버 없이 순수 함수·요청 제어·정적 연결을 검사합니다. 예제 값은 검사 입력 전용입니다.
++const test = require('node:test');
++const assert = require('node:assert/strict');
++const fs = require('node:fs');
++const path = require('node:path');
++const ui = require('./app.js');
++const {chartCoordinates} = require('./scene.js');
++const iso = ms => new Date(ms).toISOString();
++
++function harness(fetcher) {
++  const timers = new Map(), states = [], values = [];
++  let id = 0;
++  const poller = ui.createPoller({fetcher, onData:(...v) => values.push(v), onState:v => states.push(v),
++    schedule:(fn, ms) => { timers.set(++id, {fn, ms}); return id; }, cancel:key => timers.delete(key), now:() => 1700000000000});
++  return {poller, timers, states, values};
++}
++const response = data => ({ok:true, json:async () => data});
++
++test('실측 회귀: 지표 곡선 300개 제외 및 평가표본과 주요 스칼라 유지', () => {
++  const metrics = {return:.0022786,stress_return:-.00192174,drawdown:.0043499,
++    directional_accuracy:.498951,trades:21,samples:300,
++    curve:Array.from({length:300},(_,i)=>({time:iso(1700000000000+i*1000),equity:100+i})),
++    diagnostic:{device:'cuda:0'},splits:[100,100,100],accepted:false,note:'검사 입력',missing:null};
++  const rows=ui.scalarMetricRows(metrics);
++  assert.deepEqual(rows,[['수익률','0.2%'],['비용 스트레스 수익률','-0.2%'],['최대 낙폭','0.4%'],
++    ['방향 정확도','49.9%'],['완료 거래 수','21'],['평가표본','300'],['accepted','false'],['note','검사 입력'],['missing','확인 불가']]);
++  assert.equal(metrics.curve.length,300);
++  assert.equal(ui.metricValue('diagnostic',metrics.diagnostic),'확인 불가');
++  assert.deepEqual(ui.scalarMetricRows({curve:'잘못된 곡선 형식'}),[]);
++  const source=fs.readFileSync(path.join(__dirname,'app.js'),'utf8');
++  assert.ok(source.includes("rows('metrics', scalarMetricRows(t.metrics)"));
++});
++
++test('범위 수정: 가상계좌 문구와 실제 주문 없음 고지 보존', () => {
++  const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
++  assert.ok(!html.includes('모의 운용'));
++  assert.ok(html.includes('<span>가상계좌</span>'));
++  assert.ok(html.includes('현물 가상계좌'));
++  assert.ok(html.includes('가상계좌 · 수수료 반영 현물 모의계좌'));
++  assert.ok(html.includes('실제 주문 없음'));
++});
++test('범위 수정: 1회 판단·새 자료 대기·미채택 연구 완료 구분', () => {
++  assert.equal(ui.stateLabel('checked_once','paper'),'1회 판단 완료');
++  assert.equal(ui.stateLabel('waiting_new_data','training',false),'새 자료 대기');
++  assert.equal(ui.stateLabel('complete','training',false),'연구 완료');
++  assert.equal(ui.stateLabel('completed','training',false),'연구 완료');
++  assert.equal(ui.stateLabel('running','paper'),'실행 중');
++  assert.equal(ui.stateLabel('complete','training',true),'완료');
++  assert.equal(ui.stateLabel(undefined,'training',false),'확인 불가');
++  const source=fs.readFileSync(path.join(__dirname,'app.js'),'utf8');
++  assert.ok(source.includes("stateLabel(next[key].state, key, next[key].accepted)"));
++  assert.ok(source.includes("stateLabel(t.state, 'training', t.accepted)"));
++});
++
++test('누락·문자·무한 값을 숫자 0으로 만들지 않음', () => {
++  for (const value of [null, undefined, '', '100', Infinity, NaN, false]) assert.equal(ui.number(value), null);
++  assert.equal(ui.number(0), 0);
++});
++test('신선도: 미제공·오래됨·미래·최근을 구분', () => {
++  const now = 1700000000000;
++  assert.equal(ui.freshness(null, now).kind, 'missing');
++  assert.equal(ui.freshness(iso(now - 15001), now).kind, 'stale');
++  assert.equal(ui.freshness(iso(now + 5001), now).kind, 'future');
++  assert.equal(ui.freshness(iso(now - 1000), now).kind, 'fresh');
++  assert.equal(ui.timestamp('2026-12-02 12:00:00'), null);
++});
++test('실제 진행 분모 검증과 0%·100%', () => {
++  assert.equal(ui.progress(0, 4).ratio, 0);
++  assert.equal(ui.progress(4, 4).ratio, 1);
++  assert.equal(ui.progress(1, 4).ratio, .25);
++  for (const [done, total] of [[0,0],[1,null],[5,4],[-1,4],[1.5,4],['1',4]]) assert.equal(ui.progress(done,total).ratio,null);
++});
++test('revision12만 수락하고 없는 목록을 빈 성공으로 위장하지 않음', () => {
++  assert.throws(() => ui.normalize({revision:11}), /revision=12/);
++  assert.throws(() => ui.normalize(null));
++  const value = ui.normalize({revision:12});
++  assert.equal(value.markets,null); assert.equal(value.errors,null); assert.deepEqual(value.paper,{});
++});
++test('관측 시각 중복·역전 제거 및 유한값만 수락', () => {
++  const h = Object.create(null), start = 1700000000000;
++  ui.addObservation(h,'equity',100,iso(start));
++  ui.addObservation(h,'equity',110,iso(start));
++  ui.addObservation(h,'equity',90,iso(start-1));
++  ui.addObservation(h,'equity',null,iso(start+1));
++  assert.deepEqual(h.equity,[{time:start,value:110}]);
++  for (let i=1;i<=250;i++) ui.addObservation(h,'equity',i,iso(start+i));
++  assert.equal(h.equity.length,240); assert.equal(h.equity.at(-1).value,250);
++});
++test('시장·방향 필터는 DOGE 포함, 원본을 변경하지 않음', () => {
++  const trades=[{market:'KRW-DOGE',side:'buy'},{market:'KRW-BTC',side:'sell'}];
++  assert.deepEqual(ui.filteredTrades(trades,'KRW-DOGE','buy'),[trades[0]]);
++  assert.equal(ui.filteredTrades(trades,'all','sell').length,1); assert.equal(trades.length,2);
++});
++test('서버 계좌 곡선의 실제 이력 정렬·중복·누락 처리', () => {
++  const time=1700000000000;
++  assert.deepEqual(ui.equitySeries([{time:iso(time+1000),equity:101},{time:iso(time),equity:100},{time:iso(time),equity:99},{time:iso(time+2000),equity:null}]),[{time,value:99},{time:time+1000,value:101}]);
++  assert.deepEqual(ui.equitySeries(null),[]);
++});
++test('분수 단위 지표를 퍼센트로 표시하고 서비스 누락을 보존', () => {
++  assert.equal(ui.metricValue('return',.125),'12.5%');
++  assert.equal(ui.metricValue('return',.002278611940946),'0.2%');
++  assert.equal(ui.metricValue('stress_return',-.01),'-1%');
++  assert.equal(ui.metricValue('drawdown',.02),'2%');
++  assert.equal(ui.metricValue('directional_accuracy',.6),'60%');
++  assert.equal(ui.metricValue('trades',20),'20');
++  const status=ui.normalize({revision:12,active_model:null,service_stale:true,service_age_seconds:35});
++  assert.equal(status.active_model,null); assert.equal(status.service_stale,true); assert.equal(status.service_age_seconds,35);
++});
++test('실측 차트는 2시각 이상 필요, 실제 시간 간격과 값만 좌표화', () => {
++  assert.equal(chartCoordinates([]),null);
++  assert.equal(chartCoordinates([{time:1,value:100}]),null);
++  assert.equal(chartCoordinates([{time:1,value:100},{time:1,value:100}]),null);
++  const points=chartCoordinates([{time:0,value:10},{time:2,value:20},{time:10,value:30}]);
++  assert.equal(points.length,3); assert.ok(Math.abs(points[1][0] + .57)<1e-10);
++  assert.equal(points[0][1],-.75); assert.equal(points[2][1],.75);
++  assert.ok(chartCoordinates([{time:1,value:10},{time:2,value:10}]).every(p=>p[1]===0));
++});
++test('요청 중복 방지·GET 계약·완료 후 1초 예약', async () => {
++  let finish, calls=0;
++  const h=harness((url,args) => { calls++; assert.equal(url,'/api/status'); assert.equal(args.method,'GET'); assert.equal(args.cache,'no-store'); return new Promise(r=>{finish=r;}); });
++  const pending=h.poller.request();
++  assert.equal(await h.poller.request(),false); assert.equal(calls,1);
++  assert.deepEqual([...h.timers.values()].map(t=>t.ms),[8000]);
++  finish(response({revision:12})); await pending;
++  assert.deepEqual([...h.timers.values()].map(t=>t.ms),[1000]);
++  assert.equal(h.values.length,1); assert.equal(h.states.at(-1).kind,'success'); h.poller.dispose();
++});
++test('HTTP 오류 지수 백오프 상한, 성공 복구 및 이전 값 유지', async () => {
++  let fail=false;
++  const h=harness(async()=>fail ? {ok:false,status:503} : response({revision:12}));
++  await h.poller.request(); fail=true;
++  for(const delay of [2000,4000,8000,16000,30000,30000]) {
++    await h.poller.request(); assert.equal(h.states.at(-1).delay,delay);
++    assert.deepEqual([...h.timers.values()].map(t=>t.ms),[delay]);
++  }
++  assert.equal(h.values.length,1); fail=false; await h.poller.request();
++  assert.equal(h.poller.inspect().failures,0); assert.equal(h.values.length,2);
++  assert.deepEqual([...h.timers.values()].map(t=>t.ms),[1000]); h.poller.dispose();
++});
++test('잘못된 JSON·계약 응답은 오류로 남김', async () => {
++  for(const json of [async()=>{throw new SyntaxError('invalid JSON');},async()=>({revision:11})]) {
++    const h=harness(async()=>({ok:true,json})); await h.poller.request();
++    assert.equal(h.states.at(-1).kind,'error'); assert.equal(h.values.length,0); h.poller.dispose();
++  }
++});
++test('8초 시간 초과는 abort 후 오류와 재시도 예약', async () => {
++  const h=harness((url,args)=>new Promise((resolve,reject)=>args.signal.addEventListener('abort',()=>reject(Object.assign(new Error('abort'),{name:'AbortError'})))));
++  const pending=h.poller.request(); [...h.timers.values()].find(t=>t.ms===8000).fn(); await pending;
++  assert.match(h.states.at(-1).message,/8초/); assert.equal(h.states.at(-1).kind,'error'); h.poller.dispose();
++});
++test('자동 조회 중지·수동 1회 조회·폐기 후 예약 없음', async () => {
++  const h=harness(async()=>response({revision:12}));
++  h.poller.setEnabled(false); await h.poller.request(); assert.equal(h.timers.size,0);
++  h.poller.dispose(); assert.equal(await h.poller.request(),false); assert.equal(h.timers.size,0);
++});
++test('진행 중 폐기는 늦은 응답을 버리고 예약하지 않음', async () => {
++  let finish; const h=harness(()=>new Promise(r=>{finish=r;})); const pending=h.poller.request();
++  h.poller.dispose(); finish(response({revision:12})); await pending;
++  assert.equal(h.values.length,0); assert.equal(h.timers.size,0);
++});
++test('UTF-8 엄격 디코드·고유 DOM ID·스크립트 참조 연결·이름 제거', () => {
++  const decoder=new TextDecoder('utf-8',{fatal:true});
++  const files=['index.html','style.css','app.js','scene.js'];
++  const texts=Object.fromEntries(files.map(name=>[name,decoder.decode(fs.readFileSync(path.join(__dirname,name)))]));
++  const html=texts['index.html'], app=texts['app.js'];
++  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
++  assert.equal(new Set(ids).size,ids.length);
++  const dynamic=['quote-price-','quote-age-'];
++  for(const match of app.matchAll(/(?:put|\$)\('([^']+)'/g)) if(!dynamic.includes(match[1])) assert.ok(ids.includes(match[1]),match[1]);
++  for(const text of Object.values(texts)) { assert.ok(!text.includes('\ufffd')); assert.ok(!text.includes('PUVKID')); }
++  for(const asset of ['astryx-official.css','astryx-theme.css','astryx-adapter.css','vendor.bundle.js','scene.js','app.js']) {
++    assert.ok(html.includes('/'+asset)); assert.ok(fs.existsSync(path.join(__dirname,asset)));
++  }
++  assert.ok(!app.includes('innerHTML')); assert.ok(!app.includes('setInterval'));
++});
+--- /dev/null
++++ 12차/실험결과.json
+@@ -0,0 +1,30 @@
++{
++  "revision": 12,
++  "observed_run": "20261202T110749Z-455afd53",
++  "mode": "retrospective_spot_paper_evaluation",
++  "source_stage": "pre_independent_review_repairs_not_final_strategy_validation",
++  "live_trading_profit": false,
++  "data": {"source": "Upbit public completed five-minute candles", "markets": 5, "rows_per_market": 6000, "total_rows": 30000},
++  "training": {"candidates_completed": 4, "total_candidates": 4, "actual_device": "cuda:0", "training_rows": 14333, "model": "XGBoost return regression"},
++  "selected_candidate": {"depth": 3, "rounds": 256, "threshold": 0.0025},
++  "evaluation": {
++    "samples": 7149,
++    "closed_trades": 21,
++    "return_fraction": 0.0022786119409461403,
++    "maximum_drawdown_fraction": 0.0043498829170964814,
++    "double_cost_return_fraction": -0.0019217449260682251,
++    "directional_accuracy_fraction": 0.4989509022240873,
++    "accepted": false
++  },
++  "model_sha256": "d28b69a1166ed2f1064f95d532321e18ffd7ada2a8ccdca2982a0fab69f5bf34",
++  "limitations": [
++    "A single retrospective period is not evidence of future profitability.",
++    "Overlapping forecast horizons are not independent samples; directional accuracy is not trade win rate.",
++    "The candidate failed double-cost stress and was not promoted.",
++    "Independent review found validation/live exit-rule mismatch; later shared-rule repairs were not evaluated in this historical GPU run.",
++    "This historical stress used an added price-cost approximation; the repaired evaluator doubles fee and slippage rates explicitly and was not used for these figures.",
++    "Paper execution was checked in bounded single cycles with actual quotes and no approved model, producing hold decisions, not fills.",
++    "Continuous worker launch was blocked by tool policy; Docker engine connection was unavailable.",
++    "The GPU run preceded a warning-filter-only source change; no claim that every later source revision was GPU-rerun."
++  ]
++}
