@@ -1,5 +1,7 @@
 # Revision 13 Details
 
+**Design follow-up:** Shared typography, themes and layout now apply; existing observed-data charts and controls are retained. [Changes and validation limits](design-followup.md).
+
 **Live environment and published source**
 
 Against the public baseline, revision 12 changes `runtime/service.py` error reporting and training-child exit handling, `runtime/storage.py` permission-error retries, and `tests/test_recovery.py`. Statements below about retained worker identity and SHA digests describe the live research environment during the 8765 dashboard replacement. They do not claim that these published recovery fixes were restarted or deployed into the currently running worker.
@@ -9,7 +11,7 @@ Against the public baseline, revision 12 changes `runtime/service.py` error repo
 | `gateway.py` | Read revision 12 state and static assets; serve operations API and overlay | Start research, change models or duplicate original assets |
 | `controls.py` | Bind a target instance, persist intent, pause/resume/stop | Control arbitrary PIDs, auto-resume or restart after exit |
 | `checkpoints.py` | Validate conditions and digests of completed fits and stage artifacts | Integrate into running revision 12 or restore unfinished boosting |
-| `web/operations.js`, `operations.css` | Add operations strip, progress, timing and stop dialog | Replace existing chart, fonts or themes |
+| `web/operations.js`, `operations.css` | Add operations strip, progress, timing and stop dialog | Replace the research worker, control API or observed-data chart |
 | `switch_dashboard.py` | Replaced only the verified old read-only 8765 server | Not executed or deployed by this documentation task |
 
 [Overview](../README.md) · [한국어](../../docs/details.md)  

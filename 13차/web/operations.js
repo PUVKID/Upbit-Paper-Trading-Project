@@ -167,6 +167,18 @@
       <p id="ops-dialog-description">자료 수집·학습·모의판단 전체를 중지합니다. 미완료 작업은 손실될 수 있습니다. 실제 주문이나 강제 매도는 수행하지 않습니다. 종료한 PID는 재개할 수 없으며 현재 12차에는 복구 체크포인트가 적용되지 않았습니다.</p>
       <p id="ops-dialog-status" role="status"></p><div class="ops-dialog-actions"><button id="ops-cancel" type="button" autofocus>취소</button><button id="ops-confirm" type="button"><i data-lucide="flag" aria-hidden="true"></i>전체 중지</button></div>
     </dialog>`;
+  function applyReferenceLayout(doc) {
+    if (doc.getElementById('ops-banner')) return false;
+    const rail=doc.querySelector('.rail'), main=doc.querySelector('main');
+    const brand=doc.querySelector('.brand'), tools=doc.querySelector('.tools');
+    if (!rail || !main || !brand || !tools) return false;
+    const banner=doc.createElement('header'); banner.id='ops-banner';
+    const inner=doc.createElement('div'); inner.className='ops-banner-inner';
+    inner.append(brand,tools); banner.append(inner);
+    const shell=doc.createElement('div'); shell.className='ops-workspace';
+    doc.body.append(banner,shell); shell.append(rail,main);
+    return true;
+  }
   function boot() {
     const doc = root.document;
     const anchor = doc.querySelector('.service-strip');
@@ -174,6 +186,7 @@
     const strip = doc.createElement('section');
     strip.id = 'operations-strip'; strip.className = 'ops-strip'; strip.setAttribute('aria-labelledby','ops-title');
     strip.innerHTML = markup; anchor.insertAdjacentElement('afterend',strip);
+    applyReferenceLayout(doc);
     const $ = id => doc.getElementById('ops-' + id);
     const put = (id,value) => { $(id).textContent = value; };
     const dialog = $('dialog'); let confirmationTarget = null;
@@ -226,7 +239,7 @@
     root.addEventListener('pageshow',event => { if (event.persisted) root.location.reload(); });
     return {session,poller,dispose};
   }
-  const api = {duration,bytes,viewModel,createSession,createPoller,markup,boot};
+  const api = {duration,bytes,viewModel,createSession,createPoller,markup,applyReferenceLayout,boot};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else if (root.document) {
     if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded',boot,{once:true});

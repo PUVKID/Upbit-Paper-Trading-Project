@@ -1,5 +1,7 @@
 # Revision 12 Source and Revision 13 Gateway
 
+**Design follow-up:** Shared typography, themes and layout now apply; existing observed-data charts and controls are retained. [Changes and validation limits](design-followup.md).
+
 **Live environment and published source**
 
 Against the public baseline, revision 12 changes `runtime/service.py` error reporting and training-child exit handling, `runtime/storage.py` permission-error retries, and `tests/test_recovery.py`. Statements below about retained worker identity and SHA digests describe the live research environment during the 8765 dashboard replacement. They do not claim that these published recovery fixes were restarted or deployed into the currently running worker.
@@ -7,7 +9,7 @@ Against the public baseline, revision 12 changes `runtime/service.py` error repo
 | Scope | Retained | Added |
 |---|---|---|
 | Research | Revision 12 worker, inputs and evaluation policy | No performance change |
-| UI | Original fonts, themes and chart | Operations strip |
+| UI | Shared typography/theme layout and original observed-data chart | Operations strip |
 | Safety boundary | Existing user pause/STOP intent | Instance-bound controls and isolated recovery utility |
 
 [Overview](../README.md) · [Details](details.md) · [한국어](../../docs/comparison.md)
