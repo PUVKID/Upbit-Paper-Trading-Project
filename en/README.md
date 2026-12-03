@@ -1,3 +1,9 @@
+> Latest operations layer: [revision 13](../13차/en/README.md). Applied at the existing dashboard address without restarting research. The separately tested checkpoint utility is not wired into revision 12. Earlier notices below are history.
+
+| Revision | Source | Details | Full comparison |
+|---|---|---|---|
+| 13차 / Revision 13 | [Code](../13차) | [English five levels](../13차/en/docs/reading-levels.md) · [Korean source](../13차/docs/reading-levels.md) | [Full diff index, Korean](../13차/전체비교.md) |
+
 > Latest experiment: [revision12](12차/README.md). New CUDA research and a paper-account dashboard; first candidate rejected. Continuous operation and repaired-strategy profitability remain unverified. Earlier material below is preserved history.
 
 <a name="-upbit-paper-trading-project"></a>

@@ -1,0 +1,11 @@
+{
+  "published": {
+    "upbit13-operations": {
+      "published_at": "2026-12-03T08:50:42.585115+00:00",
+      "allocated_date": "2026-12-03",
+      "payload_commit": "3a85d72e2e5a4a5e36f5984fd93988228c7741d0",
+      "files": 43,
+      "source_parent": "5979dc06a585453d6de4b4c263da9d4eea12e6a1"
+    }
+  }
+}

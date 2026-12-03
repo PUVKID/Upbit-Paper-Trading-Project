@@ -9,7 +9,13 @@ def read(path, default=None):
     path = Path(path)
     if not path.exists():
         return default
-    return json.loads(path.read_text(encoding='utf-8'))
+    for attempt in range(5):
+        try:
+            return json.loads(path.read_text(encoding='utf-8'))
+        except PermissionError:
+            if attempt == 4:
+                raise
+            time.sleep(.04*(attempt+1))
 
 
 def atomic(path, value):
