@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: reviewed-daily-publication
+  group: reviewed-daily-publication-v2
   cancel-in-progress: false
 jobs:
   test:

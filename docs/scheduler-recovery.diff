@@ -1,0 +1,13 @@
+diff --git a/.github/workflows/queued-publication.yml b/.github/workflows/queued-publication.yml
+index 7799b99..ab1f559 100644
+--- a/.github/workflows/queued-publication.yml
++++ b/.github/workflows/queued-publication.yml
+@@ -11,7 +11,7 @@ on:
+ permissions:
+   contents: read
+ concurrency:
+-  group: reviewed-daily-publication
++  group: reviewed-daily-publication-v2
+   cancel-in-progress: false
+ jobs:
+   test:
