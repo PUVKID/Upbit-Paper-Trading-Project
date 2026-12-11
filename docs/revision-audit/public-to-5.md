@@ -1,11 +1,15 @@
 # 기존 공개 본 → 4·5차 반영 전체 비교
 
-대상은 아래 명시된 공개 코드·설정·검사 파일입니다. 텍스트 차이는 공백과 주석을 포함합니다. 문서와 4차 보관 설정의 차이는 [문서·설정 전체 비교](문서-변경.md)에서 확인합니다. 비교 문서 자체는 순환을 피하기 위해 별도 크기·해시 목록으로 기록합니다.
+대상은 아래 명시된 공개 코드·설정·검사 파일입니다.
+
+텍스트 차이는 공백과 주석을 포함합니다. 문서와 4차 보관 설정의 차이는 [문서·설정 전체 비교](문서-변경.md)에서 확인합니다. 비교 문서 자체는 순환을 피하기 위해 별도 크기·해시 목록으로 기록합니다.
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 3차/external_data.py
 
 이전: 31276 bytes / SHA-256 89f33fec5e8418d4f9ab8b2dd604afb01df3819ba65ed9260050f593356e4a37  
-현재: 37586 bytes / SHA-256 308a74a56a162d20b0d01b2f86f202bbf6c36b1a6759319dc9ce08b80d7ad462
+**현재**: 37586 bytes / SHA-256 308a74a56a162d20b0d01b2f86f202bbf6c36b1a6759319dc9ce08b80d7ad462
 
 ```diff
 --- 이전/3차/external_data.py
@@ -268,10 +272,12 @@
 
 ```
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 4차/research_control.py
 
 이전: 없음  
-현재: 22332 bytes / SHA-256 9e5692d6926c4bd0964745be34785155b7e80c2323248fe44e5b8e990e468005
+**현재**: 22332 bytes / SHA-256 9e5692d6926c4bd0964745be34785155b7e80c2323248fe44e5b8e990e468005
 
 ```diff
 --- 이전/4차/research_control.py
@@ -698,10 +704,12 @@
 
 ```
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## engine.py
 
 이전: 104789 bytes / SHA-256 bb132af274660fef567cc1bad5b7f4d7c1cf4427bbe9fcdb6c3701f8ac2896c5  
-현재: 118210 bytes / SHA-256 2a799fc1c41c7a1eb1af9e23a74746c0420fbcc21930f6d4030061fbffd8a97d
+**현재**: 118210 bytes / SHA-256 2a799fc1c41c7a1eb1af9e23a74746c0420fbcc21930f6d4030061fbffd8a97d
 
 ```diff
 --- 이전/engine.py
@@ -1051,10 +1059,12 @@
 
 ```
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## supervisor.py
 
 이전: 9599 bytes / SHA-256 4a2635c42145c201a4e57399df94dfd90149b0361b307d5c9607ff6d1ebab1a3  
-현재: 11416 bytes / SHA-256 ed06606bd2f35a5788ce89aebdc49cf3509cd7dc8035bc8ad2698b0e75e69f57
+**현재**: 11416 bytes / SHA-256 ed06606bd2f35a5788ce89aebdc49cf3509cd7dc8035bc8ad2698b0e75e69f57
 
 ```diff
 --- 이전/supervisor.py
@@ -1132,10 +1142,12 @@
 
 ```
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## dashboard.py
 
 이전: 33621 bytes / SHA-256 01b628748ce57c6686770898d0b5be2afa36d7671409970c3edb00094edb0ec5  
-현재: 33663 bytes / SHA-256 42af6e83af9193a2e7d4104f26505893f060d5436f84810084dba10e7e726a50
+**현재**: 33663 bytes / SHA-256 42af6e83af9193a2e7d4104f26505893f060d5436f84810084dba10e7e726a50
 
 ```diff
 --- 이전/dashboard.py
@@ -1161,10 +1173,12 @@
 
 ```
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## engine-config.json
 
 이전: 1278 bytes / SHA-256 39099ca5e2d6655f7af6c855da67da2e09b2a239911a78bcb96242f4631485ad  
-현재: 1359 bytes / SHA-256 f55d016ce131667b7f81a724eaaac5c11da7d2f90bfbc750672d57ba8dd5196f
+**현재**: 1359 bytes / SHA-256 f55d016ce131667b7f81a724eaaac5c11da7d2f90bfbc750672d57ba8dd5196f
 
 ```diff
 --- 이전/engine-config.json
@@ -1178,10 +1192,12 @@
 
 ```
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## web/app.js
 
 이전: 49154 bytes / SHA-256 4b4225e7b7bef75285a2504938c258dfa8a2ef32d49c8d27bd780e17320bf8ae  
-현재: 49286 bytes / SHA-256 24fb606a6344b96fdc32d52554a3731b79bf637d39b1d4da60bc8f1934f9b226
+**현재**: 49286 bytes / SHA-256 24fb606a6344b96fdc32d52554a3731b79bf637d39b1d4da60bc8f1934f9b226
 
 ```diff
 --- 이전/web/app.js
@@ -1209,10 +1225,12 @@
 
 ```
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## tests/test_external_dashboard.py
 
 이전: 1877 bytes / SHA-256 a2f4d5e0b3a5d2799143f700552e56c68f2bcee05d77b0033aa8c0ada421e905  
-현재: 2866 bytes / SHA-256 19f1986ccafb717d2568936516153065436920bb64bc544cee07ebb08ad394d6
+**현재**: 2866 bytes / SHA-256 19f1986ccafb717d2568936516153065436920bb64bc544cee07ebb08ad394d6
 
 ```diff
 --- 이전/tests/test_external_dashboard.py
@@ -1243,10 +1261,12 @@
 
 ```
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## tests/test_external_data.py
 
 이전: 13400 bytes / SHA-256 b8ebe565850f6edfa7d62762323ce122f223cc51d58a61b631e723c54454826b  
-현재: 34598 bytes / SHA-256 34c6c887e80386a59fbf6d8097542448fac77a83e2545b401b195e3d9abb721e
+**현재**: 34598 bytes / SHA-256 34c6c887e80386a59fbf6d8097542448fac77a83e2545b401b195e3d9abb721e
 
 ```diff
 --- 이전/tests/test_external_data.py
@@ -1613,10 +1633,12 @@
 
 ```
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## tests/test_research_control.py
 
 이전: 없음  
-현재: 33840 bytes / SHA-256 03b9139aa48bd716420fa80a1bdb4db6330ce6fcd9d516f1fdb314add18c1682
+**현재**: 33840 bytes / SHA-256 03b9139aa48bd716420fa80a1bdb4db6330ce6fcd9d516f1fdb314add18c1682
 
 ```diff
 --- 이전/tests/test_research_control.py
@@ -2229,10 +2251,12 @@
 
 ```
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## tests/test_research_supervisor.py
 
 이전: 없음  
-현재: 3740 bytes / SHA-256 a17e1dbcf8f2cca5cb960fddc2f207b64d50e3a2fccda78a664248de72a38287
+**현재**: 3740 bytes / SHA-256 a17e1dbcf8f2cca5cb960fddc2f207b64d50e3a2fccda78a664248de72a38287
 
 ```diff
 --- 이전/tests/test_research_supervisor.py
@@ -2308,10 +2332,12 @@
 
 ```
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## tests/test_summary_throughput.py
 
 이전: 없음  
-현재: 2453 bytes / SHA-256 c1b939cd2b2b6d845f047e993ad405425a126cd3ec7521f2200b2a735bed06bb
+**현재**: 2453 bytes / SHA-256 c1b939cd2b2b6d845f047e993ad405425a126cd3ec7521f2200b2a735bed06bb
 
 ```diff
 --- 이전/tests/test_summary_throughput.py
@@ -2371,10 +2397,12 @@
 
 ```
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## tests/test_recent_archive_plan.py
 
 이전: 없음  
-현재: 2175 bytes / SHA-256 600694075ad2aaaeeb7fd32b88dc0896035cf7cb0fcfe8773044672470a5c00c
+**현재**: 2175 bytes / SHA-256 600694075ad2aaaeeb7fd32b88dc0896035cf7cb0fcfe8773044672470a5c00c
 
 ```diff
 --- 이전/tests/test_recent_archive_plan.py

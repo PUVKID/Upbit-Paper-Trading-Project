@@ -7,6 +7,7 @@
 <div align="center">
 
 <a name="-2026-10-30-gpu-처리량-개선"></a>
+
 # 2026-10-30 GPU 처리량 개선
 
 기존 공개 자료의 차수 표기는 `기본`이며 번호를 임의로 소급 부여하지 않습니다. 이번 추가 기록은 날짜로 구분합니다. 활성 실행 폴더를 복제하지 않고 기존 서비스에 적용하며 이전 코드는 Git 이력과 로컬 소스 전용 압축본으로 보존합니다.
@@ -22,9 +23,12 @@
 프로젝트 전체의 설명은 [LEVEL 1 - Beginner](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)부터 [LEVEL 5 - Expert](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)까지 같은 범위로 연결됩니다.
 
 <details open>
-<summary>LEVEL 1 · Beginner — 목적과 동작부터</summary>
+<summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## LEVEL 1 - Beginner
 
 ### LEVEL 1 · 이 자료가 하는 일과 달라진 점
@@ -57,9 +61,13 @@ CLI는 명령어와 옵션을 입력해 프로그램을 실행하는 방식입�
 
 ### LEVEL 1 · 준비하고 확인할 것
 
-requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다. 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
+**requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.**
 
-이 차수 폴더만이 독립 실행 환경인지 먼저 확인합니다. 3차 외부 자료 모듈과 4·5차 제어는 루트 engine.py·engine-config.json 및 tests와 연결됩니다. 실행 명령과 운영 경로는 해당 차수 README의 계약을 따릅니다.
+실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
+
+이 차수 폴더만이 독립 실행 환경인지 먼저 확인합니다. 3차 외부 자료 모듈과 4·5차 제어는 루트 engine.py·engine-config.json 및 tests와 연결됩니다.
+
+실행 명령과 운영 경로는 해당 차수 README의 계약을 따릅니다.
 
 #### LEVEL 1 · 이 보관본의 의존성 목록
 
@@ -94,21 +102,21 @@ xgboost==3.0.5
 
 
 <details>
-<summary>함수 역할·기본값·입력 거부 조건의 세부 참조</summary>
+<summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
 
 다음 항목은 이 자료의 Python 소스에 명시된 선언입니다. 전체 분기와 호출 순서는 각 행의 코드 위치에서 이어서 읽을 수 있습니다.
 
 #### LEVEL 1 · [dashboard.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py)
 
 | 정의 | 소스에 적힌 역할 |
-| --- | --- |
+| :--- | :--- |
 | [`diagnostic`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L73) | 허용 키·깊이·항목 수·총 문자수로 로컬 진단을 제한합니다. |
 | [`execution_probe`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L105) | 본 계좌와 합산하지 않는 공개호가 경로 검사만 투영합니다. |
 | [`project`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L123) | 허용한 필드의 단순 값만 추출합니다. |
 | [`SnapshotAdapter`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L289) | 경로를 외부 입력으로 받지 않는 제한된 스냅숏 어댑터입니다. |
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :--- | :--- |
 | [`--host`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L554) | `default="127.0.0.1"` |
 | [`--port`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L555) | `type=int; default=8765` |
 | [`ROOT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L15) | `정의=Path(__file__).resolve().parent` |
@@ -122,7 +130,7 @@ xgboost==3.0.5
 #### LEVEL 1 · [engine.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py)
 
 | 정의 | 소스에 적힌 역할 |
-| --- | --- |
+| :--- | :--- |
 | [`sweep_book`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py#L582) | 매수 amount는 수수료 포함 원화, 매도 amount는 현물 수량입니다. |
 | [`MarketUniverseTransitionError`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py#L1431) | 검사를 통과한 기존 네 시장 모델도 다섯 시장의 운용에는 사용할 수 없습니다. |
 
@@ -440,7 +448,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :---: | :--- |
 | [`--config`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/execution_probe.py#L60) | `type=Path; default=engine.ROOT / 'engine-config.json'` |
 | [`SCOPE`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/execution_probe.py#L13) | `정의='체결 경로 진단 · 전략 성과 아님'` |
 
@@ -465,7 +473,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :--- | :--- |
 | [`ROOT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py#L18) | `정의=Path(__file__).resolve().parent` |
 | [`INTEGRITY_TIMEOUT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py#L19) | `정의=1800` |
 | [`INTEGRITY_MAX_AGE`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py#L20) | `정의=21600` |
@@ -488,7 +496,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :---: | :--- |
 | [`--config`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L176) | `type=Path; default=ROOT / "service.json"` |
 | [`ROOT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L19) | `정의=Path(__file__).resolve().parent` |
 | [`STOP`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L20) | `정의=threading.Event()` |
@@ -519,7 +527,9 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 ### LEVEL 1 · 결과와 주의할 범위
 
-자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다. 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
+**자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.**
+
+모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
 
 **상황:** 연구가 대기함
 
@@ -540,9 +550,12 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 </details>
 
 <details>
-<summary>LEVEL 2 · Explorer — 구성과 연결 원리</summary>
+<summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## LEVEL 2 - Explorer
 
 ### LEVEL 2 · 목적과 구성의 연결
@@ -566,23 +579,29 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 ### LEVEL 2 · 입력에서 출력으로
 
 | 단계 | 내용 |
-| --- | --- |
-| 입력 | 시세·호가·완료 분봉·외부 아카이브·연구 설정 |
-| 처리 | 검증·저장 → 특징 준비·연구 → 정책 평가 → 모의체결·화면 |
-| 출력 | 자료 준비 상태·연구 지표·모의계좌 장부·대시보드 |
+| :---: | :--- |
+| **입력** | 시세·호가·완료 분봉·외부 아카이브·연구 설정 |
+| **처리** | 검증·저장 → 특징 준비·연구 → 정책 평가 → 모의체결·화면 |
+| **출력** | 자료 준비 상태·연구 지표·모의계좌 장부·대시보드 |
 
 입력·처리·출력은 위의 같은 자료 흐름을 다른 단계에서 읽는 기준입니다. 처리 조건과 출력의 의미를 함께 확인합니다.
 
 ### LEVEL 2 · 설정과 처리 순서의 관계
 
-1. 모의매매와 GPU 연구·외부자료 수집의 독립 트랙을 확인합니다.
+1.
+
+모의매매와 GPU 연구·외부자료 수집의 독립 트랙을 확인합니다.
 2. 설정·시점 경계·PAPER_ONLY와 실제 자료 준비 상태를 읽습니다.
 3. 해당 요청의 수집·연구 조건이 충족될 때만 지정된 한 회차를 수행합니다.
 4. 대시보드와 저장 지표에서 완료·대기·오류를 구분하고 기존 장부·모델을 보존합니다.
 
-requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다. 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
+requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다. 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다.
 
-이 차수 폴더만이 독립 실행 환경인지 먼저 확인합니다. 3차 외부 자료 모듈과 4·5차 제어는 루트 engine.py·engine-config.json 및 tests와 연결됩니다. 실행 명령과 운영 경로는 해당 차수 README의 계약을 따릅니다.
+외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
+
+이 차수 폴더만이 독립 실행 환경인지 먼저 확인합니다. 3차 외부 자료 모듈과 4·5차 제어는 루트 engine.py·engine-config.json 및 tests와 연결됩니다.
+
+실행 명령과 운영 경로는 해당 차수 README의 계약을 따릅니다.
 
 #### LEVEL 2 · 이 보관본의 의존성 목록
 
@@ -617,21 +636,21 @@ xgboost==3.0.5
 
 
 <details>
-<summary>함수 역할·기본값·입력 거부 조건의 세부 참조</summary>
+<summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
 
 다음 항목은 이 자료의 Python 소스에 명시된 선언입니다. 전체 분기와 호출 순서는 각 행의 코드 위치에서 이어서 읽을 수 있습니다.
 
 #### LEVEL 2 · [dashboard.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py)
 
 | 정의 | 소스에 적힌 역할 |
-| --- | --- |
+| :--- | :--- |
 | [`diagnostic`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L73) | 허용 키·깊이·항목 수·총 문자수로 로컬 진단을 제한합니다. |
 | [`execution_probe`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L105) | 본 계좌와 합산하지 않는 공개호가 경로 검사만 투영합니다. |
 | [`project`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L123) | 허용한 필드의 단순 값만 추출합니다. |
 | [`SnapshotAdapter`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L289) | 경로를 외부 입력으로 받지 않는 제한된 스냅숏 어댑터입니다. |
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :--- | :--- |
 | [`--host`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L554) | `default="127.0.0.1"` |
 | [`--port`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L555) | `type=int; default=8765` |
 | [`ROOT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L15) | `정의=Path(__file__).resolve().parent` |
@@ -645,7 +664,7 @@ xgboost==3.0.5
 #### LEVEL 2 · [engine.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py)
 
 | 정의 | 소스에 적힌 역할 |
-| --- | --- |
+| :--- | :--- |
 | [`sweep_book`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py#L582) | 매수 amount는 수수료 포함 원화, 매도 amount는 현물 수량입니다. |
 | [`MarketUniverseTransitionError`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py#L1431) | 검사를 통과한 기존 네 시장 모델도 다섯 시장의 운용에는 사용할 수 없습니다. |
 
@@ -963,7 +982,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :---: | :--- |
 | [`--config`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/execution_probe.py#L60) | `type=Path; default=engine.ROOT / 'engine-config.json'` |
 | [`SCOPE`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/execution_probe.py#L13) | `정의='체결 경로 진단 · 전략 성과 아님'` |
 
@@ -988,7 +1007,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :--- | :--- |
 | [`ROOT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py#L18) | `정의=Path(__file__).resolve().parent` |
 | [`INTEGRITY_TIMEOUT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py#L19) | `정의=1800` |
 | [`INTEGRITY_MAX_AGE`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py#L20) | `정의=21600` |
@@ -1011,7 +1030,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :---: | :--- |
 | [`--config`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L176) | `type=Path; default=ROOT / "service.json"` |
 | [`ROOT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L19) | `정의=Path(__file__).resolve().parent` |
 | [`STOP`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L20) | `정의=threading.Event()` |
@@ -1037,7 +1056,9 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 ### LEVEL 2 · 관측과 해석을 구분하기
 
-자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다. 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
+**자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.**
+
+모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
 
 **상황:** 연구가 대기함
 
@@ -1058,18 +1079,25 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 </details>
 
 <details>
-<summary>LEVEL 3 · Practitioner — 준비·실행·결과 확인</summary>
+<summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## LEVEL 3 - Practitioner
 
 ### LEVEL 3 · 이 차수를 준비하는 범위
 
 기존 공개 자료의 차수 표기는 `기본`이며 번호를 임의로 소급 부여하지 않습니다. 이번 추가 기록은 날짜로 구분합니다. 활성 실행 폴더를 복제하지 않고 기존 서비스에 적용하며 이전 코드는 Git 이력과 로컬 소스 전용 압축본으로 보존합니다.
 
-requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다. 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
+requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다. 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다.
 
-이 차수 폴더만이 독립 실행 환경인지 먼저 확인합니다. 3차 외부 자료 모듈과 4·5차 제어는 루트 engine.py·engine-config.json 및 tests와 연결됩니다. 실행 명령과 운영 경로는 해당 차수 README의 계약을 따릅니다.
+외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
+
+이 차수 폴더만이 독립 실행 환경인지 먼저 확인합니다. 3차 외부 자료 모듈과 4·5차 제어는 루트 engine.py·engine-config.json 및 tests와 연결됩니다.
+
+실행 명령과 운영 경로는 해당 차수 README의 계약을 따릅니다.
 
 #### LEVEL 3 · 이 보관본의 의존성 목록
 
@@ -1104,21 +1132,21 @@ xgboost==3.0.5
 
 
 <details>
-<summary>함수 역할·기본값·입력 거부 조건의 세부 참조</summary>
+<summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
 
 다음 항목은 이 자료의 Python 소스에 명시된 선언입니다. 전체 분기와 호출 순서는 각 행의 코드 위치에서 이어서 읽을 수 있습니다.
 
 #### LEVEL 3 · [dashboard.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py)
 
 | 정의 | 소스에 적힌 역할 |
-| --- | --- |
+| :--- | :--- |
 | [`diagnostic`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L73) | 허용 키·깊이·항목 수·총 문자수로 로컬 진단을 제한합니다. |
 | [`execution_probe`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L105) | 본 계좌와 합산하지 않는 공개호가 경로 검사만 투영합니다. |
 | [`project`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L123) | 허용한 필드의 단순 값만 추출합니다. |
 | [`SnapshotAdapter`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L289) | 경로를 외부 입력으로 받지 않는 제한된 스냅숏 어댑터입니다. |
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :--- | :--- |
 | [`--host`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L554) | `default="127.0.0.1"` |
 | [`--port`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L555) | `type=int; default=8765` |
 | [`ROOT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L15) | `정의=Path(__file__).resolve().parent` |
@@ -1132,7 +1160,7 @@ xgboost==3.0.5
 #### LEVEL 3 · [engine.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py)
 
 | 정의 | 소스에 적힌 역할 |
-| --- | --- |
+| :--- | :--- |
 | [`sweep_book`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py#L582) | 매수 amount는 수수료 포함 원화, 매도 amount는 현물 수량입니다. |
 | [`MarketUniverseTransitionError`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py#L1431) | 검사를 통과한 기존 네 시장 모델도 다섯 시장의 운용에는 사용할 수 없습니다. |
 
@@ -1450,7 +1478,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :---: | :--- |
 | [`--config`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/execution_probe.py#L60) | `type=Path; default=engine.ROOT / 'engine-config.json'` |
 | [`SCOPE`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/execution_probe.py#L13) | `정의='체결 경로 진단 · 전략 성과 아님'` |
 
@@ -1475,7 +1503,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :--- | :--- |
 | [`ROOT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py#L18) | `정의=Path(__file__).resolve().parent` |
 | [`INTEGRITY_TIMEOUT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py#L19) | `정의=1800` |
 | [`INTEGRITY_MAX_AGE`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py#L20) | `정의=21600` |
@@ -1498,7 +1526,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :---: | :--- |
 | [`--config`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L176) | `type=Path; default=ROOT / "service.json"` |
 | [`ROOT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L19) | `정의=Path(__file__).resolve().parent` |
 | [`STOP`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L20) | `정의=threading.Event()` |
@@ -1524,20 +1552,24 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 ### LEVEL 3 · 실제 사용·실험 순서
 
-1. 모의매매와 GPU 연구·외부자료 수집의 독립 트랙을 확인합니다.
+1.
+
+모의매매와 GPU 연구·외부자료 수집의 독립 트랙을 확인합니다.
 2. 설정·시점 경계·PAPER_ONLY와 실제 자료 준비 상태를 읽습니다.
 3. 해당 요청의 수집·연구 조건이 충족될 때만 지정된 한 회차를 수행합니다.
 4. 대시보드와 저장 지표에서 완료·대기·오류를 구분하고 기존 장부·모델을 보존합니다.
 
 | 단계 | 내용 |
-| --- | --- |
-| 입력 | 시세·호가·완료 분봉·외부 아카이브·연구 설정 |
-| 처리 | 검증·저장 → 특징 준비·연구 → 정책 평가 → 모의체결·화면 |
-| 출력 | 자료 준비 상태·연구 지표·모의계좌 장부·대시보드 |
+| :---: | :--- |
+| **입력** | 시세·호가·완료 분봉·외부 아카이브·연구 설정 |
+| **처리** | 검증·저장 → 특징 준비·연구 → 정책 평가 → 모의체결·화면 |
+| **출력** | 자료 준비 상태·연구 지표·모의계좌 장부·대시보드 |
 
 ### LEVEL 3 · 결과와 실패를 확인하기
 
-자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다. 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
+**자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.**
+
+모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
 
 **상황:** 연구가 대기함
 
@@ -1574,9 +1606,12 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 </details>
 
 <details>
-<summary>LEVEL 4 · Advanced — 구현·설계·실패 처리</summary>
+<summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## LEVEL 4 - Advanced
 
 ### LEVEL 4 · 설계 의도와 검토 경계
@@ -1600,28 +1635,32 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 ### LEVEL 4 · 이 차수 구현의 실제 근거
 
 | 파일 | 원문에 정의된 역할·구성 |
-| --- | --- |
-| [engine.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py) | 공개 시세만 사용하는 GPU 학습 및 현물 모의투자 엔진. |
-| [dashboard.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py) | 로컬 전용 읽기 전용 현물 모의거래 대시보드입니다. |
-| [execution_probe.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/execution_probe.py) | 실제 공개 호가의 체결 경로를 전략 계좌와 별도로 검증합니다. |
-| [healthcheck.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py) | 실제 운용 파일과 시세·현물 계좌의 불변 조건을 주기적으로 검사합니다. |
-| [supervisor.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py) | 수집·학습·현물 모의거래를 독립 실행하고 상태를 보존합니다. |
-| [upbit_auto_trader_v5.ipynb](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/upbit_auto_trader_v5.ipynb) | 노트북 16개 셀 |
-| [tests/test_artifact_scope.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests/test_artifact_scope.py) | Linux 실행 의존성을 프로젝트 직접 구현 소스와 구분하는지 검사합니다. |
-| [tests/test_capital_contract.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests/test_capital_contract.py) | 3차 원금·기존 장부 경계와 실제 대시보드 필드를 검사합니다. |
-| [tests/test_collection_recovery.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests/test_collection_recovery.py) | 손상된 원본 행을 보존하면서 과거 수집을 계속하는지 검사합니다. |
+| :--- | :--- |
+| **[engine.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py)** | 공개 시세만 사용하는 GPU 학습 및 현물 모의투자 엔진. |
+| **[dashboard.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py)** | 로컬 전용 읽기 전용 현물 모의거래 대시보드입니다. |
+| **[execution_probe.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/execution_probe.py)** | 실제 공개 호가의 체결 경로를 전략 계좌와 별도로 검증합니다. |
+| **[healthcheck.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py)** | 실제 운용 파일과 시세·현물 계좌의 불변 조건을 주기적으로 검사합니다. |
+| **[supervisor.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py)** | 수집·학습·현물 모의거래를 독립 실행하고 상태를 보존합니다. |
+| **[upbit_auto_trader_v5.ipynb](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/upbit_auto_trader_v5.ipynb)** | 노트북 16개 셀 |
+| **[tests/test_artifact_scope.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests/test_artifact_scope.py)** | Linux 실행 의존성을 프로젝트 직접 구현 소스와 구분하는지 검사합니다. |
+| **[tests/test_capital_contract.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests/test_capital_contract.py)** | 3차 원금·기존 장부 경계와 실제 대시보드 필드를 검사합니다. |
+| **[tests/test_collection_recovery.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests/test_collection_recovery.py)** | 손상된 원본 행을 보존하면서 과거 수집을 계속하는지 검사합니다. |
 
 | 단계 | 내용 |
-| --- | --- |
-| 입력 | 시세·호가·완료 분봉·외부 아카이브·연구 설정 |
-| 처리 | 검증·저장 → 특징 준비·연구 → 정책 평가 → 모의체결·화면 |
-| 출력 | 자료 준비 상태·연구 지표·모의계좌 장부·대시보드 |
+| :---: | :--- |
+| **입력** | 시세·호가·완료 분봉·외부 아카이브·연구 설정 |
+| **처리** | 검증·저장 → 특징 준비·연구 → 정책 평가 → 모의체결·화면 |
+| **출력** | 자료 준비 상태·연구 지표·모의계좌 장부·대시보드 |
 
 ### LEVEL 4 · 조건·변경·결과를 함께 검토하기
 
-requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다. 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
+**requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.**
 
-이 차수 폴더만이 독립 실행 환경인지 먼저 확인합니다. 3차 외부 자료 모듈과 4·5차 제어는 루트 engine.py·engine-config.json 및 tests와 연결됩니다. 실행 명령과 운영 경로는 해당 차수 README의 계약을 따릅니다.
+실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
+
+이 차수 폴더만이 독립 실행 환경인지 먼저 확인합니다. 3차 외부 자료 모듈과 4·5차 제어는 루트 engine.py·engine-config.json 및 tests와 연결됩니다.
+
+실행 명령과 운영 경로는 해당 차수 README의 계약을 따릅니다.
 
 #### LEVEL 4 · 이 보관본의 의존성 목록
 
@@ -1656,21 +1695,21 @@ xgboost==3.0.5
 
 
 <details>
-<summary>함수 역할·기본값·입력 거부 조건의 세부 참조</summary>
+<summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
 
 다음 항목은 이 자료의 Python 소스에 명시된 선언입니다. 전체 분기와 호출 순서는 각 행의 코드 위치에서 이어서 읽을 수 있습니다.
 
 #### LEVEL 4 · [dashboard.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py)
 
 | 정의 | 소스에 적힌 역할 |
-| --- | --- |
+| :--- | :--- |
 | [`diagnostic`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L73) | 허용 키·깊이·항목 수·총 문자수로 로컬 진단을 제한합니다. |
 | [`execution_probe`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L105) | 본 계좌와 합산하지 않는 공개호가 경로 검사만 투영합니다. |
 | [`project`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L123) | 허용한 필드의 단순 값만 추출합니다. |
 | [`SnapshotAdapter`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L289) | 경로를 외부 입력으로 받지 않는 제한된 스냅숏 어댑터입니다. |
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :--- | :--- |
 | [`--host`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L554) | `default="127.0.0.1"` |
 | [`--port`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L555) | `type=int; default=8765` |
 | [`ROOT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L15) | `정의=Path(__file__).resolve().parent` |
@@ -1684,7 +1723,7 @@ xgboost==3.0.5
 #### LEVEL 4 · [engine.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py)
 
 | 정의 | 소스에 적힌 역할 |
-| --- | --- |
+| :--- | :--- |
 | [`sweep_book`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py#L582) | 매수 amount는 수수료 포함 원화, 매도 amount는 현물 수량입니다. |
 | [`MarketUniverseTransitionError`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py#L1431) | 검사를 통과한 기존 네 시장 모델도 다섯 시장의 운용에는 사용할 수 없습니다. |
 
@@ -2002,7 +2041,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :---: | :--- |
 | [`--config`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/execution_probe.py#L60) | `type=Path; default=engine.ROOT / 'engine-config.json'` |
 | [`SCOPE`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/execution_probe.py#L13) | `정의='체결 경로 진단 · 전략 성과 아님'` |
 
@@ -2027,7 +2066,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :--- | :--- |
 | [`ROOT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py#L18) | `정의=Path(__file__).resolve().parent` |
 | [`INTEGRITY_TIMEOUT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py#L19) | `정의=1800` |
 | [`INTEGRITY_MAX_AGE`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py#L20) | `정의=21600` |
@@ -2050,7 +2089,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :---: | :--- |
 | [`--config`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L176) | `type=Path; default=ROOT / "service.json"` |
 | [`ROOT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L19) | `정의=Path(__file__).resolve().parent` |
 | [`STOP`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L20) | `정의=threading.Event()` |
@@ -2091,7 +2130,9 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 ### LEVEL 4 · 재현과 전체 비교
 
-1. 모의매매와 GPU 연구·외부자료 수집의 독립 트랙을 확인합니다.
+1.
+
+모의매매와 GPU 연구·외부자료 수집의 독립 트랙을 확인합니다.
 2. 설정·시점 경계·PAPER_ONLY와 실제 자료 준비 상태를 읽습니다.
 3. 해당 요청의 수집·연구 조건이 충족될 때만 지정된 한 회차를 수행합니다.
 4. 대시보드와 저장 지표에서 완료·대기·오류를 구분하고 기존 장부·모델을 보존합니다.
@@ -2103,9 +2144,12 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 </details>
 
 <details>
-<summary>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</summary>
+<summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
 
 <a id="reading-level-5"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## LEVEL 5 - Expert
 
 기존의 전체 설명·표·코드·함수 참조·파일별 비교는 아래에 그대로 이어집니다. [자료 폴더](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89) · [직전 비교·자료 범위](../revision-audit/GPU%EC%B2%98%EB%A6%AC%EB%9F%89.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
@@ -2115,6 +2159,9 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 [프로젝트](../../README.md) · [전체 차수](../REVISION_INDEX.md) · [원본 자료](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89)
 
 <a name="-목적과-이-차수의-역할"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 목적과 이 차수의 역할
 
 기존 공개 자료의 차수 표기는 `기본`이며 번호를 임의로 소급 부여하지 않습니다. 이번 추가 기록은 날짜로 구분합니다. 활성 실행 폴더를 복제하지 않고 기존 서비스에 적용하며 이전 코드는 Git 이력과 로컬 소스 전용 압축본으로 보존합니다.
@@ -2122,6 +2169,9 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 <a name="features"></a>
 
 <a name="-핵심-기능과-보존-범위"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 핵심 기능과 보존 범위
 
 **항목:** 1
@@ -2154,20 +2204,28 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 
 <a name="-입력처리출력"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 입력·처리·출력
 
 | 단계 | 내용 |
-| --- | --- |
-| 입력 | 시세·호가·완료 분봉·외부 아카이브·연구 설정 |
-| 처리 | 검증·저장 → 특징 준비·연구 → 정책 평가 → 모의체결·화면 |
-| 출력 | 자료 준비 상태·연구 지표·모의계좌 장부·대시보드 |
+| :---: | :--- |
+| **입력** | 시세·호가·완료 분봉·외부 아카이브·연구 설정 |
+| **처리** | 검증·저장 → 특징 준비·연구 → 정책 평가 → 모의체결·화면 |
+| **출력** | 자료 준비 상태·연구 지표·모의계좌 장부·대시보드 |
 
 <a name="usage"></a>
 
 <a name="️-화면과-사용-흐름"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 화면과 사용 흐름
 
-1. 모의매매와 GPU 연구·외부자료 수집의 독립 트랙을 확인합니다.
+1.
+
+모의매매와 GPU 연구·외부자료 수집의 독립 트랙을 확인합니다.
 2. 설정·시점 경계·PAPER_ONLY와 실제 자료 준비 상태를 읽습니다.
 3. 해당 요청의 수집·연구 조건이 충족될 때만 지정된 한 회차를 수행합니다.
 4. 대시보드와 저장 지표에서 완료·대기·오류를 구분하고 기존 장부·모델을 보존합니다.
@@ -2175,54 +2233,68 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 <a name="structure"></a>
 
 <a name="-실제-자료-구성"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 실제 자료 구성
 
 | 경로 | 자료 종류 |
-| --- | --- |
-| [docs/](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/docs) | 하위 자료 폴더 |
-| [tests/](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests) | 하위 자료 폴더 |
-| [tools/](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tools) | 하위 자료 폴더 |
-| [web/](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/web) | 하위 자료 폴더 |
-| [README.md](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/README.md) | MD 파일 |
-| [dashboard.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py) | PY 파일 |
-| [engine-config.json](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine-config.json) | JSON 파일 |
-| [engine.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py) | PY 파일 |
-| [execution_probe.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/execution_probe.py) | PY 파일 |
-| [healthcheck.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py) | PY 파일 |
-| [package.json](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/package.json) | JSON 파일 |
-| [pnpm-lock.yaml](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/pnpm-lock.yaml) | YAML 파일 |
-| [pnpm-workspace.yaml](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/pnpm-workspace.yaml) | YAML 파일 |
-| [requirements.txt](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/requirements.txt) | TXT 파일 |
-| [service.json](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/service.json) | JSON 파일 |
-| [supervisor.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py) | PY 파일 |
-| [upbit_auto_trader_v5.ipynb](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/upbit_auto_trader_v5.ipynb) | IPYNB 파일 |
-| [운영.ps1](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/%EC%9A%B4%EC%98%81.ps1) | PS1 파일 |
+| :--- | :--- |
+| **[docs/](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/docs)** | 하위 자료 폴더 |
+| **[tests/](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests)** | 하위 자료 폴더 |
+| **[tools/](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tools)** | 하위 자료 폴더 |
+| **[web/](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/web)** | 하위 자료 폴더 |
+| **[README.md](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/README.md)** | MD 파일 |
+| **[dashboard.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py)** | PY 파일 |
+| **[engine-config.json](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine-config.json)** | JSON 파일 |
+| **[engine.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py)** | PY 파일 |
+| **[execution_probe.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/execution_probe.py)** | PY 파일 |
+| **[healthcheck.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py)** | PY 파일 |
+| **[package.json](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/package.json)** | JSON 파일 |
+| **[pnpm-lock.yaml](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/pnpm-lock.yaml)** | YAML 파일 |
+| **[pnpm-workspace.yaml](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/pnpm-workspace.yaml)** | YAML 파일 |
+| **[requirements.txt](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/requirements.txt)** | TXT 파일 |
+| **[service.json](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/service.json)** | JSON 파일 |
+| **[supervisor.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py)** | PY 파일 |
+| **[upbit_auto_trader_v5.ipynb](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/upbit_auto_trader_v5.ipynb)** | IPYNB 파일 |
+| **[운영.ps1](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/%EC%9A%B4%EC%98%81.ps1)** | PS1 파일 |
 
 <a name="-주요-모듈과-코드-읽기"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 주요 모듈과 코드 읽기
 
 | 파일 | 원문에 정의된 역할·구성 |
-| --- | --- |
-| [engine.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py) | 공개 시세만 사용하는 GPU 학습 및 현물 모의투자 엔진. |
-| [dashboard.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py) | 로컬 전용 읽기 전용 현물 모의거래 대시보드입니다. |
-| [execution_probe.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/execution_probe.py) | 실제 공개 호가의 체결 경로를 전략 계좌와 별도로 검증합니다. |
-| [healthcheck.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py) | 실제 운용 파일과 시세·현물 계좌의 불변 조건을 주기적으로 검사합니다. |
-| [supervisor.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py) | 수집·학습·현물 모의거래를 독립 실행하고 상태를 보존합니다. |
-| [upbit_auto_trader_v5.ipynb](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/upbit_auto_trader_v5.ipynb) | 노트북 16개 셀 |
-| [tests/test_artifact_scope.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests/test_artifact_scope.py) | Linux 실행 의존성을 프로젝트 직접 구현 소스와 구분하는지 검사합니다. |
-| [tests/test_capital_contract.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests/test_capital_contract.py) | 3차 원금·기존 장부 경계와 실제 대시보드 필드를 검사합니다. |
-| [tests/test_collection_recovery.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests/test_collection_recovery.py) | 손상된 원본 행을 보존하면서 과거 수집을 계속하는지 검사합니다. |
+| :--- | :--- |
+| **[engine.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py)** | 공개 시세만 사용하는 GPU 학습 및 현물 모의투자 엔진. |
+| **[dashboard.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py)** | 로컬 전용 읽기 전용 현물 모의거래 대시보드입니다. |
+| **[execution_probe.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/execution_probe.py)** | 실제 공개 호가의 체결 경로를 전략 계좌와 별도로 검증합니다. |
+| **[healthcheck.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py)** | 실제 운용 파일과 시세·현물 계좌의 불변 조건을 주기적으로 검사합니다. |
+| **[supervisor.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py)** | 수집·학습·현물 모의거래를 독립 실행하고 상태를 보존합니다. |
+| **[upbit_auto_trader_v5.ipynb](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/upbit_auto_trader_v5.ipynb)** | 노트북 16개 셀 |
+| **[tests/test_artifact_scope.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests/test_artifact_scope.py)** | Linux 실행 의존성을 프로젝트 직접 구현 소스와 구분하는지 검사합니다. |
+| **[tests/test_capital_contract.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests/test_capital_contract.py)** | 3차 원금·기존 장부 경계와 실제 대시보드 필드를 검사합니다. |
+| **[tests/test_collection_recovery.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests/test_collection_recovery.py)** | 손상된 원본 행을 보존하면서 과거 수집을 계속하는지 검사합니다. |
 
 <a name="setup"></a>
 
 <a name="-설치-환경과-실행사용법"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 설치 환경과 실행·사용법
 
-requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다. 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
+**requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.**
 
-이 차수 폴더만이 독립 실행 환경인지 먼저 확인합니다. 3차 외부 자료 모듈과 4·5차 제어는 루트 engine.py·engine-config.json 및 tests와 연결됩니다. 실행 명령과 운영 경로는 해당 차수 README의 계약을 따릅니다.
+실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
+
+이 차수 폴더만이 독립 실행 환경인지 먼저 확인합니다. 3차 외부 자료 모듈과 4·5차 제어는 루트 engine.py·engine-config.json 및 tests와 연결됩니다.
+
+실행 명령과 운영 경로는 해당 차수 README의 계약을 따릅니다.
 
 <a name="-이-보관본의-의존성-목록"></a>
+
 ### 이 보관본의 의존성 목록
 
 [requirements.txt](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/requirements.txt)의 실제 항목입니다. 외부 실행 도구와 GPU 드라이버는 별도로 준비합니다.
@@ -2234,6 +2306,7 @@ xgboost==3.0.5
 ```
 
 <a name="️-소스에서-제공하는-cli-옵션"></a>
+
 ### 소스에서 제공하는 CLI 옵션
 
 **진입 소스:** [dashboard.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py)
@@ -2257,21 +2330,21 @@ xgboost==3.0.5
 
 
 <details>
-<summary>함수 역할·기본값·입력 거부 조건의 세부 참조</summary>
+<summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
 
 다음 항목은 이 자료의 Python 소스에 명시된 선언입니다. 전체 분기와 호출 순서는 각 행의 코드 위치에서 이어서 읽을 수 있습니다.
 
 ### [dashboard.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py)
 
 | 정의 | 소스에 적힌 역할 |
-| --- | --- |
+| :--- | :--- |
 | [`diagnostic`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L73) | 허용 키·깊이·항목 수·총 문자수로 로컬 진단을 제한합니다. |
 | [`execution_probe`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L105) | 본 계좌와 합산하지 않는 공개호가 경로 검사만 투영합니다. |
 | [`project`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L123) | 허용한 필드의 단순 값만 추출합니다. |
 | [`SnapshotAdapter`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L289) | 경로를 외부 입력으로 받지 않는 제한된 스냅숏 어댑터입니다. |
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :--- | :--- |
 | [`--host`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L554) | `default="127.0.0.1"` |
 | [`--port`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L555) | `type=int; default=8765` |
 | [`ROOT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/dashboard.py#L15) | `정의=Path(__file__).resolve().parent` |
@@ -2285,7 +2358,7 @@ xgboost==3.0.5
 ### [engine.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py)
 
 | 정의 | 소스에 적힌 역할 |
-| --- | --- |
+| :--- | :--- |
 | [`sweep_book`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py#L582) | 매수 amount는 수수료 포함 원화, 매도 amount는 현물 수량입니다. |
 | [`MarketUniverseTransitionError`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py#L1431) | 검사를 통과한 기존 네 시장 모델도 다섯 시장의 운용에는 사용할 수 없습니다. |
 
@@ -2603,7 +2676,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :---: | :--- |
 | [`--config`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/execution_probe.py#L60) | `type=Path; default=engine.ROOT / 'engine-config.json'` |
 | [`SCOPE`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/execution_probe.py#L13) | `정의='체결 경로 진단 · 전략 성과 아님'` |
 
@@ -2628,7 +2701,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :--- | :--- |
 | [`ROOT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py#L18) | `정의=Path(__file__).resolve().parent` |
 | [`INTEGRITY_TIMEOUT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py#L19) | `정의=1800` |
 | [`INTEGRITY_MAX_AGE`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/healthcheck.py#L20) | `정의=21600` |
@@ -2651,7 +2724,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 
 | 설정·옵션 | 코드의 선언 |
-| --- | --- |
+| :---: | :--- |
 | [`--config`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L176) | `type=Path; default=ROOT / "service.json"` |
 | [`ROOT`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L19) | `정의=Path(__file__).resolve().parent` |
 | [`STOP`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L20) | `정의=threading.Event()` |
@@ -2678,11 +2751,19 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 <a name="results"></a>
 
 <a name="-처리-결과와-출력-읽기"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 처리 결과와 출력 읽기
 
-자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다. 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
+**자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.**
+
+모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
 
 <a name="️-제약과-문제-해결"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 제약과 문제 해결
 
 **상황:** 연구가 대기함
@@ -2701,6 +2782,9 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 <a name="changes"></a>
 
 <a name="-직전-자료와-전체-비교"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 직전 자료와 전체 비교
 
 이 자료의 보존 범위와 기준 파일을 연결합니다.

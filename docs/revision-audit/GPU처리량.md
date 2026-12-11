@@ -1,5 +1,8 @@
 # GPU 처리 량·공개 파일 전체 비교
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
 비교 기준: **기존 공개기준 정리본**. 비교 경로는 [후속보존\2026-10-30_GPU처리량](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89)입니다.
 
 공개 파일 44개. 추가 4·수정 1·이전에만 존재 0·동일 39개입니다. 파일 수·텍스트 차이가 동작·성능 개선을 자동으로 입증하지 않습니다.
@@ -20,11 +23,11 @@ BOM의 표시 차이와 인코딩 변환은 바이트 해시·별도 원 문 해
 이전 소스·빌드 실행·실 기기 검증을 이번에 재수행한 결과가 아닙니다.
 
 | 대응 파일 | 구분 | 이전 → 현재 바이트 | 텍스트 행 변화·범위 |
-| --- | --- | --- | --- |
-| [README.md](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/README.md) | 추가 | 없음 → 2151 | +17 / −0 |
-| [docs/2026-10-30_GPU처리량_개선.md](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/docs/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89_%EA%B0%9C%EC%84%A0.md) | 추가 | 없음 → 5199 | +39 / −0 |
-| [engine.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py) | 수정 | 95433 → 100122 | +177 / −84 |
-| [tests/test_dashboard.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests/test_dashboard.py) | 추가 | 없음 → 28869 | +440 / −0 |
-| [tests/test_gpu_throughput.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests/test_gpu_throughput.py) | 추가 | 없음 → 12153 | +239 / −0 |
+| :--- | :---: | :--- | :--- |
+| **[README.md](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/README.md)** | 추가 | 없음 → 2151 | +17 / −0 |
+| **[docs/2026-10-30_GPU처리량_개선.md](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/docs/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89_%EA%B0%9C%EC%84%A0.md)** | 추가 | 없음 → 5199 | +39 / −0 |
+| **[engine.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/engine.py)** | 수정 | 95433 → 100122 | +177 / −84 |
+| **[tests/test_dashboard.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests/test_dashboard.py)** | 추가 | 없음 → 28869 | +440 / −0 |
+| **[tests/test_gpu_throughput.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests/test_gpu_throughput.py)** | 추가 | 없음 → 12153 | +239 / −0 |
 
 기준 입력 원문은 공개 트리에서 분리해 비공개로 보존했습니다. 공개 비교에는 같은 개인 표시·경로 정리 규칙을 적용한 입력을 사용했으며 원래 비공개 경로를 재노출하지 않습니다.

@@ -1,6 +1,9 @@
 # 12차 문서 탐색 전체 비교
 
-Baseline: `44f31d18e6403307e5e0ab2f5a66d385df98a417`. 이 비교 파일 자체는 제외합니다.
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
+**Baseline**: `44f31d18e6403307e5e0ab2f5a66d385df98a417`. 이 비교 파일 자체는 제외합니다.
 
 ~~~~~diff
 diff --git "a/12\354\260\250/README.md" "b/12\354\260\250/README.md"

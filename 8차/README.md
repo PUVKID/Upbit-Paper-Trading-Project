@@ -7,6 +7,7 @@
 <div align="center">
 
 <a name="-8차-고정-자료-반복-학습"></a>
+
 # 8차: 고정 자료 반복 학습
 
 검증된 7차 완료 checkpoint에서 출발하여 동일한 고정 train/tune 자료로 `fit()`을 10번 호출합니다.
@@ -24,9 +25,12 @@
 프로젝트 전체의 설명은 [LEVEL 1 - Beginner](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)부터 [LEVEL 5 - Expert](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)까지 같은 범위로 연결됩니다.
 
 <details open>
-<summary>LEVEL 1 · Beginner — 목적과 동작부터</summary>
+<summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## LEVEL 1 - Beginner
 
 ### LEVEL 1 · 이 자료가 하는 일과 달라진 점
@@ -41,7 +45,9 @@
 
 각 호출은 full fine-tuning 50 step이며 context 192, batch 8, learning rate 0.000001입니다. 500-step 단일 fit, 10 epoch, 독립 평가 10회가 아닙니다.
 
-새 독립 평가는 수행하지 않습니다. 지표는 null이고 candidate_ready/promote는 false입니다. 실제 성능 향상·수익·방향 정확도는 이 실험으로 확인하지 않습니다. 모델은 미검증 train-only 연구 산출물이며 기존 모의계좌와 실 매매에 적용하지 않습니다.
+새 독립 평가는 수행하지 않습니다. 지표는 null이고 candidate_ready/promote는 false입니다. 실제 성능 향상·수익·방향 정확도는 이 실험으로 확인하지 않습니다.
+
+모델은 미검증 train-only 연구 산출물이며 기존 모의계좌와 실 매매에 적용하지 않습니다.
 
 2026-11-03 RTX 4090의 CUDA에서 5 코인 학습 자료 40,998 행을 사용해 실제 fit 10회·총 500 스텝을 실행했습니다.
 
@@ -67,7 +73,9 @@ CLI는 명령어와 옵션을 입력해 프로그램을 실행하는 방식입�
 
 ### LEVEL 1 · 준비하고 확인할 것
 
-requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다. 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
+**requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.**
+
+실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
 
 8차는 이미 수행한 고정 자료 반복 학습의 보관 본입니다. 500-step 단일 fit·10 epoch·독립 평가 10회가 아닙니다. 이후 9차에서 자동 학습을 중지했으며 새 적합을 시작하려면 별도 명시 재개와 검증 계약이 필요합니다.
 
@@ -118,7 +126,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 사용한 학습 행은 40,998개이며 전체 시계열을 10 epoch 순회했다는 뜻은 아닙니다. 10개 checkpoint 파일의 전체 SHA256·manifest 계보·연속 가중치 해시와 Trainer의 각 global_step =50을 대조했습니다. 7차 연구 포인터는 바뀌지 않았습니다.
 
 | 회차 | 학습 손실 | 고정 튜닝 손실 |
-| --- | --- | --- |
+| ---: | ---: | ---: |
 | 1 | 4.521545 | 7.453165 |
 | 2 | 4.430647 | 7.467674 |
 | 3 | 4.347526 | 7.518273 |
@@ -130,7 +138,9 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 | 9 | 3.907470 | 8.032920 |
 | 10 | 3.839211 | 8.106275 |
 
-학습 손실 감소와 반대로 튜닝 손실이 증가해 과적합 징후로 해석합니다. 이는 고정 튜닝 자료의 모델 loss이며 독립 미래 평가·방향 정확도·거래 수익이 아닙니다. 성능 개선이나 매매 승격을 주장하지 않습니다.
+학습 손실 감소와 반대로 튜닝 손실이 증가해 과적합 징후로 해석합니다. 이는 고정 튜닝 자료의 모델 loss이며 독립 미래 평가·방향 정확도·거래 수익이 아닙니다.
+
+성능 개선이나 매매 승격을 주장하지 않습니다.
 
 #### LEVEL 1 · 실패·복구·실행 소스
 
@@ -158,19 +168,21 @@ BF16과 FP32 실행 경로 차이에서는 60개 값 중 35개가 기존 허용 
 
 실행기 단계 명 오타와 API 계약도 회귀 검사로 맞췄습니다.
 
-API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항목과 사전 독립 검토를 실제 GPU 실행과 구분합니다. 최종 소스의 전체 검사·독립 검토·공개 원격 확인은 별도 최종 영수증으로 대조합니다. 원고·논문·PDF는 이번 변경에 없습니다.
+API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항목과 사전 독립 검토를 실제 GPU 실행과 구분합니다. 최종 소스의 전체 검사·독립 검토·공개 원격 확인은 별도 최종 영수증으로 대조합니다.
+
+원고·논문·PDF는 이번 변경에 없습니다.
 
 #### LEVEL 1 · 소스에서 제공하는 CLI 옵션
 
 | 진입 소스 | 정의된 옵션 이름 |
-| --- | --- |
-| [train_only_repeats.py](train_only_repeats.py) | `--once`, `--batch`, `--config`, `--recover-first` |
+| :--- | :--- |
+| **[train_only_repeats.py](train_only_repeats.py)** | `--once`, `--batch`, `--config`, `--recover-first` |
 
 각 옵션의 기본 값·필수값·부작용은 해당 main과 인자 정의를 함께 확인합니다.
 
 
 <details>
-<summary>함수 역할·기본값·입력 거부 조건의 세부 참조</summary>
+<summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
 
 다음 항목은 이 자료의 Python 소스에 명시된 선언입니다. 전체 분기와 호출 순서는 각 행의 코드 위치에서 이어서 읽을 수 있습니다.
 
@@ -352,7 +364,9 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 ### LEVEL 1 · 결과와 주의할 범위
 
-자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다. 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
+**자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.**
+
+모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
 
 **상황:** 연구가 대기함
 
@@ -373,9 +387,12 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 </details>
 
 <details>
-<summary>LEVEL 2 · Explorer — 구성과 연결 원리</summary>
+<summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## LEVEL 2 - Explorer
 
 ### LEVEL 2 · 목적과 구성의 연결
@@ -388,7 +405,9 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 각 호출은 full fine-tuning 50 step이며 context 192, batch 8, learning rate 0.000001입니다. 500-step 단일 fit, 10 epoch, 독립 평가 10회가 아닙니다.
 
-새 독립 평가는 수행하지 않습니다. 지표는 null이고 candidate_ready/promote는 false입니다. 실제 성능 향상·수익·방향 정확도는 이 실험으로 확인하지 않습니다. 모델은 미검증 train-only 연구 산출물이며 기존 모의계좌와 실 매매에 적용하지 않습니다.
+새 독립 평가는 수행하지 않습니다. 지표는 null이고 candidate_ready/promote는 false입니다. 실제 성능 향상·수익·방향 정확도는 이 실험으로 확인하지 않습니다.
+
+모델은 미검증 train-only 연구 산출물이며 기존 모의계좌와 실 매매에 적용하지 않습니다.
 
 2026-11-03 RTX 4090의 CUDA에서 5 코인 학습 자료 40,998 행을 사용해 실제 fit 10회·총 500 스텝을 실행했습니다.
 
@@ -401,10 +420,10 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 ### LEVEL 2 · 입력에서 출력으로
 
 | 단계 | 내용 |
-| --- | --- |
-| 입력 | 7차 완료 checkpoint와 동일한 고정 train/tune 자료 |
-| 처리 | 50 스텝 full fine-tuning fit 10회 → 저 장/재로드·가중치 계보 확인 |
-| 출력 | 10개 완료 checkpoint와 학습/튜닝 손실, 미평가 상태 |
+| :---: | :--- |
+| **입력** | 7차 완료 checkpoint와 동일한 고정 train/tune 자료 |
+| **처리** | 50 스텝 full fine-tuning fit 10회 → 저 장/재로드·가중치 계보 확인 |
+| **출력** | 10개 완료 checkpoint와 학습/튜닝 손실, 미평가 상태 |
 
 입력·처리·출력은 위의 같은 자료 흐름을 다른 단계에서 읽는 기준입니다. 처리 조건과 출력의 의미를 함께 확인합니다.
 
@@ -415,7 +434,9 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 3. 학습 손실과 고정 튜닝 손실을 나눠 확인합니다.
 4. candidate_ready/promote =false와 독립 평가 미실시를 확인하고 현재 학습 중지는 9차에서 읽습니다.
 
-requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다. 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
+requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다. 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다.
+
+외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
 
 8차는 이미 수행한 고정 자료 반복 학습의 보관 본입니다. 500-step 단일 fit·10 epoch·독립 평가 10회가 아닙니다. 이후 9차에서 자동 학습을 중지했으며 새 적합을 시작하려면 별도 명시 재개와 검증 계약이 필요합니다.
 
@@ -466,7 +487,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 사용한 학습 행은 40,998개이며 전체 시계열을 10 epoch 순회했다는 뜻은 아닙니다. 10개 checkpoint 파일의 전체 SHA256·manifest 계보·연속 가중치 해시와 Trainer의 각 global_step =50을 대조했습니다. 7차 연구 포인터는 바뀌지 않았습니다.
 
 | 회차 | 학습 손실 | 고정 튜닝 손실 |
-| --- | --- | --- |
+| ---: | ---: | ---: |
 | 1 | 4.521545 | 7.453165 |
 | 2 | 4.430647 | 7.467674 |
 | 3 | 4.347526 | 7.518273 |
@@ -478,7 +499,9 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 | 9 | 3.907470 | 8.032920 |
 | 10 | 3.839211 | 8.106275 |
 
-학습 손실 감소와 반대로 튜닝 손실이 증가해 과적합 징후로 해석합니다. 이는 고정 튜닝 자료의 모델 loss이며 독립 미래 평가·방향 정확도·거래 수익이 아닙니다. 성능 개선이나 매매 승격을 주장하지 않습니다.
+학습 손실 감소와 반대로 튜닝 손실이 증가해 과적합 징후로 해석합니다. 이는 고정 튜닝 자료의 모델 loss이며 독립 미래 평가·방향 정확도·거래 수익이 아닙니다.
+
+성능 개선이나 매매 승격을 주장하지 않습니다.
 
 #### LEVEL 2 · 실패·복구·실행 소스
 
@@ -506,19 +529,21 @@ BF16과 FP32 실행 경로 차이에서는 60개 값 중 35개가 기존 허용 
 
 실행기 단계 명 오타와 API 계약도 회귀 검사로 맞췄습니다.
 
-API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항목과 사전 독립 검토를 실제 GPU 실행과 구분합니다. 최종 소스의 전체 검사·독립 검토·공개 원격 확인은 별도 최종 영수증으로 대조합니다. 원고·논문·PDF는 이번 변경에 없습니다.
+API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항목과 사전 독립 검토를 실제 GPU 실행과 구분합니다. 최종 소스의 전체 검사·독립 검토·공개 원격 확인은 별도 최종 영수증으로 대조합니다.
+
+원고·논문·PDF는 이번 변경에 없습니다.
 
 #### LEVEL 2 · 소스에서 제공하는 CLI 옵션
 
 | 진입 소스 | 정의된 옵션 이름 |
-| --- | --- |
-| [train_only_repeats.py](train_only_repeats.py) | `--once`, `--batch`, `--config`, `--recover-first` |
+| :--- | :--- |
+| **[train_only_repeats.py](train_only_repeats.py)** | `--once`, `--batch`, `--config`, `--recover-first` |
 
 각 옵션의 기본 값·필수값·부작용은 해당 main과 인자 정의를 함께 확인합니다.
 
 
 <details>
-<summary>함수 역할·기본값·입력 거부 조건의 세부 참조</summary>
+<summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
 
 다음 항목은 이 자료의 Python 소스에 명시된 선언입니다. 전체 분기와 호출 순서는 각 행의 코드 위치에서 이어서 읽을 수 있습니다.
 
@@ -695,7 +720,9 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 ### LEVEL 2 · 관측과 해석을 구분하기
 
-자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다. 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
+**자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.**
+
+모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
 
 **상황:** 연구가 대기함
 
@@ -716,9 +743,12 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 </details>
 
 <details>
-<summary>LEVEL 3 · Practitioner — 준비·실행·결과 확인</summary>
+<summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## LEVEL 3 - Practitioner
 
 ### LEVEL 3 · 이 차수를 준비하는 범위
@@ -727,7 +757,9 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 각 호출은 full fine-tuning 50 step이며 context 192, batch 8, learning rate 0.000001입니다. 500-step 단일 fit, 10 epoch, 독립 평가 10회가 아닙니다.
 
-requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다. 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
+requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다. 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다.
+
+외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
 
 8차는 이미 수행한 고정 자료 반복 학습의 보관 본입니다. 500-step 단일 fit·10 epoch·독립 평가 10회가 아닙니다. 이후 9차에서 자동 학습을 중지했으며 새 적합을 시작하려면 별도 명시 재개와 검증 계약이 필요합니다.
 
@@ -778,7 +810,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 사용한 학습 행은 40,998개이며 전체 시계열을 10 epoch 순회했다는 뜻은 아닙니다. 10개 checkpoint 파일의 전체 SHA256·manifest 계보·연속 가중치 해시와 Trainer의 각 global_step =50을 대조했습니다. 7차 연구 포인터는 바뀌지 않았습니다.
 
 | 회차 | 학습 손실 | 고정 튜닝 손실 |
-| --- | --- | --- |
+| ---: | ---: | ---: |
 | 1 | 4.521545 | 7.453165 |
 | 2 | 4.430647 | 7.467674 |
 | 3 | 4.347526 | 7.518273 |
@@ -790,7 +822,9 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 | 9 | 3.907470 | 8.032920 |
 | 10 | 3.839211 | 8.106275 |
 
-학습 손실 감소와 반대로 튜닝 손실이 증가해 과적합 징후로 해석합니다. 이는 고정 튜닝 자료의 모델 loss이며 독립 미래 평가·방향 정확도·거래 수익이 아닙니다. 성능 개선이나 매매 승격을 주장하지 않습니다.
+학습 손실 감소와 반대로 튜닝 손실이 증가해 과적합 징후로 해석합니다. 이는 고정 튜닝 자료의 모델 loss이며 독립 미래 평가·방향 정확도·거래 수익이 아닙니다.
+
+성능 개선이나 매매 승격을 주장하지 않습니다.
 
 #### LEVEL 3 · 실패·복구·실행 소스
 
@@ -818,19 +852,21 @@ BF16과 FP32 실행 경로 차이에서는 60개 값 중 35개가 기존 허용 
 
 실행기 단계 명 오타와 API 계약도 회귀 검사로 맞췄습니다.
 
-API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항목과 사전 독립 검토를 실제 GPU 실행과 구분합니다. 최종 소스의 전체 검사·독립 검토·공개 원격 확인은 별도 최종 영수증으로 대조합니다. 원고·논문·PDF는 이번 변경에 없습니다.
+API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항목과 사전 독립 검토를 실제 GPU 실행과 구분합니다. 최종 소스의 전체 검사·독립 검토·공개 원격 확인은 별도 최종 영수증으로 대조합니다.
+
+원고·논문·PDF는 이번 변경에 없습니다.
 
 #### LEVEL 3 · 소스에서 제공하는 CLI 옵션
 
 | 진입 소스 | 정의된 옵션 이름 |
-| --- | --- |
-| [train_only_repeats.py](train_only_repeats.py) | `--once`, `--batch`, `--config`, `--recover-first` |
+| :--- | :--- |
+| **[train_only_repeats.py](train_only_repeats.py)** | `--once`, `--batch`, `--config`, `--recover-first` |
 
 각 옵션의 기본 값·필수값·부작용은 해당 main과 인자 정의를 함께 확인합니다.
 
 
 <details>
-<summary>함수 역할·기본값·입력 거부 조건의 세부 참조</summary>
+<summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
 
 다음 항목은 이 자료의 Python 소스에 명시된 선언입니다. 전체 분기와 호출 순서는 각 행의 코드 위치에서 이어서 읽을 수 있습니다.
 
@@ -1013,14 +1049,16 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 4. candidate_ready/promote =false와 독립 평가 미실시를 확인하고 현재 학습 중지는 9차에서 읽습니다.
 
 | 단계 | 내용 |
-| --- | --- |
-| 입력 | 7차 완료 checkpoint와 동일한 고정 train/tune 자료 |
-| 처리 | 50 스텝 full fine-tuning fit 10회 → 저 장/재로드·가중치 계보 확인 |
-| 출력 | 10개 완료 checkpoint와 학습/튜닝 손실, 미평가 상태 |
+| :---: | :--- |
+| **입력** | 7차 완료 checkpoint와 동일한 고정 train/tune 자료 |
+| **처리** | 50 스텝 full fine-tuning fit 10회 → 저 장/재로드·가중치 계보 확인 |
+| **출력** | 10개 완료 checkpoint와 학습/튜닝 손실, 미평가 상태 |
 
 ### LEVEL 3 · 결과와 실패를 확인하기
 
-자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다. 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
+**자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.**
+
+모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
 
 **상황:** 연구가 대기함
 
@@ -1041,7 +1079,9 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 각 호출은 full fine-tuning 50 step이며 context 192, batch 8, learning rate 0.000001입니다. 500-step 단일 fit, 10 epoch, 독립 평가 10회가 아닙니다.
 
-새 독립 평가는 수행하지 않습니다. 지표는 null이고 candidate_ready/promote는 false입니다. 실제 성능 향상·수익·방향 정확도는 이 실험으로 확인하지 않습니다. 모델은 미검증 train-only 연구 산출물이며 기존 모의계좌와 실 매매에 적용하지 않습니다.
+새 독립 평가는 수행하지 않습니다. 지표는 null이고 candidate_ready/promote는 false입니다. 실제 성능 향상·수익·방향 정확도는 이 실험으로 확인하지 않습니다.
+
+모델은 미검증 train-only 연구 산출물이며 기존 모의계좌와 실 매매에 적용하지 않습니다.
 
 2026-11-03 RTX 4090의 CUDA에서 5 코인 학습 자료 40,998 행을 사용해 실제 fit 10회·총 500 스텝을 실행했습니다.
 
@@ -1057,9 +1097,12 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 </details>
 
 <details>
-<summary>LEVEL 4 · Advanced — 구현·설계·실패 처리</summary>
+<summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## LEVEL 4 - Advanced
 
 ### LEVEL 4 · 설계 의도와 검토 경계
@@ -1072,7 +1115,9 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 각 호출은 full fine-tuning 50 step이며 context 192, batch 8, learning rate 0.000001입니다. 500-step 단일 fit, 10 epoch, 독립 평가 10회가 아닙니다.
 
-새 독립 평가는 수행하지 않습니다. 지표는 null이고 candidate_ready/promote는 false입니다. 실제 성능 향상·수익·방향 정확도는 이 실험으로 확인하지 않습니다. 모델은 미검증 train-only 연구 산출물이며 기존 모의계좌와 실 매매에 적용하지 않습니다.
+새 독립 평가는 수행하지 않습니다. 지표는 null이고 candidate_ready/promote는 false입니다. 실제 성능 향상·수익·방향 정확도는 이 실험으로 확인하지 않습니다.
+
+모델은 미검증 train-only 연구 산출물이며 기존 모의계좌와 실 매매에 적용하지 않습니다.
 
 2026-11-03 RTX 4090의 CUDA에서 5 코인 학습 자료 40,998 행을 사용해 실제 fit 10회·총 500 스텝을 실행했습니다.
 
@@ -1085,18 +1130,20 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 ### LEVEL 4 · 이 차수 구현의 실제 근거
 
 | 파일 | 원문에 정의된 역할·구성 |
-| --- | --- |
-| [train_only_repeats.py](train_only_repeats.py) | 고정 train/tune으로 50-step fit을 10회 이어 가는 미검증 연구 실행기입니다. |
+| :--- | :--- |
+| **[train_only_repeats.py](train_only_repeats.py)** | 고정 train/tune으로 50-step fit을 10회 이어 가는 미검증 연구 실행기입니다. |
 
 | 단계 | 내용 |
-| --- | --- |
-| 입력 | 7차 완료 checkpoint와 동일한 고정 train/tune 자료 |
-| 처리 | 50 스텝 full fine-tuning fit 10회 → 저 장/재로드·가중치 계보 확인 |
-| 출력 | 10개 완료 checkpoint와 학습/튜닝 손실, 미평가 상태 |
+| :---: | :--- |
+| **입력** | 7차 완료 checkpoint와 동일한 고정 train/tune 자료 |
+| **처리** | 50 스텝 full fine-tuning fit 10회 → 저 장/재로드·가중치 계보 확인 |
+| **출력** | 10개 완료 checkpoint와 학습/튜닝 손실, 미평가 상태 |
 
 ### LEVEL 4 · 조건·변경·결과를 함께 검토하기
 
-requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다. 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
+**requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.**
+
+실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
 
 8차는 이미 수행한 고정 자료 반복 학습의 보관 본입니다. 500-step 단일 fit·10 epoch·독립 평가 10회가 아닙니다. 이후 9차에서 자동 학습을 중지했으며 새 적합을 시작하려면 별도 명시 재개와 검증 계약이 필요합니다.
 
@@ -1147,7 +1194,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 사용한 학습 행은 40,998개이며 전체 시계열을 10 epoch 순회했다는 뜻은 아닙니다. 10개 checkpoint 파일의 전체 SHA256·manifest 계보·연속 가중치 해시와 Trainer의 각 global_step =50을 대조했습니다. 7차 연구 포인터는 바뀌지 않았습니다.
 
 | 회차 | 학습 손실 | 고정 튜닝 손실 |
-| --- | --- | --- |
+| ---: | ---: | ---: |
 | 1 | 4.521545 | 7.453165 |
 | 2 | 4.430647 | 7.467674 |
 | 3 | 4.347526 | 7.518273 |
@@ -1159,7 +1206,9 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 | 9 | 3.907470 | 8.032920 |
 | 10 | 3.839211 | 8.106275 |
 
-학습 손실 감소와 반대로 튜닝 손실이 증가해 과적합 징후로 해석합니다. 이는 고정 튜닝 자료의 모델 loss이며 독립 미래 평가·방향 정확도·거래 수익이 아닙니다. 성능 개선이나 매매 승격을 주장하지 않습니다.
+학습 손실 감소와 반대로 튜닝 손실이 증가해 과적합 징후로 해석합니다. 이는 고정 튜닝 자료의 모델 loss이며 독립 미래 평가·방향 정확도·거래 수익이 아닙니다.
+
+성능 개선이나 매매 승격을 주장하지 않습니다.
 
 #### LEVEL 4 · 실패·복구·실행 소스
 
@@ -1187,19 +1236,21 @@ BF16과 FP32 실행 경로 차이에서는 60개 값 중 35개가 기존 허용 
 
 실행기 단계 명 오타와 API 계약도 회귀 검사로 맞췄습니다.
 
-API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항목과 사전 독립 검토를 실제 GPU 실행과 구분합니다. 최종 소스의 전체 검사·독립 검토·공개 원격 확인은 별도 최종 영수증으로 대조합니다. 원고·논문·PDF는 이번 변경에 없습니다.
+API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항목과 사전 독립 검토를 실제 GPU 실행과 구분합니다. 최종 소스의 전체 검사·독립 검토·공개 원격 확인은 별도 최종 영수증으로 대조합니다.
+
+원고·논문·PDF는 이번 변경에 없습니다.
 
 #### LEVEL 4 · 소스에서 제공하는 CLI 옵션
 
 | 진입 소스 | 정의된 옵션 이름 |
-| --- | --- |
-| [train_only_repeats.py](train_only_repeats.py) | `--once`, `--batch`, `--config`, `--recover-first` |
+| :--- | :--- |
+| **[train_only_repeats.py](train_only_repeats.py)** | `--once`, `--batch`, `--config`, `--recover-first` |
 
 각 옵션의 기본 값·필수값·부작용은 해당 main과 인자 정의를 함께 확인합니다.
 
 
 <details>
-<summary>함수 역할·기본값·입력 거부 조건의 세부 참조</summary>
+<summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
 
 다음 항목은 이 자료의 Python 소스에 명시된 선언입니다. 전체 분기와 호출 순서는 각 행의 코드 위치에서 이어서 읽을 수 있습니다.
 
@@ -1403,9 +1454,12 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 </details>
 
 <details>
-<summary>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</summary>
+<summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
 
 <a id="reading-level-5"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## LEVEL 5 - Expert
 
 기존의 전체 설명·표·코드·함수 참조·파일별 비교는 아래에 그대로 이어집니다. [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
@@ -1415,6 +1469,9 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 [프로젝트](../README.md) · [전체 차수](../docs/REVISION_INDEX.md) · [원본 자료](.) · [← 이전: 7차](../7%EC%B0%A8/README.md) · [다음: 9차 →](../9%EC%B0%A8/README.md)
 
 <a name="-목적과-이-차수의-역할"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 목적과 이 차수의 역할
 
 검증된 7차 완료 checkpoint에서 출발하여 동일한 고정 train/tune 자료로 `fit()`을 10번 호출합니다.
@@ -1424,6 +1481,9 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 <a name="features"></a>
 
 <a name="-핵심-기능과-보존-범위"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 핵심 기능과 보존 범위
 
 **항목:** 1
@@ -1454,17 +1514,23 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 
 <a name="-입력처리출력"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 입력·처리·출력
 
 | 단계 | 내용 |
-| --- | --- |
-| 입력 | 7차 완료 checkpoint와 동일한 고정 train/tune 자료 |
-| 처리 | 50 스텝 full fine-tuning fit 10회 → 저 장/재로드·가중치 계보 확인 |
-| 출력 | 10개 완료 checkpoint와 학습/튜닝 손실, 미평가 상태 |
+| :---: | :--- |
+| **입력** | 7차 완료 checkpoint와 동일한 고정 train/tune 자료 |
+| **처리** | 50 스텝 full fine-tuning fit 10회 → 저 장/재로드·가중치 계보 확인 |
+| **출력** | 10개 완료 checkpoint와 학습/튜닝 손실, 미평가 상태 |
 
 <a name="usage"></a>
 
 <a name="️-화면과-사용-흐름"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 화면과 사용 흐름
 
 1. 7차 완료 checkpoint·고정 자료의 해시와 학습 계약을 확인합니다.
@@ -1475,34 +1541,46 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 <a name="structure"></a>
 
 <a name="-실제-자료-구성"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 실제 자료 구성
 
 | 경로 | 자료 종류 |
-| --- | --- |
-| [README.md](README.md) | MD 파일 |
-| [train-only-config.json](train-only-config.json) | JSON 파일 |
-| [train_only_repeats.py](train_only_repeats.py) | PY 파일 |
-| [변경기록.md](%EB%B3%80%EA%B2%BD%EA%B8%B0%EB%A1%9D.md) | MD 파일 |
-| [연구계약.md](%EC%97%B0%EA%B5%AC%EA%B3%84%EC%95%BD.md) | MD 파일 |
-| [전체비교.md](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) | MD 파일 |
+| :--- | :--- |
+| **[README.md](README.md)** | MD 파일 |
+| **[train-only-config.json](train-only-config.json)** | JSON 파일 |
+| **[train_only_repeats.py](train_only_repeats.py)** | PY 파일 |
+| **[변경기록.md](%EB%B3%80%EA%B2%BD%EA%B8%B0%EB%A1%9D.md)** | MD 파일 |
+| **[연구계약.md](%EC%97%B0%EA%B5%AC%EA%B3%84%EC%95%BD.md)** | MD 파일 |
+| **[전체비교.md](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md)** | MD 파일 |
 
 <a name="-주요-모듈과-코드-읽기"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 주요 모듈과 코드 읽기
 
 | 파일 | 원문에 정의된 역할·구성 |
-| --- | --- |
-| [train_only_repeats.py](train_only_repeats.py) | 고정 train/tune으로 50-step fit을 10회 이어 가는 미검증 연구 실행기입니다. |
+| :--- | :--- |
+| **[train_only_repeats.py](train_only_repeats.py)** | 고정 train/tune으로 50-step fit을 10회 이어 가는 미검증 연구 실행기입니다. |
 
 <a name="setup"></a>
 
 <a name="-설치-환경과-실행사용법"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 설치 환경과 실행·사용법
 
-requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다. 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
+**requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.**
+
+실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
 
 8차는 이미 수행한 고정 자료 반복 학습의 보관 본입니다. 500-step 단일 fit·10 epoch·독립 평가 10회가 아닙니다. 이후 9차에서 자동 학습을 중지했으며 새 적합을 시작하려면 별도 명시 재개와 검증 계약이 필요합니다.
 
 <a name="-이-차수-원래-안내의-세부-조건"></a>
+
 ### 이 차수 원래 안내의 세부 조건
 
 ### 실제 결과
@@ -1550,7 +1628,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 사용한 학습 행은 40,998개이며 전체 시계열을 10 epoch 순회했다는 뜻은 아닙니다. 10개 checkpoint 파일의 전체 SHA256·manifest 계보·연속 가중치 해시와 Trainer의 각 global_step =50을 대조했습니다. 7차 연구 포인터는 바뀌지 않았습니다.
 
 | 회차 | 학습 손실 | 고정 튜닝 손실 |
-| --- | --- | --- |
+| ---: | ---: | ---: |
 | 1 | 4.521545 | 7.453165 |
 | 2 | 4.430647 | 7.467674 |
 | 3 | 4.347526 | 7.518273 |
@@ -1562,7 +1640,9 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 | 9 | 3.907470 | 8.032920 |
 | 10 | 3.839211 | 8.106275 |
 
-학습 손실 감소와 반대로 튜닝 손실이 증가해 과적합 징후로 해석합니다. 이는 고정 튜닝 자료의 모델 loss이며 독립 미래 평가·방향 정확도·거래 수익이 아닙니다. 성능 개선이나 매매 승격을 주장하지 않습니다.
+학습 손실 감소와 반대로 튜닝 손실이 증가해 과적합 징후로 해석합니다. 이는 고정 튜닝 자료의 모델 loss이며 독립 미래 평가·방향 정확도·거래 수익이 아닙니다.
+
+성능 개선이나 매매 승격을 주장하지 않습니다.
 
 ### 실패·복구·실행 소스
 
@@ -1590,20 +1670,23 @@ BF16과 FP32 실행 경로 차이에서는 60개 값 중 35개가 기존 허용 
 
 실행기 단계 명 오타와 API 계약도 회귀 검사로 맞췄습니다.
 
-API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항목과 사전 독립 검토를 실제 GPU 실행과 구분합니다. 최종 소스의 전체 검사·독립 검토·공개 원격 확인은 별도 최종 영수증으로 대조합니다. 원고·논문·PDF는 이번 변경에 없습니다.
+API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항목과 사전 독립 검토를 실제 GPU 실행과 구분합니다. 최종 소스의 전체 검사·독립 검토·공개 원격 확인은 별도 최종 영수증으로 대조합니다.
+
+원고·논문·PDF는 이번 변경에 없습니다.
 
 <a name="️-소스에서-제공하는-cli-옵션"></a>
+
 ### 소스에서 제공하는 CLI 옵션
 
 | 진입 소스 | 정의된 옵션 이름 |
-| --- | --- |
-| [train_only_repeats.py](train_only_repeats.py) | `--once`, `--batch`, `--config`, `--recover-first` |
+| :--- | :--- |
+| **[train_only_repeats.py](train_only_repeats.py)** | `--once`, `--batch`, `--config`, `--recover-first` |
 
 각 옵션의 기본 값·필수값·부작용은 해당 main과 인자 정의를 함께 확인합니다.
 
 
 <details>
-<summary>함수 역할·기본값·입력 거부 조건의 세부 참조</summary>
+<summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
 
 다음 항목은 이 자료의 Python 소스에 명시된 선언입니다. 전체 분기와 호출 순서는 각 행의 코드 위치에서 이어서 읽을 수 있습니다.
 
@@ -1781,11 +1864,19 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 <a name="results"></a>
 
 <a name="-처리-결과와-출력-읽기"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 처리 결과와 출력 읽기
 
-자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다. 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
+**자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.**
+
+모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
 
 <a name="️-제약과-문제-해결"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 제약과 문제 해결
 
 **상황:** 연구가 대기함
@@ -1804,6 +1895,9 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 <a name="changes"></a>
 
 <a name="-직전-자료와-전체-비교"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 직전 자료와 전체 비교
 
 7차에서 8차로 이어지는 실제 파일 비교입니다.
