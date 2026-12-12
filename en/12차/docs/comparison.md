@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="../../../README.md">한국어 홈</a> &nbsp; · &nbsp; <a href="comparison.md">English</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=en%2F12%EC%B0%A8%2Fdocs%2Fcomparison.md"><strong>Open explorer ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">Overview</a> &nbsp;·&nbsp; <a href="../../../README.md">한국어 홈</a> &nbsp;·&nbsp; <a href="comparison.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=en%2F12%EC%B0%A8%2Fdocs%2Fcomparison.md">Open explorer ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # Revision 11 vs 12
@@ -11,8 +10,6 @@
 Accuracy and return figures are not directly comparable rankings. Revision11 is preserved.
 
 <a id="reading-level-1"></a>
-
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner · Purpose
 
@@ -26,10 +23,7 @@ Accuracy and return figures are not directly comparable rankings. Revision11 is 
 
 [Same-level details](details.md#reading-level-1)
 
-
 <a id="reading-level-2"></a>
-
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer · Data and state
 
@@ -44,10 +38,7 @@ Accuracy and return figures are not directly comparable rankings. Revision11 is 
 
 [Same-level details](details.md#reading-level-2)
 
-
 <a id="reading-level-3"></a>
-
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner · Boundaries
 
@@ -62,10 +53,7 @@ Accuracy and return figures are not directly comparable rankings. Revision11 is 
 
 [Same-level details](details.md#reading-level-3)
 
-
 <a id="reading-level-4"></a>
-
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced · Validation
 
@@ -81,10 +69,7 @@ Accuracy and return figures are not directly comparable rankings. Revision11 is 
 
 [Same-level details](details.md#reading-level-4)
 
-
 <a id="reading-level-5"></a>
-
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert · Evidence
 
@@ -99,4 +84,3 @@ Accuracy and return figures are not directly comparable rankings. Revision11 is 
 | **Full source comparison** | Comments, whitespace and binary hashes | Separate from execution evidence |
 
 [Full comparison](../../../12차/전체비교.md) · [Same-level details](details.md#reading-level-5)
-

@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=10%EC%B0%A8%2FREADME.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=10%EC%B0%A8%2FREADME.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <a name="-10차--비용-차감-수익-연구와-거래-장부-진단"></a>
@@ -17,8 +16,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -78,7 +75,6 @@
 
 **맡은 처리와 경계:** 요청·진행·모델·구간 결과·최종 해시 목록을 저장합니다. 결과와 별개로 자동 승격을 수행하지 않습니다.
 
-
 #### LEVEL 1 · 설정값과 입력 자료
 
 **항목:** 기준시각
@@ -112,7 +108,6 @@
 **항목:** 실행 보호
 
 **10차 설정:** 최대 7,200초, 최소 여유 공간 20,000,000,000바이트
-
 
 입력은 완료된 Upbit 5개 시장·9개 시간봉입니다. 이 실험은 4차의 외부 자료 50GB 기초 학습을 수행한 결과가 아닙니다. 두 구간의 학습 창은 겹치므로 서로 독립된 두 연구의 성공으로 합산하지 않습니다.
 
@@ -208,10 +203,8 @@
 
 잘못된 진입 근거는 `entry_context_invalid=true`와 `entry_model_run=null`로 남겨 정상 근거처럼 재분류하지 않습니다.
 
-
 <details>
 <summary><strong>후속 평가의 원래 수치 표와 정책 선택 상세</strong></summary>
-
 
 [공개 집계 JSON](실험결과.json)의 `review.eligible=false`, `promotion=false`, `candidate_ready=false`를 확인했습니다.
 
@@ -256,7 +249,6 @@
 
 기존 누적 계좌 진단도 위 신규 후보 성과와 합치지 않습니다.
 
-
 </details>
 
 #### LEVEL 1·9차 이후의 변경과 원문 자료
@@ -265,12 +257,11 @@
 
 [유한 연구 코드](return_research.py) · [장부 진단 코드](trade_diagnostics.py) · [기본 엔진](../engine.py) · [장부 진단 회귀](../tests/test_trade_diagnostics.py)
 
-**9차는 자동 학습 중지와 연구 재정비 계약을 남겼습니다. 10차는 중지 표식을 유지하면서 명시 허용된 유한 연구, 거래 장부 진단, 기본 엔진의 낙폭 차단·진입 근거 보존을 추가했습니다.**
+9차는 자동 학습 중지와 연구 재정비 계약을 남겼습니다. 10차는 중지 표식을 유지하면서 명시 허용된 유한 연구, 거래 장부 진단, 기본 엔진의 낙폭 차단·진입 근거 보존을 추가했습니다.
 
 원래 전체 비교의 파일·주석·공백·해시는 그대로 보존합니다.
 
 [이 차수의 원래 전체 상세](#user-content-reading-level-5) · [같은 수준 프로젝트 안내](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)
-
 
 </details>
 
@@ -278,8 +269,6 @@
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
@@ -335,7 +324,6 @@
 
 **맡은 처리와 경계:** 요청·진행·모델·구간 결과·최종 해시 목록을 저장합니다. 결과와 별개로 자동 승격을 수행하지 않습니다.
 
-
 #### LEVEL 2 · 설정값과 입력 자료
 
 **항목:** 기준시각
@@ -369,7 +357,6 @@
 **항목:** 실행 보호
 
 **10차 설정:** 최대 7,200초, 최소 여유 공간 20,000,000,000바이트
-
 
 입력은 완료된 Upbit 5개 시장·9개 시간봉입니다. 이 실험은 4차의 외부 자료 50GB 기초 학습을 수행한 결과가 아닙니다. 두 구간의 학습 창은 겹치므로 서로 독립된 두 연구의 성공으로 합산하지 않습니다.
 
@@ -465,10 +452,8 @@
 
 잘못된 진입 근거는 `entry_context_invalid=true`와 `entry_model_run=null`로 남겨 정상 근거처럼 재분류하지 않습니다.
 
-
 <details>
 <summary><strong>후속 평가의 원래 수치 표와 정책 선택 상세</strong></summary>
-
 
 [공개 집계 JSON](실험결과.json)의 `review.eligible=false`, `promotion=false`, `candidate_ready=false`를 확인했습니다.
 
@@ -513,7 +498,6 @@
 
 기존 누적 계좌 진단도 위 신규 후보 성과와 합치지 않습니다.
 
-
 </details>
 
 #### LEVEL 2·9차 이후의 변경과 원문 자료
@@ -522,12 +506,11 @@
 
 [유한 연구 코드](return_research.py) · [장부 진단 코드](trade_diagnostics.py) · [기본 엔진](../engine.py) · [장부 진단 회귀](../tests/test_trade_diagnostics.py)
 
-**9차는 자동 학습 중지와 연구 재정비 계약을 남겼습니다. 10차는 중지 표식을 유지하면서 명시 허용된 유한 연구, 거래 장부 진단, 기본 엔진의 낙폭 차단·진입 근거 보존을 추가했습니다.**
+9차는 자동 학습 중지와 연구 재정비 계약을 남겼습니다. 10차는 중지 표식을 유지하면서 명시 허용된 유한 연구, 거래 장부 진단, 기본 엔진의 낙폭 차단·진입 근거 보존을 추가했습니다.
 
 원래 전체 비교의 파일·주석·공백·해시는 그대로 보존합니다.
 
 [이 차수의 원래 전체 상세](#user-content-reading-level-5) · [같은 수준 프로젝트 안내](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)
-
 
 </details>
 
@@ -535,8 +518,6 @@
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -594,7 +575,6 @@ Linux와 명시 allow_training, 고유 run 및 runner.lock, 기존 DB/모델·�
 
 **맡은 처리와 경계:** 요청·진행·모델·구간 결과·최종 해시 목록을 저장합니다. 결과와 별개로 자동 승격을 수행하지 않습니다.
 
-
 #### LEVEL 3 · 설정값과 입력 자료
 
 **항목:** 기준시각
@@ -628,7 +608,6 @@ Linux와 명시 allow_training, 고유 run 및 runner.lock, 기존 DB/모델·�
 **항목:** 실행 보호
 
 **10차 설정:** 최대 7,200초, 최소 여유 공간 20,000,000,000바이트
-
 
 입력은 완료된 Upbit 5개 시장·9개 시간봉입니다. 이 실험은 4차의 외부 자료 50GB 기초 학습을 수행한 결과가 아닙니다. 두 구간의 학습 창은 겹치므로 서로 독립된 두 연구의 성공으로 합산하지 않습니다.
 
@@ -724,10 +703,8 @@ Linux와 명시 allow_training, 고유 run 및 runner.lock, 기존 DB/모델·�
 
 잘못된 진입 근거는 `entry_context_invalid=true`와 `entry_model_run=null`로 남겨 정상 근거처럼 재분류하지 않습니다.
 
-
 <details>
 <summary><strong>후속 평가의 원래 수치 표와 정책 선택 상세</strong></summary>
-
 
 [공개 집계 JSON](실험결과.json)의 `review.eligible=false`, `promotion=false`, `candidate_ready=false`를 확인했습니다.
 
@@ -772,7 +749,6 @@ Linux와 명시 allow_training, 고유 run 및 runner.lock, 기존 DB/모델·�
 
 기존 누적 계좌 진단도 위 신규 후보 성과와 합치지 않습니다.
 
-
 </details>
 
 #### LEVEL 3·9차 이후의 변경과 원문 자료
@@ -781,12 +757,11 @@ Linux와 명시 allow_training, 고유 run 및 runner.lock, 기존 DB/모델·�
 
 [유한 연구 코드](return_research.py) · [장부 진단 코드](trade_diagnostics.py) · [기본 엔진](../engine.py) · [장부 진단 회귀](../tests/test_trade_diagnostics.py)
 
-**9차는 자동 학습 중지와 연구 재정비 계약을 남겼습니다. 10차는 중지 표식을 유지하면서 명시 허용된 유한 연구, 거래 장부 진단, 기본 엔진의 낙폭 차단·진입 근거 보존을 추가했습니다.**
+9차는 자동 학습 중지와 연구 재정비 계약을 남겼습니다. 10차는 중지 표식을 유지하면서 명시 허용된 유한 연구, 거래 장부 진단, 기본 엔진의 낙폭 차단·진입 근거 보존을 추가했습니다.
 
 원래 전체 비교의 파일·주석·공백·해시는 그대로 보존합니다.
 
 [이 차수의 원래 전체 상세](#user-content-reading-level-5) · [같은 수준 프로젝트 안내](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)
-
 
 </details>
 
@@ -794,8 +769,6 @@ Linux와 명시 allow_training, 고유 run 및 runner.lock, 기존 DB/모델·�
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
@@ -853,7 +826,6 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 
 **맡은 처리와 경계:** 요청·진행·모델·구간 결과·최종 해시 목록을 저장합니다. 결과와 별개로 자동 승격을 수행하지 않습니다.
 
-
 #### LEVEL 4 · 설정값과 입력 자료
 
 **항목:** 기준시각
@@ -887,7 +859,6 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 **항목:** 실행 보호
 
 **10차 설정:** 최대 7,200초, 최소 여유 공간 20,000,000,000바이트
-
 
 입력은 완료된 Upbit 5개 시장·9개 시간봉입니다. 이 실험은 4차의 외부 자료 50GB 기초 학습을 수행한 결과가 아닙니다. 두 구간의 학습 창은 겹치므로 서로 독립된 두 연구의 성공으로 합산하지 않습니다.
 
@@ -983,10 +954,8 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 
 잘못된 진입 근거는 `entry_context_invalid=true`와 `entry_model_run=null`로 남겨 정상 근거처럼 재분류하지 않습니다.
 
-
 <details>
 <summary><strong>후속 평가의 원래 수치 표와 정책 선택 상세</strong></summary>
-
 
 [공개 집계 JSON](실험결과.json)의 `review.eligible=false`, `promotion=false`, `candidate_ready=false`를 확인했습니다.
 
@@ -1031,7 +1000,6 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 
 기존 누적 계좌 진단도 위 신규 후보 성과와 합치지 않습니다.
 
-
 </details>
 
 #### LEVEL 4·9차 이후의 변경과 원문 자료
@@ -1040,7 +1008,7 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 
 [유한 연구 코드](return_research.py) · [장부 진단 코드](trade_diagnostics.py) · [기본 엔진](../engine.py) · [장부 진단 회귀](../tests/test_trade_diagnostics.py)
 
-**9차는 자동 학습 중지와 연구 재정비 계약을 남겼습니다. 10차는 중지 표식을 유지하면서 명시 허용된 유한 연구, 거래 장부 진단, 기본 엔진의 낙폭 차단·진입 근거 보존을 추가했습니다.**
+9차는 자동 학습 중지와 연구 재정비 계약을 남겼습니다. 10차는 중지 표식을 유지하면서 명시 허용된 유한 연구, 거래 장부 진단, 기본 엔진의 낙폭 차단·진입 근거 보존을 추가했습니다.
 
 원래 전체 비교의 파일·주석·공백·해시는 그대로 보존합니다.
 
@@ -1053,13 +1021,10 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 
 <a id="reading-level-5"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 5 - Expert
 
 기존의 전체 설명·표·코드·함수 참조·파일별 비교는 아래에 그대로 이어집니다. [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 <!-- reading-levels:end -->
-
 
 [프로젝트](../README.md) · [전체 차수](../docs/REVISION_INDEX.md) · [⬅️ 9차](../9차/README.md) · [직전 전체 비교](전체비교.md)
 
@@ -1069,8 +1034,6 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 <a name="structure"></a>
 
 <a name="-수익률-연구의-모듈과-처리-순서"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 수익률 연구의 모듈과 처리 순서
 
@@ -1110,7 +1073,6 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 
 **맡은 처리와 경계:** 요청·진행·모델·구간 결과·최종 해시 목록을 저장합니다. 결과와 별개로 자동 승격을 수행하지 않습니다.
 
-
 <a name="setup"></a>
 
 ### 설정값과 입력 자료
@@ -1146,7 +1108,6 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 **항목:** 실행 보호
 
 **10차 설정:** 최대 7,200초, 최소 여유 공간 20,000,000,000바이트
-
 
 입력은 완료된 Upbit 5개 시장·9개 시간봉입니다. 이 실험은 4차의 외부 자료 50GB 기초 학습을 수행한 결과가 아닙니다. 두 구간의 학습 창은 겹치므로 서로 독립된 두 연구의 성공으로 합산하지 않습니다.
 
@@ -1200,8 +1161,6 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 
 <a name="-보존된-실험-집계와-미채택-결과"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 보존된 실험 집계와 미채택 결과
 
 `실험결과.json`은 기존 실행의 집계입니다. CUDA 모델 적합 30개와 완료 30개, 모델 재로딩 검증이 기록되어 있습니다. 모델별 실제 반복 수는 21~150회, 학습 행은 24,780~25,237 행이며 산출물은 85개입니다. 이번 문서 정리에서 학습을 새로 실행한 수치가 아닙니다.
@@ -1217,8 +1176,6 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 기존 분류 모델의 소급 비교는 첫 구간 +0.68186%·+0.53065%, 둘째 구간 +0.37101%·-0.12923%이지만 해당 평가 기간에 대한 학습 노출이 있어 독립 표본 외 성적으로 사용하지 않습니다.
 
 <a name="-장부-진단과-기본-엔진의-거래-근거"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 장부 진단과 기본 엔진의 거래 근거
 
@@ -1254,10 +1211,8 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 
 잘못된 진입 근거는 `entry_context_invalid=true`와 `entry_model_run=null`로 남겨 정상 근거처럼 재분류하지 않습니다.
 
-
 <details>
 <summary><strong>후속 평가의 원래 수치 표와 정책 선택 상세</strong></summary>
-
 
 [공개 집계 JSON](실험결과.json)의 `review.eligible=false`, `promotion=false`, `candidate_ready=false`를 확인했습니다.
 
@@ -1302,14 +1257,11 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 
 기존 누적 계좌 진단도 위 신규 후보 성과와 합치지 않습니다.
 
-
 </details>
 
 <a name="changes"></a>
 
 <a name="-9차-이후의-변경과-원문-자료"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 9차 이후의 변경과 원문 자료
 
@@ -1317,9 +1269,8 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 
 [유한 연구 코드](return_research.py) · [장부 진단 코드](trade_diagnostics.py) · [기본 엔진](../engine.py) · [장부 진단 회귀](../tests/test_trade_diagnostics.py)
 
-**9차는 자동 학습 중지와 연구 재정비 계약을 남겼습니다. 10차는 중지 표식을 유지하면서 명시 허용된 유한 연구, 거래 장부 진단, 기본 엔진의 낙폭 차단·진입 근거 보존을 추가했습니다.**
+9차는 자동 학습 중지와 연구 재정비 계약을 남겼습니다. 10차는 중지 표식을 유지하면서 명시 허용된 유한 연구, 거래 장부 진단, 기본 엔진의 낙폭 차단·진입 근거 보존을 추가했습니다.
 
 원래 전체 비교의 파일·주석·공백·해시는 그대로 보존합니다.
 
 </details>
-

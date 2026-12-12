@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=9%EC%B0%A8%2FREADME.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=9%EC%B0%A8%2FREADME.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <div align="center">
@@ -28,8 +27,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -87,7 +84,7 @@
 
 #### LEVEL 1 · 확인한 한계
 
-**8차는 같은 학습·튜닝 자료를 사용한 50 스텝 적합 10회, 총 500 스텝입니다.**
+8차는 같은 학습·튜닝 자료를 사용한 50 스텝 적합 10회, 총 500 스텝입니다.
 
 최초·마지막 학습 손실은 약 4.522 →3.839로 감소했지만 튜닝 손실은 약 7.453 →8.106으로 증가했습니다. 과적합을 의심할 근거이며 수익 향상의 증거가 아닙니다. 8차에는 새 독립 평가나 거래 수익 검증이 없습니다.
 
@@ -129,15 +126,12 @@
 
 [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
@@ -200,7 +194,7 @@
 
 #### LEVEL 2 · 확인한 한계
 
-**8차는 같은 학습·튜닝 자료를 사용한 50 스텝 적합 10회, 총 500 스텝입니다.**
+8차는 같은 학습·튜닝 자료를 사용한 50 스텝 적합 10회, 총 500 스텝입니다.
 
 최초·마지막 학습 손실은 약 4.522 →3.839로 감소했지만 튜닝 손실은 약 7.453 →8.106으로 증가했습니다. 과적합을 의심할 근거이며 수익 향상의 증거가 아닙니다. 8차에는 새 독립 평가나 거래 수익 검증이 없습니다.
 
@@ -237,15 +231,12 @@
 
 [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -269,7 +260,7 @@
 
 #### LEVEL 3 · 확인한 한계
 
-**8차는 같은 학습·튜닝 자료를 사용한 50 스텝 적합 10회, 총 500 스텝입니다.**
+8차는 같은 학습·튜닝 자료를 사용한 50 스텝 적합 10회, 총 500 스텝입니다.
 
 최초·마지막 학습 손실은 약 4.522 →3.839로 감소했지만 튜닝 손실은 약 7.453 →8.106으로 증가했습니다. 과적합을 의심할 근거이며 수익 향상의 증거가 아닙니다. 8차에는 새 독립 평가나 거래 수익 검증이 없습니다.
 
@@ -343,15 +334,12 @@
 
 [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
@@ -413,7 +401,7 @@
 
 #### LEVEL 4 · 확인한 한계
 
-**8차는 같은 학습·튜닝 자료를 사용한 50 스텝 적합 10회, 총 500 스텝입니다.**
+8차는 같은 학습·튜닝 자료를 사용한 50 스텝 적합 10회, 총 500 스텝입니다.
 
 최초·마지막 학습 손실은 약 4.522 →3.839로 감소했지만 튜닝 손실은 약 7.453 →8.106으로 증가했습니다. 과적합을 의심할 근거이며 수익 향상의 증거가 아닙니다. 8차에는 새 독립 평가나 거래 수익 검증이 없습니다.
 
@@ -464,19 +452,14 @@
 
 <a id="reading-level-5"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 5 - Expert
 
 기존의 전체 설명·표·코드·함수 참조·파일별 비교는 아래에 그대로 이어집니다. [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 <!-- reading-levels:end -->
 
-
 [프로젝트](../README.md) · [전체 차수](../docs/REVISION_INDEX.md) · [원본 자료](.) · [← 이전: 8차](../8%EC%B0%A8/README.md) · [다음: 10차 →](../10%EC%B0%A8/README.md)
 
 <a name="-목적과-이-차수의-역할"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 목적과 이 차수의 역할
 
@@ -487,8 +470,6 @@
 <a name="features"></a>
 
 <a name="-핵심-기능과-보존-범위"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 핵심 기능과 보존 범위
 
@@ -518,10 +499,7 @@
 
 **이 차수에서 확인할 내용:** 권장 작업 순서는 손실 분해 → 검증 계약 동결 → 단순 기준선 비교 → 한 가지 변경씩 검증 → 실시간 모의 비교입니다. 학습량·파일 크기·GPU 점유율은 거래 우위의 대리 지표로 사용하지 않습니다. 지금은 학습 중지 상태이며 이 계획은 새 적합을 승인하거나 실행하지 않습니다.
 
-
 <a name="-입력처리출력"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 입력·처리·출력
 
@@ -534,8 +512,6 @@
 <a name="usage"></a>
 
 <a name="️-화면과-사용-흐름"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 화면과 사용 흐름
 
@@ -550,8 +526,6 @@
 
 <a name="-실제-자료-구성"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 실제 자료 구성
 
 | 경로 | 자료 종류 |
@@ -563,8 +537,6 @@
 <a name="setup"></a>
 
 <a name="-설치-환경과-실행사용법"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 설치 환경과 실행·사용법
 
@@ -586,7 +558,7 @@
 
 ### 확인한 한계
 
-**8차는 같은 학습·튜닝 자료를 사용한 50 스텝 적합 10회, 총 500 스텝입니다.**
+8차는 같은 학습·튜닝 자료를 사용한 50 스텝 적합 10회, 총 500 스텝입니다.
 
 최초·마지막 학습 손실은 약 4.522 →3.839로 감소했지만 튜닝 손실은 약 7.453 →8.106으로 증가했습니다. 과적합을 의심할 근거이며 수익 향상의 증거가 아닙니다. 8차에는 새 독립 평가나 거래 수익 검증이 없습니다.
 
@@ -614,8 +586,6 @@
 
 <a name="-처리-결과와-출력-읽기"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 처리 결과와 출력 읽기
 
 **7차 평가와 8차 train-only 손실을 분리해서 읽습니다.**
@@ -623,8 +593,6 @@
 자동 학습 중지 상태와 기존 시세·모의 매매의 독립 운용을 확인합니다.
 
 <a name="️-제약과-문제-해결"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 제약과 문제 해결
 
@@ -637,8 +605,6 @@
 
 <a name="-직전-자료와-전체-비교"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 직전 자료와 전체 비교
 
 8차에서 9차로 이어지는 실제 파일 비교입니다.
@@ -648,4 +614,3 @@
 추가·수정·삭제, 주석·공백·개행과 바이너리 크기·해시는 연결된 원래 비교 자료에서 확인합니다.
 
 </details>
-

@@ -1,11 +1,9 @@
 <!-- ky-reader:start -->
-<p align="center"><img src="../assets/ky/mark.svg" alt="" width="54"/></p>
-
-<h1 align="center" id="project-title">Upbit Paper Trading Project</h1>
-<p align="center">Trace predictions through simulated orders and the results dashboard.</p>
-<p align="center"><a href="../README.md">한국어</a> &nbsp; · &nbsp; <a href="README.md">English</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project"><strong>Open explorer ↗</strong></a></p>
-<p align="center"><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/ky/mark-static.svg"><img src="../assets/ky/mark.svg" width="34" alt="" /></picture></p>
+<h1 id="project-title">Upbit Paper Trading Project</h1>
+<p>Trace predictions through simulated orders and the results dashboard.</p>
+<p><a href="../README.md">한국어</a> &nbsp;·&nbsp; <a href="README.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project">Open explorer ↗</a></p>
+<p><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1 · Beginner</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2 · Explorer</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3 · Practitioner</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4 · Advanced</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5 · Expert</a></p>
 <!-- ky-reader:end -->
 
 > Latest operations layer: [revision 13](../13차/en/README.md). Applied at the existing dashboard address without restarting research. The separately tested checkpoint utility is not wired into revision 12. Earlier notices below are history.
@@ -19,14 +17,10 @@
 <a name="-upbit-paper-trading-project"></a>
 <a id="upbit-paper-trading-project"></a>
 
-
-
 See [Windows atomic-save improvements (Korean source)](../11차/Windows_원자저장_보완.md) for follow-up revision 11 code and verification improvements. Original experimental results and full-comparison originals are preserved.
 
 <!-- project-levels:start -->
 <a id="읽는-수준-선택"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Choose a reading level
 
@@ -43,8 +37,6 @@ All guides cover the same project and all revisions. The existing detailed body 
 
 <a name="-11차-timesfm-사전학습-모델의-zero-shot-비교"></a>
 <a id="11차-timesfm-사전-학습-모델의-zero-shot-비교"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Revision 11 zero-shot comparison of the pretrained TimesFM model
 
@@ -82,8 +74,6 @@ Models, apps, and experiments were not rerun while organizing this guide.
 
 <a id="10차-비용-차감-수익-연구와-거래-장부-진단"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Revision 10 cost-adjusted return research and trade-ledger diagnostics
 
 Completed 30 actual CUDA fits and save/reload verification, but new candidates were not adopted because they fell below trade-count and net-return criteria.
@@ -99,8 +89,6 @@ Profit, 100% accuracy, and drawdown within 10% are not guaranteed; the existing 
 <a id="9차-학습-중지와-거래-모델-재정비"></a>
 <a id="9차-학습-중지와-거래-모델-재정비"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Revision 9 training stop and trading-model reorganization
 
 Stops automatic training while retaining existing paper trading and market-data collection.
@@ -114,8 +102,6 @@ The continuous-training explanations below describe historical policy before the
 <a name="-8차-가중치-연속-추가학습"></a>
 <a id="8차-가중치-연속-추가-학습"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Revision 8 continuous additional training from existing weights
 
 Continues the existing Chronos-2 checkpoint for 10 additional fits of 50 steps each.
@@ -127,8 +113,6 @@ Does not apply the model or delete raw data. [Revision 8 description (Korean sou
 <a name="-7차-사전학습-시계열-연구"></a>
 <a id="7차-사전-학습-시계열-연구"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Revision 7 pretrained time-series research
 
 An independent research track extending the public Chronos-2 pretrained knowledge, with an actual 3D dashboard based on the approved Monday PBL design.
@@ -139,8 +123,6 @@ Preparing a research checkpoint is not evidence of trading promotion or improved
 
 <a name="-6차-연속-데이터-연구"></a>
 <a id="6차-연속-데이터-연구"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Revision 6 continuous-data research
 
@@ -155,8 +137,6 @@ Revision 6 continuous mode replaces the revision 4 request-waiting policy below;
 <a name="-5차-월-경계-누락-복구"></a>
 <a id="5차-월-경계-누락-복구"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Revision 5 recovery of missing data at month boundaries
 
 Resumed initial research by supplementing recent minute candles that were still insufficient after loading 50GB, retaining the existing criteria.
@@ -167,8 +147,6 @@ Passing preparation checks and starting research do not indicate model performan
 
 <a name="-4차-두-트랙-연구와-복구"></a>
 <a id="4차-두-트랙-연구와-복구"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Revision 4 two-track research and recovery
 
@@ -202,8 +180,6 @@ No revision is designated as final.
 Observations at the revision 4 recovery point are not interpreted as current collection volume, new-model performance, or completed return validation.
 
 <a id="이전-3차-변경-기록"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Earlier revision 3 change records
 
@@ -254,11 +230,9 @@ A cryptocurrency paper-investment tool connecting XGBoost predictions, simulated
 
 <a id="독립-트랙과-연구-상태의-연결"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Connecting independent tracks and research states
 
-**Root engine.py and settings connect public market-data collection, research, and paper trading.**
+Root engine.py and settings connect public market-data collection, research, and paper trading.
 
 Revision 3 external_data.py manages official external-archive validation, unique storage, and recent-data preparation; revision 4 research_control.py manages per-request research state.
 
@@ -351,8 +325,6 @@ The account screen reads drawdown-limit ratios and purchase-blocking state from 
 <a name="-주요-개발-내용"></a>
 <a id="주요-개발-내용"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Main development work
 
 A code package connecting market-data collection and research results with order-book-based simulated execution.
@@ -369,8 +341,6 @@ Public-code paper accounts are distinguished from real orders.
 <a name="-입력처리출력"></a>
 <a id="입력처리출력"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Input, processing, and output
 
 | Stage | What this project covers |
@@ -384,8 +354,6 @@ Public-code paper accounts are distinguished from real orders.
 <a name="introduction"></a>
 <a name="-프로젝트-소개"></a>
 <a id="프로젝트-소개"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Project introduction
 
@@ -419,8 +387,6 @@ flowchart LR
 <a name="-저장소-구성"></a>
 <a id="저장소-구성"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Repository structure
 
 ```text
@@ -447,8 +413,6 @@ flowchart LR
 <a name="-주요-기술과-실행-경계"></a>
 <a id="주요-기술과-실행-경계"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Main technologies and execution boundaries
 
 NumPy/pandas prepare analysis data and XGBoost is trained. Operational data is recorded in SQLite/JSON. Engine command entry points are `collector`, `trainer`, `paper`, `experiment`, and `check-gpu`.
@@ -473,7 +437,7 @@ Features include returns, volatility, moving averages, volume, candle bodies, an
 
 ### Time intervals and model promotion
 
-**Separates training → weight tuning → probability calibration → trading-rule selection → candidate validation → final testing.**
+Separates training → weight tuning → probability calibration → trading-rule selection → candidate validation → final testing.
 
 Training/evaluation boundaries include gaps accounting for the prediction horizon. Final-test exposure is reserved before use to prevent reusing the same interval.
 
@@ -492,7 +456,7 @@ The operational model is not replaced merely because a new training run ended.
 
 ### Paper-account order conditions
 
-**Simulated fills consume order-book prices/quantities in sequence.**
+Simulated fills consume order-book prices/quantities in sequence.
 
 Insufficient depth leaves partial fills and unfilled amounts, accounting for fees/slippage.
 
@@ -526,7 +490,7 @@ Successful full execution or fully independent test performance of that preserve
 
 ### Dashboard display scope
 
-**The dashboard reads saved account, training, and diagnostic data through GET requests.**
+The dashboard reads saved account, training, and diagnostic data through GET requests.
 
 Its 3D bars count prediction samples in historical evaluation, not current trading probabilities or live order signals.
 
@@ -539,8 +503,6 @@ Explains paper-trading flows from stored records and code defaults.
 <a name="quick-start"></a>
 <a name="-빠른-시작"></a>
 <a id="빠른-시작"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Quick start
 
@@ -559,8 +521,6 @@ Existing `운영.ps1` and Docker control tools check original project paths, con
 <a name="data-settings"></a>
 <a name="-데이터-구성과-실험-설정"></a>
 <a id="데이터-구성과-실험-설정"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Data configuration and experiment settings
 
@@ -599,8 +559,6 @@ The target was set to 95% accuracy; actual performance and paper profit/loss are
 <a name="️-문제-해결"></a>
 <a id="문제-해결"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Troubleshooting
 
 | Symptom | What to check |
@@ -624,8 +582,6 @@ Record evidence for data, models, and simulated execution separately.
 <a name="️-현행과-초기-시점-보존"></a>
 <a id="현행과-초기-시점-보존"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Preserving current and initial states
 
 Revision 3 published on 2026-10-30 reflected external 50GB preparation and feature connections.
@@ -640,11 +596,9 @@ Existing `3차/연결부` and `3차/검사` are copies retaining initial-collect
 <a name="-모든-차수보관본과-전체-차이"></a>
 <a id="모든-차수보관본과-전체-차이"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## All revisions, archives, and full differences
 
-**Numbers/versions retain confirmed archive names.**
+Numbers/versions retain confirmed archive names.
 
 Missing comparison targets and partial sources are marked in the relevant descriptions.
 
@@ -668,14 +622,11 @@ Compare the root executable source with each snapshot.
 
 [Original images, revision-specific sources, and file hashes (Korean source)](../docs/IMAGE_MATERIALS.md) provide screens and synthetic test inputs.
 
-
 <!-- revision12-pending:start -->
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Revision 12 · GPU research and paper account
 
-**The original text below/above remains historical.**
+The original text below/above remains historical.
 
 Revision 12 is a new, independent paper-only research runtime. This English addition covers revision 12 only, not a translation of the complete historical guides.
 

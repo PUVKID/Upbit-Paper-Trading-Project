@@ -4,8 +4,6 @@
 
 텍스트 차이는 공백과 주석을 포함합니다. 문서와 4차 보관 설정의 차이는 [문서·설정 전체 비교](문서-변경.md)에서 확인합니다. 비교 문서 자체는 순환을 피하기 위해 별도 크기·해시 목록으로 기록합니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 3차/external_data.py
 
 이전: 31276 bytes / SHA-256 89f33fec5e8418d4f9ab8b2dd604afb01df3819ba65ed9260050f593356e4a37  
@@ -271,8 +269,6 @@
                  except Exception as error:
 
 ```
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 4차/research_control.py
 
@@ -704,8 +700,6 @@
 
 ```
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## engine.py
 
 이전: 104789 bytes / SHA-256 bb132af274660fef567cc1bad5b7f4d7c1cf4427bbe9fcdb6c3701f8ac2896c5  
@@ -1059,8 +1053,6 @@
 
 ```
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## supervisor.py
 
 이전: 9599 bytes / SHA-256 4a2635c42145c201a4e57399df94dfd90149b0361b307d5c9607ff6d1ebab1a3  
@@ -1142,8 +1134,6 @@
 
 ```
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## dashboard.py
 
 이전: 33621 bytes / SHA-256 01b628748ce57c6686770898d0b5be2afa36d7671409970c3edb00094edb0ec5  
@@ -1173,8 +1163,6 @@
 
 ```
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## engine-config.json
 
 이전: 1278 bytes / SHA-256 39099ca5e2d6655f7af6c855da67da2e09b2a239911a78bcb96242f4631485ad  
@@ -1191,8 +1179,6 @@
                 "db_path": "3차/work/data/external.sqlite3", "status_path": "3차/work/status.json"},
 
 ```
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## web/app.js
 
@@ -1224,8 +1210,6 @@
      t.state === 'waiting_data' ? ['처리 완료 / 목표', `${gb(external.ingested_archive_bytes)} / ${gb(external.target_archive_bytes)}`] : ['완료 후보', `${number(t.candidate_index)} / ${number(t.candidate_total)}`],
 
 ```
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## tests/test_external_dashboard.py
 
@@ -1260,8 +1244,6 @@
              root = Path(temp)
 
 ```
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## tests/test_external_data.py
 
@@ -1632,8 +1614,6 @@
          manage = importlib.import_module('3차.manage')
 
 ```
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## tests/test_research_control.py
 
@@ -2251,8 +2231,6 @@
 
 ```
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## tests/test_research_supervisor.py
 
 이전: 없음  
@@ -2332,8 +2310,6 @@
 
 ```
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## tests/test_summary_throughput.py
 
 이전: 없음  
@@ -2397,8 +2373,6 @@
 
 ```
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## tests/test_recent_archive_plan.py
 
 이전: 없음  
@@ -2455,4 +2429,3 @@
 +    unittest.main()
 
 ```
-

@@ -1,12 +1,9 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="VERSIONS.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=docs%2FVERSIONS.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="VERSIONS.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=docs%2FVERSIONS.md">웹에서 보기 ↗</a></p>
+<p><a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1</a> &nbsp;·&nbsp; <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2</a> &nbsp;·&nbsp; <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3</a> &nbsp;·&nbsp; <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4</a> &nbsp;·&nbsp; <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 현재 공개 파일과 차수별 변화
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 11차 사전 학습 모델 Zero-Shot 비교
 
@@ -22,8 +19,6 @@ PC 전용 zero-shot GPU10회 완료 후 중지입니다.
 
 방향 일치율을 3 클래스 정확도·승률로 바꾸거나 회차수익을 누적 합산하지 않으며 후 향·사전 학습 노출 미확인·지평중첩·실호가 비용 한계를 유지합니다.
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 10차 비용 차감 수익 연구와 거래 장부 진단
 
 [10차 결과](../10차/README.md) · [공개 실험 집계](../10차/실험결과.json) · [변경 기록](../10차/변경기록.md) · [전체 비교](../10차/전체비교.md).
@@ -38,8 +33,6 @@ PC 전용 zero-shot GPU10회 완료 후 중지입니다.
 
 수익·정확도 100%·낙폭 10% 이내를 보장하지 않으며 이전 차수와 장부를 보존합니다.
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 9차 학습 중지와 거래 모델 재정비
 
 [9차 설명](../9차/README.md) · [변경 기록](../9차/변경기록.md) · [직전 전체 비교](../9차/전체비교.md).
@@ -50,13 +43,9 @@ PC 전용 zero-shot GPU10회 완료 후 중지입니다.
 
 새 학습·모델 승격은 없습니다.
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 8차 가중치 연속 추가 학습
 
 [8차 설명](../8차/README.md) · [변경 기록](../8차/변경기록.md) · [전체 비교](../8차/전체비교.md). 고정 학습·튜닝 자료로 기존 가중치를 이어 10회 추가 학습하며 회차별 가중치 변화·저장·재로드를 확인합니다. 독립 평가·수익·매매 적용을 수행했다는 뜻은 아닙니다.
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 7차 사전 학습 시계열 연구
 
@@ -66,29 +55,21 @@ PC 전용 zero-shot GPU10회 완료 후 중지입니다.
 
 연구 후보를 기존 운용 모델과 구분하고 미검증 수익·정확도를 만들지 않습니다.
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 6차 연속 데이터 연구
 
 [6차 설명](../6차/README.md) · [실제 변경](../6차/변경기록.md) · [전체 비교](../6차/전체비교.md). 초기 연구 이후 새 고유 2GB 단위의 수집·학습·검증을 자동 연결합니다. 기존 요청 대기는 역사적 기록으로 보존하며 모의 매매는 독립 유지합니다.
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 5차 월 경계 누락 복구
 
 [5차](../5차/README.md) · [변경 기록](../5차/변경기록.md) · [전체 비교](../5차/전체비교.md). 최근 분봉 공백을 보완하여 초기 연구를 재개하며 4차 두 트랙 계약과 독립 모의 매매는 유지합니다.
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 4차 두 트랙 연구와 복구
 
 [전체 차수 표](REVISION_INDEX.md) · [4차](../4차/README.md) · [파일별 변경](../4차/변경기록.md) · [전체 비교](../4차/전체비교.md).
 
-**최초 50GB 학습 완료 뒤 사용자 요청을 기다리고 이후 요청마다 새 2GB 수집·학습을 진행합니다.**
+최초 50GB 학습 완료 뒤 사용자 요청을 기다리고 이후 요청마다 새 2GB 수집·학습을 진행합니다.
 
 모의 매매는 독립 트랙으로 유지합니다. 아래 3차 자 동 재학습 조건은 이전 기록입니다.
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 3차 대용량 자료 연구
 
@@ -100,8 +81,6 @@ PC 전용 zero-shot GPU10회 완료 후 중지입니다.
 | **기존 공개 GPU 개선** | [보존커밋](https://github.com/PUVKID/Upbit-Paper-Trading-Project/tree/892f759d1baad8ada8fbdbdd9f801b259dfa586c) | [기존설명](versions/gpu-throughput-20261030.md) |
 | **3차** | [폴더](../3차/) · [설명](../3차/README.md) · [파일별추가수정목록](../3차/변경기록.md) | [전체Git차이](https://github.com/PUVKID/Upbit-Paper-Trading-Project/compare/892f759d1baad8ada8fbdbdd9f801b259dfa586c...main) |
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 2026-10-30 추가 개선
 
 기존 `기본` 자료는 기준 커밋 `5d365eeff59b0d6d81607b336f14d238303c57a0`에 보존했습니다. 아래 기존 32개 집계는 그 시점의 기록이며 새 파일 합계로 해석하지 않습니다.
@@ -111,7 +90,6 @@ PC 전용 zero-shot GPU10회 완료 후 중지입니다.
 **추가·수정 파일:** 수정 `engine.py`, 추가 `tests/test_gpu_throughput.py`, 추가 설계·개선 설명·전체 차이 문서, 수정 README·CHANGELOG·본 색인
 
 **설명:** [변경 설명](versions/gpu-throughput-20261030.md) · [전체 엔진 차이](versions/gpu-throughput-20261030-engine-diff.md)
-
 
 삭제 파일·새 바이너리·새 의존성은 없습니다. 모델·DB·운영 로그·개인 지침은 공개에서 제외합니다. 큰 엔진 차이에는 기존 반복문을 컨텍스트 내부로 옮긴 들여쓰기도 포함되며 기능 변화와 구분합니다.
 
@@ -126,8 +104,6 @@ PC 전용 zero-shot GPU10회 완료 후 중지입니다.
 
 <a name="-자료별-의미와-근거"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 자료별 의미와 근거
 
 | 자료 | 실제 경로 | 목적과 내용 | 근거 |
@@ -136,10 +112,7 @@ PC 전용 zero-shot GPU10회 완료 후 중지입니다.
 
 연구 자료와 관련 코드를 경로별로 정리했습니다.
 
-
 <a name="-연구개발-자료"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 연구·개발 자료
 
@@ -150,8 +123,6 @@ PC 전용 zero-shot GPU10회 완료 후 중지입니다.
 각 안내에는 해당 주장의 파일·함수·노트북 셀 또는 원고 쪽수를 연결했습니다. 위 파일 수 표의 경로 비교와 이 표의 의미 비교는 집계 단위가 다릅니다.
 
 <a name="-보존-시점과-전체-비교"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 보존 시점과 전체 비교
 

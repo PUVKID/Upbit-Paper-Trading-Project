@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../../en/README.md"><img src="../../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="details.md">한국어</a> &nbsp; · &nbsp; <a href="../../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fen%2Fdocs%2Fdetails.md"><strong>Open explorer ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../../en/README.md">Overview</a> &nbsp;·&nbsp; <a href="details.md">한국어</a> &nbsp;·&nbsp; <a href="../../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fen%2Fdocs%2Fdetails.md">Open explorer ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # Revision 13 Details
@@ -22,8 +21,6 @@ Against the public baseline, revision 12 changes `runtime/service.py` error repo
 
 [Overview](../README.md) · [한국어](../../docs/details.md)  
 [LEVEL 1](reading-levels.md#reading-level-1) · [LEVEL 2](reading-levels.md#reading-level-2) · [LEVEL 3](reading-levels.md#reading-level-3) · [LEVEL 4](reading-levels.md#reading-level-4) · [LEVEL 5](reading-levels.md#reading-level-5)
-
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## State and Timing
 
@@ -48,8 +45,6 @@ Read and control requests time out after 8 seconds. A failed read or an operatio
 
 The server's 30-second task-observation threshold and the UI's 10-second operations-response threshold serve different purposes.
 
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Control Contract
 
 | Action | Scope | Important distinction |
@@ -67,8 +62,6 @@ The specified F1–F8 review cases, including PID protection, passed independent
 
 A user stop is never overridden by auto-resume. Market prices can move while paused; risk decisions and simulated exits also pause.
 
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Recovery and Tests
 
 | Evidence | Recorded result | Not established |
@@ -82,8 +75,6 @@ A user stop is never overridden by auto-resume. Market prices can move while pau
 Recorded commands, from the revision 13 root, were `python -B -X utf8 -m unittest discover -s tests -p 'test_*.py' -v` and `node --test web/operations.test.cjs`. They were not rerun by the documentation editor. The final supplied results are Python 30/30 and Node 14/14, both exit 0, distinct from any direct rerun by the documentation editor.
 
 The utility fingerprints input shape/dtype/digests, split, configuration, seed, preprocessing, code and Python/XGBoost/GPU runtime. It saves the completed UBJ model, preprocessing and stage-artifact digests, then atomically updates completion records and pointers. Changed conditions select separate results; damaged or incomplete records are rejected. Only completed fits are reusable, not in-flight boosting rounds. The gateway currently reports checkpoint state `staged` and leaves revision 12 new-fit/reuse counts unknown.
-
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Initial Findings and Resolution
 
@@ -112,8 +103,6 @@ A RED → GREEN display check was added for small positive observed rates not ro
 
 Reloading actual 8765 served the updated JS without a backend restart.
 
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## GPU Save and Restore History
 
 | Stage | Actual result | Interpretation |
@@ -128,11 +117,9 @@ Strict restoration requires matching input, split, configuration, seed, preproce
 
 A changed environment is not claimed to restore the old cache. Failure history is retained; the new contract does not retroactively cover existing revision 12 weights.
 
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Actual Application and Remaining Limits
 
-**The gateway was applied at the existing 8765 address, replacing only the old read-only server.**
+The gateway was applied at the existing 8765 address, replacing only the old read-only server.
 
 Existing source, inputs, STOP, account and models were not reset; the research worker remained in revision 12.
 
@@ -150,15 +137,13 @@ Raw data, weights, accounts, logs, private paths, actual PIDs and private instru
 
 There is no new paper or PDF.
 
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Level-Specific Details
 
 <a id="reading-level-1"></a>
 
 ### LEVEL 1 - Beginner
 
-**Collection counts and remaining time mean different things.**
+Collection counts and remaining time mean different things.
 
 Whole-service pause also pauses account decisions but sells no assets.
 
@@ -168,7 +153,7 @@ Whole-service pause also pauses account decisions but sells no assets.
 
 ### LEVEL 2 - Explorer
 
-**The gateway reads revision 12 state and the operations strip displays it.**
+The gateway reads revision 12 state and the operations strip displays it.
 
 The recovery utility remains outside that execution path.
 
@@ -178,7 +163,7 @@ The recovery utility remains outside that execution path.
 
 ### LEVEL 3 - Practitioner
 
-**Check observation freshness and the target before acting.**
+Check observation freshness and the target before acting.
 
 Resume cannot restart a service after stop.
 
@@ -188,7 +173,7 @@ Resume cannot restart a service after stop.
 
 ### LEVEL 4 - Advanced
 
-**Handle display/command races, changed instances and stale responses separately.**
+Handle display/command races, changed instances and stale responses separately.
 
 Passing independent rechecks does not establish guarantees outside their scope.
 
@@ -198,7 +183,7 @@ Passing independent rechecks does not establish guarantees outside their scope.
 
 ### LEVEL 5 - Expert
 
-**Evaluate unit tests, the separate process test, synthetic GPU serialization and deployment as distinct evidence classes.**
+Evaluate unit tests, the separate process test, synthetic GPU serialization and deployment as distinct evidence classes.
 
 Fit reuse does not establish market performance.
 

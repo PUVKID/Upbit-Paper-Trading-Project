@@ -2,15 +2,11 @@
 
 # 화면·이미지 자료 2
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
 <div align="center">
 
 [전체 목차](../IMAGE_MATERIALS.md)
 
 </div>
-
 
 **원문 이미지:** [85bb66c2ed40_real3d-stage-fit.png](../../%EC%9E%90%EB%A3%8C/%ED%99%94%EB%A9%B4%EA%B3%BC%EA%B2%80%EC%A6%9D/85bb66c2ed40_real3d-stage-fit.png)
 
@@ -293,4 +289,3 @@
 **원본 차수·경로:** `work/publication/assets/previews/code-explainer.png`
 
 **크기·SHA256:** 1440×650 · 39,313 B<br>`c2e3330001ece9987358830e904a8aaff88478254b7ce53f45b3b295fbe486b1`
-

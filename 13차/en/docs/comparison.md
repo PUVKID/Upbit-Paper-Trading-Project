@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../../en/README.md"><img src="../../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="comparison.md">한국어</a> &nbsp; · &nbsp; <a href="../../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fen%2Fdocs%2Fcomparison.md"><strong>Open explorer ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../../en/README.md">Overview</a> &nbsp;·&nbsp; <a href="comparison.md">한국어</a> &nbsp;·&nbsp; <a href="../../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fen%2Fdocs%2Fcomparison.md">Open explorer ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # Revision 12 Source and Revision 13 Gateway
@@ -22,8 +21,6 @@ Against the public baseline, revision 12 changes `runtime/service.py` error repo
 
 <a id="reading-level-1"></a>
 
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 1 - Beginner
 
 | Item | Revision 12 source | Revision 13 addition |
@@ -40,8 +37,6 @@ Restart after exit is unsupported.
 
 <a id="reading-level-2"></a>
 
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 2 - Explorer
 
 | Flow | Revision 12 owns | Revision 13 connects |
@@ -56,8 +51,6 @@ The observed total is 30,705 rows, above the initial goal. This means neither a 
 [Same-level explanation](reading-levels.md#reading-level-2) · [Revision 12, Korean](../../../12차/docs/12차_설명.md#reading-level-2) · [한국어](../../docs/comparison.md#reading-level-2)
 
 <a id="reading-level-3"></a>
-
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -76,8 +69,6 @@ Research process identity, creation time and all revision 12 runtime/server SHA 
 
 <a id="reading-level-4"></a>
 
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 4 - Advanced
 
 | Design | Preserved boundary | New handling |
@@ -93,8 +84,6 @@ User pause/stop is never automatically cleared; only same-process resume is offe
 
 <a id="reading-level-5"></a>
 
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 5 - Expert
 
 | Evidence | Relation to revision 12 research | Revision 13 conclusion |
@@ -107,8 +96,6 @@ User pause/stop is never automatically cleared; only same-process resume is offe
 No new return/accuracy ranking between revisions is made. Existing weights are not retroactively covered by the checkpoint contract.
 
 [Same-level explanation](reading-levels.md#reading-level-5) · [Revision 12, Korean](../../../12차/docs/12차_설명.md#reading-level-5) · [한국어](../../docs/comparison.md#reading-level-5)
-
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Added, Modified and Removed
 
@@ -127,14 +114,9 @@ No new paper or PDF is introduced. Public documentation excludes raw data, weigh
 
 The documentation edit does not execute the switch, controls, commits or publication.
 
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Initial Review and Final Checks
 
 Initial findings F1–F8 all passed independent rechecks after fixes. The additional F3 case now preserves unknown paused time as `None` and was rechecked. These results cover the reviewed cases, not a guarantee of complete correctness or 100% safety.
-
-
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Verified Live Scope
 

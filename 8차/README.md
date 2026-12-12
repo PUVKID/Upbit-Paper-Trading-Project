@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=8%EC%B0%A8%2FREADME.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=8%EC%B0%A8%2FREADME.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <div align="center">
@@ -28,8 +27,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -73,7 +70,7 @@ CLI는 명령어와 옵션을 입력해 프로그램을 실행하는 방식입�
 
 ### LEVEL 1 · 준비하고 확인할 것
 
-**requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.**
+requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.
 
 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
 
@@ -106,7 +103,6 @@ CLI는 명령어와 옵션을 입력해 프로그램을 실행하는 방식입�
 미완료 fit을 자동으로 다시 수행하지 않습니다.
 
 예약 전 준비 실패는 fit을 시작하지 않았으므로 재검사할 수 있습니다. 예약 후 중단된 실험의 별도 복구·새 실행 승인은 부모가 원본을 보존한 상태에서 판단해야하며, 이 CLI에는 우회·초기화 옵션이 없습니다.
-
 
 #### LEVEL 1 · 산출물
 
@@ -180,14 +176,12 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 각 옵션의 기본 값·필수값·부작용은 해당 main과 인자 정의를 함께 확인합니다.
 
-
 <details>
 <summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
 
 다음 항목은 이 자료의 Python 소스에 명시된 선언입니다. 전체 분기와 호출 순서는 각 행의 코드 위치에서 이어서 읽을 수 있습니다.
 
 #### LEVEL 1 · [train_only_repeats.py](train_only_repeats.py)
-
 
 **설정·옵션:** [`--once`](train_only_repeats.py#L566)
 
@@ -224,7 +218,6 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 **설정·옵션:** [`ORIGIN_SOURCE_SHA256`](train_only_repeats.py#L26)
 
 **코드의 선언:** `정의='ea361c6da394fc2ff128615d583e8079eca0eeb43bc23e3c37613ddde1425fc9'`
-
 
 **거부 조건:** [`not isinstance(value, dict) or set(value)-set(DEFAULTS)`](train_only_repeats.py#L30)
 
@@ -354,7 +347,6 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 **오류 메시지:** 저장 전 정규화된 가중치 해시가 다릅니다
 
-
 </details>
 
 1. 7차 완료 checkpoint·고정 자료의 해시와 학습 계약을 확인합니다.
@@ -364,7 +356,7 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 ### LEVEL 1 · 결과와 주의할 범위
 
-**자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.**
+자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.
 
 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
 
@@ -380,9 +372,7 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 **확인할 내용:** 루트 공통 엔진·설정·검사와 차수 연결 파일의 실제 import 경로를 확인합니다.
 
-
 [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
-
 
 </details>
 
@@ -390,8 +380,6 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
@@ -468,7 +456,6 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 예약 전 준비 실패는 fit을 시작하지 않았으므로 재검사할 수 있습니다. 예약 후 중단된 실험의 별도 복구·새 실행 승인은 부모가 원본을 보존한 상태에서 판단해야하며, 이 CLI에는 우회·초기화 옵션이 없습니다.
 
-
 #### LEVEL 2 · 산출물
 
 - `work/status.json`: 8차 진행 상태만 기록합니다. API 이름은 `training_repetition`이며 runner가 대시보드를 수정하지는 않습니다.
@@ -541,14 +528,12 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 각 옵션의 기본 값·필수값·부작용은 해당 main과 인자 정의를 함께 확인합니다.
 
-
 <details>
 <summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
 
 다음 항목은 이 자료의 Python 소스에 명시된 선언입니다. 전체 분기와 호출 순서는 각 행의 코드 위치에서 이어서 읽을 수 있습니다.
 
 #### LEVEL 2 · [train_only_repeats.py](train_only_repeats.py)
-
 
 **설정·옵션:** [`--once`](train_only_repeats.py#L566)
 
@@ -585,7 +570,6 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 **설정·옵션:** [`ORIGIN_SOURCE_SHA256`](train_only_repeats.py#L26)
 
 **코드의 선언:** `정의='ea361c6da394fc2ff128615d583e8079eca0eeb43bc23e3c37613ddde1425fc9'`
-
 
 **거부 조건:** [`not isinstance(value, dict) or set(value)-set(DEFAULTS)`](train_only_repeats.py#L30)
 
@@ -715,12 +699,11 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 **오류 메시지:** 저장 전 정규화된 가중치 해시가 다릅니다
 
-
 </details>
 
 ### LEVEL 2 · 관측과 해석을 구분하기
 
-**자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.**
+자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.
 
 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
 
@@ -736,9 +719,7 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 **확인할 내용:** 루트 공통 엔진·설정·검사와 차수 연결 파일의 실제 import 경로를 확인합니다.
 
-
 [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
-
 
 </details>
 
@@ -746,8 +727,6 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -790,7 +769,6 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 미완료 fit을 자동으로 다시 수행하지 않습니다.
 
 예약 전 준비 실패는 fit을 시작하지 않았으므로 재검사할 수 있습니다. 예약 후 중단된 실험의 별도 복구·새 실행 승인은 부모가 원본을 보존한 상태에서 판단해야하며, 이 CLI에는 우회·초기화 옵션이 없습니다.
-
 
 #### LEVEL 3 · 산출물
 
@@ -864,14 +842,12 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 각 옵션의 기본 값·필수값·부작용은 해당 main과 인자 정의를 함께 확인합니다.
 
-
 <details>
 <summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
 
 다음 항목은 이 자료의 Python 소스에 명시된 선언입니다. 전체 분기와 호출 순서는 각 행의 코드 위치에서 이어서 읽을 수 있습니다.
 
 #### LEVEL 3 · [train_only_repeats.py](train_only_repeats.py)
-
 
 **설정·옵션:** [`--once`](train_only_repeats.py#L566)
 
@@ -908,7 +884,6 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 **설정·옵션:** [`ORIGIN_SOURCE_SHA256`](train_only_repeats.py#L26)
 
 **코드의 선언:** `정의='ea361c6da394fc2ff128615d583e8079eca0eeb43bc23e3c37613ddde1425fc9'`
-
 
 **거부 조건:** [`not isinstance(value, dict) or set(value)-set(DEFAULTS)`](train_only_repeats.py#L30)
 
@@ -1038,7 +1013,6 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 **오류 메시지:** 저장 전 정규화된 가중치 해시가 다릅니다
 
-
 </details>
 
 ### LEVEL 3 · 실제 사용·실험 순서
@@ -1056,7 +1030,7 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 ### LEVEL 3 · 결과와 실패를 확인하기
 
-**자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.**
+자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.
 
 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
 
@@ -1071,7 +1045,6 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 **상황:** 차수 폴더만 실행할 수 없음
 
 **확인할 내용:** 루트 공통 엔진·설정·검사와 차수 연결 파일의 실제 import 경로를 확인합니다.
-
 
 ### LEVEL 3 · 실행 전 대조할 차수 조건
 
@@ -1093,15 +1066,12 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
@@ -1141,7 +1111,7 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 ### LEVEL 4 · 조건·변경·결과를 함께 검토하기
 
-**requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.**
+requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.
 
 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
 
@@ -1174,7 +1144,6 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 미완료 fit을 자동으로 다시 수행하지 않습니다.
 
 예약 전 준비 실패는 fit을 시작하지 않았으므로 재검사할 수 있습니다. 예약 후 중단된 실험의 별도 복구·새 실행 승인은 부모가 원본을 보존한 상태에서 판단해야하며, 이 CLI에는 우회·초기화 옵션이 없습니다.
-
 
 #### LEVEL 4 · 산출물
 
@@ -1248,14 +1217,12 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 각 옵션의 기본 값·필수값·부작용은 해당 main과 인자 정의를 함께 확인합니다.
 
-
 <details>
 <summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
 
 다음 항목은 이 자료의 Python 소스에 명시된 선언입니다. 전체 분기와 호출 순서는 각 행의 코드 위치에서 이어서 읽을 수 있습니다.
 
 #### LEVEL 4 · [train_only_repeats.py](train_only_repeats.py)
-
 
 **설정·옵션:** [`--once`](train_only_repeats.py#L566)
 
@@ -1292,7 +1259,6 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 **설정·옵션:** [`ORIGIN_SOURCE_SHA256`](train_only_repeats.py#L26)
 
 **코드의 선언:** `정의='ea361c6da394fc2ff128615d583e8079eca0eeb43bc23e3c37613ddde1425fc9'`
-
 
 **거부 조건:** [`not isinstance(value, dict) or set(value)-set(DEFAULTS)`](train_only_repeats.py#L30)
 
@@ -1422,7 +1388,6 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 **오류 메시지:** 저장 전 정규화된 가중치 해시가 다릅니다
 
-
 </details>
 
 자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다. 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
@@ -1438,7 +1403,6 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 **상황:** 차수 폴더만 실행할 수 없음
 
 **확인할 내용:** 루트 공통 엔진·설정·검사와 차수 연결 파일의 실제 import 경로를 확인합니다.
-
 
 ### LEVEL 4 · 재현과 전체 비교
 
@@ -1458,19 +1422,14 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 <a id="reading-level-5"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 5 - Expert
 
 기존의 전체 설명·표·코드·함수 참조·파일별 비교는 아래에 그대로 이어집니다. [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 <!-- reading-levels:end -->
 
-
 [프로젝트](../README.md) · [전체 차수](../docs/REVISION_INDEX.md) · [원본 자료](.) · [← 이전: 7차](../7%EC%B0%A8/README.md) · [다음: 9차 →](../9%EC%B0%A8/README.md)
 
 <a name="-목적과-이-차수의-역할"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 목적과 이 차수의 역할
 
@@ -1481,8 +1440,6 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 <a name="features"></a>
 
 <a name="-핵심-기능과-보존-범위"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 핵심 기능과 보존 범위
 
@@ -1512,10 +1469,7 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 독립 미래 평가·정확도·수익은 미평가이고 매매 적용도 하지 않았습니다. [회차별 집계와 검증 범위](변경기록.md)를 함께 확인할 수 있습니다.
 
-
 <a name="-입력처리출력"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 입력·처리·출력
 
@@ -1529,8 +1483,6 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 <a name="️-화면과-사용-흐름"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 화면과 사용 흐름
 
 1. 7차 완료 checkpoint·고정 자료의 해시와 학습 계약을 확인합니다.
@@ -1541,8 +1493,6 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 <a name="structure"></a>
 
 <a name="-실제-자료-구성"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실제 자료 구성
 
@@ -1557,8 +1507,6 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 <a name="-주요-모듈과-코드-읽기"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 주요 모듈과 코드 읽기
 
 | 파일 | 원문에 정의된 역할·구성 |
@@ -1569,11 +1517,9 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 <a name="-설치-환경과-실행사용법"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 설치 환경과 실행·사용법
 
-**requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.**
+requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.
 
 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
 
@@ -1608,7 +1554,6 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 미완료 fit을 자동으로 다시 수행하지 않습니다.
 
 예약 전 준비 실패는 fit을 시작하지 않았으므로 재검사할 수 있습니다. 예약 후 중단된 실험의 별도 복구·새 실행 승인은 부모가 원본을 보존한 상태에서 판단해야하며, 이 CLI에는 우회·초기화 옵션이 없습니다.
-
 
 ### 산출물
 
@@ -1684,14 +1629,12 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 각 옵션의 기본 값·필수값·부작용은 해당 main과 인자 정의를 함께 확인합니다.
 
-
 <details>
 <summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
 
 다음 항목은 이 자료의 Python 소스에 명시된 선언입니다. 전체 분기와 호출 순서는 각 행의 코드 위치에서 이어서 읽을 수 있습니다.
 
 ### [train_only_repeats.py](train_only_repeats.py)
-
 
 **설정·옵션:** [`--once`](train_only_repeats.py#L566)
 
@@ -1728,7 +1671,6 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 **설정·옵션:** [`ORIGIN_SOURCE_SHA256`](train_only_repeats.py#L26)
 
 **코드의 선언:** `정의='ea361c6da394fc2ff128615d583e8079eca0eeb43bc23e3c37613ddde1425fc9'`
-
 
 **거부 조건:** [`not isinstance(value, dict) or set(value)-set(DEFAULTS)`](train_only_repeats.py#L30)
 
@@ -1858,24 +1800,19 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 **오류 메시지:** 저장 전 정규화된 가중치 해시가 다릅니다
 
-
 </details>
 
 <a name="results"></a>
 
 <a name="-처리-결과와-출력-읽기"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 처리 결과와 출력 읽기
 
-**자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.**
+자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.
 
 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
 
 <a name="️-제약과-문제-해결"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 제약과 문제 해결
 
@@ -1891,12 +1828,9 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 **확인할 내용:** 루트 공통 엔진·설정·검사와 차수 연결 파일의 실제 import 경로를 확인합니다.
 
-
 <a name="changes"></a>
 
 <a name="-직전-자료와-전체-비교"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 직전 자료와 전체 비교
 
@@ -1907,4 +1841,3 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 추가·수정·삭제, 주석·공백·개행과 바이너리 크기·해시는 연결된 원래 비교 자료에서 확인합니다.
 
 </details>
-

@@ -1,16 +1,13 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="Windows_%EC%9B%90%EC%9E%90%EC%A0%80%EC%9E%A5_%EB%B3%B4%EC%99%84.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=11%EC%B0%A8%2FWindows_%EC%9B%90%EC%9E%90%EC%A0%80%EC%9E%A5_%EB%B3%B4%EC%99%84.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="Windows_%EC%9B%90%EC%9E%90%EC%A0%80%EC%9E%A5_%EB%B3%B4%EC%99%84.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=11%EC%B0%A8%2FWindows_%EC%9B%90%EC%9E%90%EC%A0%80%EC%9E%A5_%EB%B3%B4%EC%99%84.md">웹에서 보기 ↗</a></p>
+<p><a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1</a> &nbsp;·&nbsp; <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2</a> &nbsp;·&nbsp; <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3</a> &nbsp;·&nbsp; <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4</a> &nbsp;·&nbsp; <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # Windows 원자 저장의 한정 재시도
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 후속 보완 범위
 
-**11차 GPU 실험 10회 완료 이후 발견된 Windows 원자 JSON 저장 오류를 보완합니다.**
+11차 GPU 실험 10회 완료 이후 발견된 Windows 원자 JSON 저장 오류를 보완합니다.
 
 실제 회귀 중 `WinError 5`가 재발했으며, Windows에서 열려 있는 읽기 핸들을 이용한 통제 probe는 오류를 재현하고 핸들을 닫은 뒤 저장 성공을 확인했습니다.
 
@@ -26,11 +23,9 @@ Linux의 단일 replace·디렉터리 fsync와 기존 예외 동작은 유지합
 
 무한 재시도·검증 비활성화·계좌 재작성·실제 주문·디자인 변경은 포함하지 않습니다.
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 실험과 코드 보완의 구분
 
-**기존 11차는 zero-shot GPU10회·추가 학습 0회·미채택·실행 후 중지 상태입니다.**
+기존 11차는 zero-shot GPU10회·추가 학습 0회·미채택·실행 후 중지 상태입니다.
 
 이번 저장 보완으로 모델을 재학습하거나 기존 10회를 새 코드로 다시 실행한 것이 아닙니다.
 
@@ -42,11 +37,9 @@ Linux의 단일 replace·디렉터리 fsync와 기존 예외 동작은 유지합
 
 통제 probe·회귀·전체 실행과 최종 검증·원격 반영은 각각 별도 근거·영수증으로 관리합니다.
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 보존과 전체 비교
 
-**원격에 추가된 11차 상세 안내 68 행과 기존 문서 내용을 보존하고 이 보완 안내만 추가합니다.**
+원격에 추가된 11차 상세 안내 68 행과 기존 문서 내용을 보존하고 이 보완 안내만 추가합니다.
 
 원래 [11차 실험 전체 비교](전체비교.md)는 후속 문서 변경에서도 수정하지 않습니다.
 
@@ -65,4 +58,3 @@ Linux의 단일 replace·디렉터리 fsync와 기존 예외 동작은 유지합
 [11차 실험 설명](README.md) · [변경 기록](변경기록.md)
 
 </div>
-

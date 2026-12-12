@@ -1,22 +1,17 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="REVISION_INDEX.md">한국어</a> &nbsp; · &nbsp; <a href="../en/docs/REVISION_INDEX.md">English</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=docs%2FREVISION_INDEX.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="REVISION_INDEX.md">한국어</a> &nbsp;·&nbsp; <a href="../en/docs/REVISION_INDEX.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=docs%2FREVISION_INDEX.md">웹에서 보기 ↗</a></p>
+<p><a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1</a> &nbsp;·&nbsp; <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2</a> &nbsp;·&nbsp; <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3</a> &nbsp;·&nbsp; <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4</a> &nbsp;·&nbsp; <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <a name="️-차수별-독립-프로젝트-안내"></a>
 
 # 차수별 독립 프로젝트 안내
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 11차 화면 통합 안내
 
 현재 조회 UI를 [11차 대시보드](../11차/대시보드/)에 실제 파일로 통합했습니다. 연구의 유효10회·추가 학습0·미채택·STOP과 원래 비교는 보존합니다. UI만 별도 새 차수로 게시하지 않습니다.
 
 [다섯 수준 통합 설명](../11차/UI통합_안내.md) · [UI 전용 전체 비교](../11차/UI_전체비교.md) · [공개 변경 기록](changes/2026-11-26_11차_UI통합.md)
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 11차 사전 학습 모델 Zero-Shot 비교
 
@@ -53,10 +48,7 @@
 
 새 GPU 실행 없이 고정 공개 결과를 설명하며 원 7 +잔여 2 +대체 1 과 미채택·중지 상태를 보존합니다.
 
-
 <!-- revision12-pending:start -->
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 12차 · GPU 연구와 가상계좌
 
@@ -82,9 +74,6 @@
 
 실제 주문은 없습니다. Docker 연결과 상시 실행은 차단 상태로 확인됐으며, 연구 완료를 운영·수익 보장으로 해석하지 않습니다. 11차 결과·STOP은 보존했습니다.
 <!-- revision12-pending:end -->
-
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 13차 운영 화면 · 기존 연구 유지
 

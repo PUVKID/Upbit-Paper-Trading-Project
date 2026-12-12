@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=11%EC%B0%A8%2F%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C%2FREADME.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=11%EC%B0%A8%2F%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C%2FREADME.md">웹에서 보기 ↗</a></p>
+<p><a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1</a> &nbsp;·&nbsp; <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2</a> &nbsp;·&nbsp; <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3</a> &nbsp;·&nbsp; <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4</a> &nbsp;·&nbsp; <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 11차 투자 연구 스튜디오 · 대시보드 통합
@@ -16,8 +15,6 @@ Astryx 화면을 11차의 실제 대시보드 파일로 통합했습니다. **�
 | **테마** | 보존된 공식 CSS·Rust 생성 CSS·화면 어댑터 | 새 Rust 생성·빌드 없이 기존 생성 해시 재사용 |
 | **실험 원본** | 기존 D 프로젝트의 11차 | 이 UI 안내가 실험 원본 설명을 대체하지 않음 |
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 시작과 교체
 
 **현재 UI 진입점은 이 E11 대시보드 하나입니다.** 구 UI를 선택지나 병행 기본값으로 운영하지 않습니다. 부모 담당자가 기존 8881 읽기 전용 화면의 commandline을 확인한 뒤 이 경로의 서버로 교체합니다. 실행 중인 8881 서버가 남아 있다면 이 시작 명령을 중복 실행하지 않습니다.
@@ -31,8 +28,6 @@ python -B -X utf8 server.py --port 8881
 또는 이 폴더의 `시작.ps1`을 사용합니다. 스크립트는 사용자 홈의 기존 Codex runtime Python을 확인하고 위 서버를 실행합니다. Python 설치·컨테이너 기동·학습·수집·실주문·다른 프로세스 종료는 수행하지 않습니다. 이 통합 담당자는 실제 기동을 실행하지 않았으며 부모의 교체·GET 확인이 남아 있습니다.
 
 주소는 `http://127.0.0.1:8881/`입니다. 화면 문서 HTTP 200과 `/api/status` HTTP 503은 다른 상태입니다. 상태 조회의 503을 정상 시세나 계좌 연결 성공으로 표시하지 않습니다.
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 재현 조건과 확인 범위
 

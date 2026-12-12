@@ -1,11 +1,10 @@
 <!-- ky-reader:start -->
-<p align="center"><img src="assets/ky/mark.svg" alt="" width="54"/></p>
 <a name="upbit-paper-trading-project"></a>
-<h1 align="center" id="project-title">Upbit Paper Trading Project</h1>
-<p align="center">가격 예측부터 모의 체결과 결과 조회까지 추적합니다.</p>
-<p align="center"><a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="en/README.md">English</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="assets/ky/rule.svg" alt="" width="560"/></p>
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/ky/mark-static.svg"><img src="assets/ky/mark.svg" width="34" alt="" /></picture></p>
+<h1 id="project-title">Upbit Paper Trading Project</h1>
+<p>가격 예측부터 모의 체결과 결과 조회까지 추적합니다.</p>
+<p><a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="en/README.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project">웹에서 보기 ↗</a></p>
+<p><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1 · Beginner</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2 · Explorer</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3 · Practitioner</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4 · Advanced</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5 · Expert</a></p>
 <!-- ky-reader:end -->
 
 > 최신 운영 화면: [13차](13차/README.md). 기존 주소의 실제 화면·제어를 개선했으며 연구 실행과 동결 코드는 보존했습니다. 별도 체크포인트 시험과 현재 12차 미적용 범위를 구분합니다. 아래 이전 안내는 차수 이력입니다.
@@ -16,16 +15,11 @@
 
 > 최신 실험: [12차](12차/README.md). 새 CUDA 연구와 가상계좌 화면이며 첫 후보는 미채택했습니다. 상시 실행·수정판 수익 검증은 미완료입니다. 아래 기존 소개는 이전 차수 이력으로 보존합니다.
 
-
-
 <a name="-upbit-paper-trading-project"></a>
-
 
 11차 후속 코드·검증 보완은 [Windows 원자 저장 안내](11차/Windows_원자저장_보완.md)에서 확인하며, 원래 실험 결과와 전체 비교 원문은 보존합니다.
 
 <!-- project-levels:start -->
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 읽는 수준 선택
 
@@ -39,8 +33,6 @@
 
 모든 안내는 같은 프로젝트와 전체 차수를 다룹니다. 기존 상세 본문은 아래에 계속 보존합니다.
 <!-- project-levels:end -->
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 11차 대시보드 통합
 
@@ -56,10 +48,7 @@
 
 [다섯 수준 UI 안내](11차/UI통합_안내.md) · [UI 전용 전체 비교](11차/UI_전체비교.md) · [공개 변경 기록](docs/changes/2026-11-26_11차_UI통합.md)
 
-
 <a name="-11차-timesfm-사전학습-모델의-zero-shot-비교"></a>
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 11차 TimesFM 사전 학습 모델의 Zero-Shot 비교
 
@@ -89,8 +78,6 @@ cash 7회와 plain 3회 중 기본 비용 거래 3회는 모두 손실이어서 
 <details>
 <summary><strong>이전 3~10차의 연구 진행과 보존 기록</strong></summary>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 10차 비용 차감 수익 연구와 거래 장부 진단
 
 실제 CUDA 적합 30회와 저장·재로드 검증을 완료했지만, 신규 후보는 거래 수와 순 수익 기준 미달로 채택하지 않았습니다.
@@ -105,8 +92,6 @@ cash 7회와 plain 3회 중 기본 비용 거래 3회는 모두 손실이어서 
 
 <a id="9차-학습-중지와-거래-모델-재정비"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 9차 학습 중지와 거래 모델 재정비
 
 자동 학습을 중지하고 기존 모의매매·시세 수집을 유지합니다.
@@ -119,8 +104,6 @@ cash 7회와 plain 3회 중 기본 비용 거래 3회는 모두 손실이어서 
 
 <a name="-8차-가중치-연속-추가학습"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 8차 가중치 연속 추가 학습
 
 기존 Chronos-2 체크포인트를 이어 50 스텝씩 10회 추가 학습합니다.
@@ -131,8 +114,6 @@ cash 7회와 plain 3회 중 기본 비용 거래 3회는 모두 손실이어서 
 
 <a name="-7차-사전학습-시계열-연구"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 7차 사전 학습 시계열 연구
 
 공개 Chronos-2의 지식을 이어 추가 학습하는 독립 연구 트랙과 월요일 PBL 승인 디자인 기반의 실제 3D 대시보드입니다.
@@ -142,8 +123,6 @@ cash 7회와 plain 3회 중 기본 비용 거래 3회는 모두 손실이어서 
 연구 체크포인트 준비는 매매 승격이나 수익 개선 증거가 아닙니다. [7차 설명](7차/README.md) · [변경 기록](7차/변경기록.md) · [직전 6차 이후 전체 비교](7차/전체비교.md).
 
 <a name="-6차-연속-데이터-연구"></a>
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 6차 연속 데이터 연구
 
@@ -157,8 +136,6 @@ cash 7회와 plain 3회 중 기본 비용 거래 3회는 모두 손실이어서 
 
 <a name="-5차-월-경계-누락-복구"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 5차 월 경계 누락 복구
 
 50GB 적재 뒤에도 부족했던 최근 분봉을 기존 기준 그대로 보완해 초기 연구를 재개했습니다.
@@ -168,8 +145,6 @@ cash 7회와 plain 3회 중 기본 비용 거래 3회는 모두 손실이어서 
 준비 검사 통과와 연구 시작은 모델 성적이나 수익 개선을 뜻하지 않습니다. [5차 설명](5차/README.md) · [변경 기록](5차/변경기록.md) · [직전 4차 이후 전체 비교](https://github.com/PUVKID/Upbit-Paper-Trading-Project/compare/stage-4-20261102...stage-5-20261102) · [공개 통합 전체 비교](5차/전체비교.md)
 
 <a name="-4차-두-트랙-연구와-복구"></a>
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 4차 두 트랙 연구와 복구
 
@@ -197,8 +172,6 @@ cash 7회와 plain 3회 중 기본 비용 거래 3회는 모두 손실이어서 
 | **11차** | [자료 폴더](11차/) | [GPU10회 완료·fit0·미채택](11차/README.md)<br>[전체 비교·범위](11차/전체비교.md)<br>[대시보드 통합](11차/UI통합_안내.md) · [UI 비교](11차/UI_전체비교.md) |
 
 최종 본으로 지정된 차수는 없습니다. 4차 복구 시점의 관측을 현재 수집 량·신규 모델 성적이나 수익 검증 완료로 해석하지 않습니다.
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 이전 3차 변경 기록
 
@@ -245,8 +218,6 @@ XGBoost 예측과 모의체결·대시보드를 연결한 가상자산 모의투
 <a name="-독립-트랙과-연구-상태의-연결"></a>
 
 </details>
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 독립 트랙과 연구 상태의 연결
 
@@ -326,12 +297,9 @@ ResearchControl은 collecting →training →completed와 batch·claim·attempt�
 
 [각 차수의 코드·조건·관측·전체 비교](docs/REVISION_INDEX.md)
 
-
 <a name="overview"></a>
 
 <a name="-주요-개발-내용"></a>
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 주요 개발 내용
 
@@ -350,8 +318,6 @@ ResearchControl은 collecting →training →completed와 batch·claim·attempt�
 
 <a name="-입력처리출력"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 입력·처리·출력
 
 | 단계 | 이 프로젝트에서 다루는 내용 |
@@ -360,14 +326,11 @@ ResearchControl은 collecting →training →completed와 batch·claim·attempt�
 | **처리** | 시계열 특성·구간 분리, XGBoost·보정·모델 선택 |
 | **출력** | 모의계좌·평가·대시보드 |
 
-
 ---
 
 <a name="introduction"></a>
 
 <a name="-프로젝트-소개"></a>
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 프로젝트 소개
 
@@ -401,8 +364,6 @@ flowchart LR
 
 <a name="-저장소-구성"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 저장소 구성
 
 ```text
@@ -429,8 +390,6 @@ flowchart LR
 
 <a name="-주요-기술과-실행-경계"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 주요 기술과 실행 경계
 
 분석에 쓸 데이터는 NumPy·pandas로 구성하고 XGBoost를 학습합니다. 운영 데이터는 SQLite와 JSON으로 기록합니다. `collector`, `trainer`, `paper`, `experiment`, `check-gpu`가 엔진의 명령 진입점입니다.
@@ -453,7 +412,7 @@ flowchart LR
 
 ### 시간 구간과 모델 승격
 
-**학습 → 가중치 조정 → 확률 보정 → 거래규칙 선택 → 후보 검증 → 최종 시험을 구분합니다.**
+학습 → 가중치 조정 → 확률 보정 → 거래규칙 선택 → 후보 검증 → 최종 시험을 구분합니다.
 
 학습과 평가 경계에는 예측 기간을 고려한 간격을 두며, 최종 시험 구간은 노출 예약을 먼저 기록해 같은 구간의 반복 사용을 막습니다. 예약 후 실패한 시도도 사용 이력에서 지우지 않습니다.
 
@@ -509,8 +468,6 @@ WebGL을 사용할 수 없으면 2D 표시로 전환하고, 자료가 없으면 
 
 <a name="-빠른-시작"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 빠른 시작
 
 소스 확인용 Python 환경을 준비하고 명령 구성을 확인합니다.
@@ -528,8 +485,6 @@ python -m venv .venv
 <a name="data-settings"></a>
 
 <a name="-데이터-구성과-실험-설정"></a>
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 데이터 구성과 실험 설정
 
@@ -568,8 +523,6 @@ python -m venv .venv
 
 <a name="️-문제-해결"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 문제 해결
 
 | 증상 | 확인할 내용 |
@@ -592,8 +545,6 @@ python -m venv .venv
 
 <a name="️-현행과-초기-시점-보존"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 현행과 초기 시점 보존
 
 2026-10-30 공개된 3차는 외부 50GB 자료 준비·특징 연결을 반영했습니다.
@@ -607,8 +558,6 @@ python -m venv .venv
 <!-- apps-revision-audit -->
 
 <a name="-모든-차수보관본과-전체-차이"></a>
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 모든 차수·보관본과 전체 차이
 
@@ -627,17 +576,13 @@ python -m venv .venv
 
 2차 문서는 학습 조건을 기록하고, GPU 개선은 날짜별 코드 스냅샷으로 보관합니다. 루트 실행 본과 각 스냅샷을 비교합니다.
 
-
 <a name="️-차수별-화면과-검증-이미지"></a>
 
 ### 차수별 화면과 검증 이미지
 
 [원문 이미지·차수별 출처·파일 해시](docs/IMAGE_MATERIALS.md)에서 화면과 합성 테스트 입력을 확인할 수 있습니다.
 
-
 <!-- revision12-pending:start -->
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 12차 · GPU 연구와 가상계좌
 

@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../en/README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fen%2FREADME.md"><strong>Open explorer ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../en/README.md">Overview</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fen%2FREADME.md">Open explorer ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # Upbit 5-Coin Project · Revision 13
@@ -28,8 +27,6 @@ It promises neither a strongest model nor 100% accuracy, profits or a loss ceili
 
 [한국어](../README.md) · [Details](docs/details.md) · [Revision 12 comparison](docs/comparison.md)
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Verified Application
 
 At 07:37 KST on December 3, 2026, actual IAB tab 1 verified control state `running`, `errors=[]`, paper cycles 950 → 955 and 30,705 accumulated rows. Research PID and creation time, plus all revision 12 runtime/server SHA digests, were unchanged across replacement. Actual dark/light PC screenshots were inspected. The stop dialog was opened and cancelled; no live pause/stop was sent. Actual actuation was tested only on a separate counter fixture. Responsive CSS structure was checked, but new narrow-viewport browser rendering was not verified.
@@ -39,8 +36,6 @@ Final Python 30/30 and Node 14/14 passed. Node 13/13 remains the earlier passing
 A RED → GREEN display check was added for small positive observed rates not rounding to zero and one-decimal percentages.
 
 Reloading actual 8765 served the updated JS without a backend restart.
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Reading Levels
 
@@ -68,12 +63,10 @@ User pause and stop are never automatically overridden. Restart after process ex
 
 </details>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Revisions and Materials
 
 | Revision | Role | Materials |
-| :---: | :--- | :--- |
+| ---: | :--- | :--- |
 | **[12](../../12차/)** | Original research worker and dashboard assets | [Existing explanation, Korean](../../12차/docs/12차_설명.md) |
 | **[13](../)** | Read original assets; add gateway and isolated checkpoint utility | [Details](docs/details.md) · [Changes](docs/comparison.md) |
 

@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=7%EC%B0%A8%2FREADME.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=7%EC%B0%A8%2FREADME.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <div align="center">
@@ -10,7 +9,7 @@
 
 # 사전학습 시계열 연구
 
-**공개 사전 학습 모델의 가중치를 코인 시계열에 추가 학습하는 별도 연구 트랙입니다.**
+공개 사전 학습 모델의 가중치를 코인 시계열에 추가 학습하는 별도 연구 트랙입니다.
 
 기존 XGBoost 모델과 5 코인 현물 가상 계좌는 그대로 유지합니다. 모델 이름이나 일반 시계열 벤치마크 순위만으로 업 비트 수익성을 단정하지 않습니다.
 
@@ -29,19 +28,17 @@
 
 <a id="reading-level-1"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 1 - Beginner
 
 ### LEVEL 1 · 이 자료가 하는 일과 달라진 점
 
-**공개 사전 학습 모델의 가중치를 코인 시계열에 추가 학습하는 별도 연구 트랙입니다.**
+공개 사전 학습 모델의 가중치를 코인 시계열에 추가 학습하는 별도 연구 트랙입니다.
 
 기존 XGBoost 모델과 5 코인 현물 가상 계좌는 그대로 유지합니다. 모델 이름이나 일반 시계열 벤치마크 순위만으로 업 비트 수익성을 단정하지 않습니다.
 
 ### LEVEL 1 · 실제 동작을 따라 읽기
 
-**공개 사전 학습 모델의 가중치를 코인 시계열에 추가 학습하는 별도 연구 트랙입니다.**
+공개 사전 학습 모델의 가중치를 코인 시계열에 추가 학습하는 별도 연구 트랙입니다.
 
 기존 XGBoost 모델과 5 코인 현물 가상 계좌는 그대로 유지합니다. 모델 이름이나 일반 시계열 벤치마크 순위만으로 업 비트 수익성을 단정하지 않습니다.
 
@@ -77,7 +74,7 @@ CLI는 명령어와 옵션을 입력해 프로그램을 실행하는 방식입�
 
 ### LEVEL 1 · 준비하고 확인할 것
 
-**requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.**
+requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.
 
 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
 
@@ -142,7 +139,7 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 - 상대 MAE 0.210743%, 종가 유지 상대 MAE 0.204550%, 방향 일치율 20개 창에서 20%. 기준선보다 나빠 성능 개선을 확인하지 못했습니다. 수익률·완료 거래는 미 평가이며 기존 운용 모델을 교체하지 않았습니다.
 - 미 사용 평가 예약을 첫 예측 전에 저장하고 실패 회차도 다음 노출 상한에 포함합니다. 실제 Trainer 복제 모델의 첫 optimizer step 전 CUDA 검사와 손상 checkpoint의 원본 초기화 거부를 유지합니다.
 
-**추가 독립 검토·공식 영수증·공개 반영·원격 확인은 실제 완료 기록과 구분합니다.**
+추가 독립 검토·공식 영수증·공개 반영·원격 확인은 실제 완료 기록과 구분합니다.
 
 앞선 실패는 후속 통과로 지우지 않습니다. 새 모델은 단일 회차 연구 도구이며 기존 연속 연구·모의매매와 별도입니다.
 
@@ -153,7 +150,6 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 | **[shadow_research.py](shadow_research.py)** | `--config`, `--once` |
 
 각 옵션의 기본 값·필수값·부작용은 해당 main과 인자 정의를 함께 확인합니다.
-
 
 <details>
 <summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
@@ -207,7 +203,6 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 **설정·옵션:** [`PROTECTED`](shadow_research.py#L30)
 
 **코드의 선언:** `정의=[('2026-10-19T00:00:00Z', '2026-10-20T00:00:00Z')]`
-
 
 **거부 조건:** [`not isinstance(value, dt.datetime) or value.utcoffset() != dt.timedelta(0)`](shadow_research.py#L56)
 
@@ -441,7 +436,6 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 **오류 메시지:** 학습 손실이 유한하지 않습니다
 
-
 </details>
 
 1. 연구계약과 자료·시점 경계, 기존 XGBoost 모의매매와의 분리를 확인합니다.
@@ -451,7 +445,7 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 ### LEVEL 1 · 결과와 주의할 범위
 
-**자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.**
+자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.
 
 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
 
@@ -467,9 +461,7 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 **확인할 내용:** 루트 공통 엔진·설정·검사와 차수 연결 파일의 실제 import 경로를 확인합니다.
 
-
 [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
-
 
 </details>
 
@@ -478,13 +470,11 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 <a id="reading-level-2"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 2 - Explorer
 
 ### LEVEL 2 · 목적과 구성의 연결
 
-**공개 사전 학습 모델의 가중치를 코인 시계열에 추가 학습하는 별도 연구 트랙입니다.**
+공개 사전 학습 모델의 가중치를 코인 시계열에 추가 학습하는 별도 연구 트랙입니다.
 
 기존 XGBoost 모델과 5 코인 현물 가상 계좌는 그대로 유지합니다. 모델 이름이나 일반 시계열 벤치마크 순위만으로 업 비트 수익성을 단정하지 않습니다.
 
@@ -588,7 +578,7 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 - 상대 MAE 0.210743%, 종가 유지 상대 MAE 0.204550%, 방향 일치율 20개 창에서 20%. 기준선보다 나빠 성능 개선을 확인하지 못했습니다. 수익률·완료 거래는 미 평가이며 기존 운용 모델을 교체하지 않았습니다.
 - 미 사용 평가 예약을 첫 예측 전에 저장하고 실패 회차도 다음 노출 상한에 포함합니다. 실제 Trainer 복제 모델의 첫 optimizer step 전 CUDA 검사와 손상 checkpoint의 원본 초기화 거부를 유지합니다.
 
-**추가 독립 검토·공식 영수증·공개 반영·원격 확인은 실제 완료 기록과 구분합니다.**
+추가 독립 검토·공식 영수증·공개 반영·원격 확인은 실제 완료 기록과 구분합니다.
 
 앞선 실패는 후속 통과로 지우지 않습니다. 새 모델은 단일 회차 연구 도구이며 기존 연속 연구·모의매매와 별도입니다.
 
@@ -599,7 +589,6 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 | **[shadow_research.py](shadow_research.py)** | `--config`, `--once` |
 
 각 옵션의 기본 값·필수값·부작용은 해당 main과 인자 정의를 함께 확인합니다.
-
 
 <details>
 <summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
@@ -653,7 +642,6 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 **설정·옵션:** [`PROTECTED`](shadow_research.py#L30)
 
 **코드의 선언:** `정의=[('2026-10-19T00:00:00Z', '2026-10-20T00:00:00Z')]`
-
 
 **거부 조건:** [`not isinstance(value, dt.datetime) or value.utcoffset() != dt.timedelta(0)`](shadow_research.py#L56)
 
@@ -887,12 +875,11 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 **오류 메시지:** 학습 손실이 유한하지 않습니다
 
-
 </details>
 
 ### LEVEL 2 · 관측과 해석을 구분하기
 
-**자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.**
+자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.
 
 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
 
@@ -908,9 +895,7 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 **확인할 내용:** 루트 공통 엔진·설정·검사와 차수 연결 파일의 실제 import 경로를 확인합니다.
 
-
 [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
-
 
 </details>
 
@@ -919,13 +904,11 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 <a id="reading-level-3"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 3 - Practitioner
 
 ### LEVEL 3 · 이 차수를 준비하는 범위
 
-**공개 사전 학습 모델의 가중치를 코인 시계열에 추가 학습하는 별도 연구 트랙입니다.**
+공개 사전 학습 모델의 가중치를 코인 시계열에 추가 학습하는 별도 연구 트랙입니다.
 
 기존 XGBoost 모델과 5 코인 현물 가상 계좌는 그대로 유지합니다. 모델 이름이나 일반 시계열 벤치마크 순위만으로 업 비트 수익성을 단정하지 않습니다.
 
@@ -994,7 +977,7 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 - 상대 MAE 0.210743%, 종가 유지 상대 MAE 0.204550%, 방향 일치율 20개 창에서 20%. 기준선보다 나빠 성능 개선을 확인하지 못했습니다. 수익률·완료 거래는 미 평가이며 기존 운용 모델을 교체하지 않았습니다.
 - 미 사용 평가 예약을 첫 예측 전에 저장하고 실패 회차도 다음 노출 상한에 포함합니다. 실제 Trainer 복제 모델의 첫 optimizer step 전 CUDA 검사와 손상 checkpoint의 원본 초기화 거부를 유지합니다.
 
-**추가 독립 검토·공식 영수증·공개 반영·원격 확인은 실제 완료 기록과 구분합니다.**
+추가 독립 검토·공식 영수증·공개 반영·원격 확인은 실제 완료 기록과 구분합니다.
 
 앞선 실패는 후속 통과로 지우지 않습니다. 새 모델은 단일 회차 연구 도구이며 기존 연속 연구·모의매매와 별도입니다.
 
@@ -1005,7 +988,6 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 | **[shadow_research.py](shadow_research.py)** | `--config`, `--once` |
 
 각 옵션의 기본 값·필수값·부작용은 해당 main과 인자 정의를 함께 확인합니다.
-
 
 <details>
 <summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
@@ -1059,7 +1041,6 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 **설정·옵션:** [`PROTECTED`](shadow_research.py#L30)
 
 **코드의 선언:** `정의=[('2026-10-19T00:00:00Z', '2026-10-20T00:00:00Z')]`
-
 
 **거부 조건:** [`not isinstance(value, dt.datetime) or value.utcoffset() != dt.timedelta(0)`](shadow_research.py#L56)
 
@@ -1293,7 +1274,6 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 **오류 메시지:** 학습 손실이 유한하지 않습니다
 
-
 </details>
 
 ### LEVEL 3 · 실제 사용·실험 순서
@@ -1313,7 +1293,7 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 ### LEVEL 3 · 결과와 실패를 확인하기
 
-**자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.**
+자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.
 
 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
 
@@ -1329,10 +1309,9 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 **확인할 내용:** 루트 공통 엔진·설정·검사와 차수 연결 파일의 실제 import 경로를 확인합니다.
 
-
 ### LEVEL 3 · 실행 전 대조할 차수 조건
 
-**공개 사전 학습 모델의 가중치를 코인 시계열에 추가 학습하는 별도 연구 트랙입니다.**
+공개 사전 학습 모델의 가중치를 코인 시계열에 추가 학습하는 별도 연구 트랙입니다.
 
 기존 XGBoost 모델과 5 코인 현물 가상 계좌는 그대로 유지합니다. 모델 이름이나 일반 시계열 벤치마크 순위만으로 업 비트 수익성을 단정하지 않습니다.
 
@@ -1352,7 +1331,6 @@ RTX 4090의 CUDA에서 5 코인 학습 행 40,998개·문맥 192 봉·배치 8·
 
 [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 
-
 </details>
 
 <details>
@@ -1360,13 +1338,11 @@ RTX 4090의 CUDA에서 5 코인 학습 행 40,998개·문맥 192 봉·배치 8·
 
 <a id="reading-level-4"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 4 - Advanced
 
 ### LEVEL 4 · 설계 의도와 검토 경계
 
-**공개 사전 학습 모델의 가중치를 코인 시계열에 추가 학습하는 별도 연구 트랙입니다.**
+공개 사전 학습 모델의 가중치를 코인 시계열에 추가 학습하는 별도 연구 트랙입니다.
 
 기존 XGBoost 모델과 5 코인 현물 가상 계좌는 그대로 유지합니다. 모델 이름이나 일반 시계열 벤치마크 순위만으로 업 비트 수익성을 단정하지 않습니다.
 
@@ -1400,7 +1376,7 @@ RTX 4090의 CUDA에서 5 코인 학습 행 40,998개·문맥 192 봉·배치 8·
 
 ### LEVEL 4 · 조건·변경·결과를 함께 검토하기
 
-**requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.**
+requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.
 
 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
 
@@ -1465,7 +1441,7 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 - 상대 MAE 0.210743%, 종가 유지 상대 MAE 0.204550%, 방향 일치율 20개 창에서 20%. 기준선보다 나빠 성능 개선을 확인하지 못했습니다. 수익률·완료 거래는 미 평가이며 기존 운용 모델을 교체하지 않았습니다.
 - 미 사용 평가 예약을 첫 예측 전에 저장하고 실패 회차도 다음 노출 상한에 포함합니다. 실제 Trainer 복제 모델의 첫 optimizer step 전 CUDA 검사와 손상 checkpoint의 원본 초기화 거부를 유지합니다.
 
-**추가 독립 검토·공식 영수증·공개 반영·원격 확인은 실제 완료 기록과 구분합니다.**
+추가 독립 검토·공식 영수증·공개 반영·원격 확인은 실제 완료 기록과 구분합니다.
 
 앞선 실패는 후속 통과로 지우지 않습니다. 새 모델은 단일 회차 연구 도구이며 기존 연속 연구·모의매매와 별도입니다.
 
@@ -1476,7 +1452,6 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 | **[shadow_research.py](shadow_research.py)** | `--config`, `--once` |
 
 각 옵션의 기본 값·필수값·부작용은 해당 main과 인자 정의를 함께 확인합니다.
-
 
 <details>
 <summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
@@ -1530,7 +1505,6 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 **설정·옵션:** [`PROTECTED`](shadow_research.py#L30)
 
 **코드의 선언:** `정의=[('2026-10-19T00:00:00Z', '2026-10-20T00:00:00Z')]`
-
 
 **거부 조건:** [`not isinstance(value, dt.datetime) or value.utcoffset() != dt.timedelta(0)`](shadow_research.py#L56)
 
@@ -1764,7 +1738,6 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 **오류 메시지:** 학습 손실이 유한하지 않습니다
 
-
 </details>
 
 자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다. 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
@@ -1780,7 +1753,6 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 **상황:** 차수 폴더만 실행할 수 없음
 
 **확인할 내용:** 루트 공통 엔진·설정·검사와 차수 연결 파일의 실제 import 경로를 확인합니다.
-
 
 ### LEVEL 4 · 재현과 전체 비교
 
@@ -1802,31 +1774,24 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 <a id="reading-level-5"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 5 - Expert
 
 기존의 전체 설명·표·코드·함수 참조·파일별 비교는 아래에 그대로 이어집니다. [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 <!-- reading-levels:end -->
 
-
 [프로젝트](../README.md) · [전체 차수](../docs/REVISION_INDEX.md) · [원본 자료](.) · [← 이전: 6차](../6%EC%B0%A8/README.md) · [다음: 8차 →](../8%EC%B0%A8/README.md)
 
 <a name="-목적과-이-차수의-역할"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 목적과 이 차수의 역할
 
-**공개 사전 학습 모델의 가중치를 코인 시계열에 추가 학습하는 별도 연구 트랙입니다.**
+공개 사전 학습 모델의 가중치를 코인 시계열에 추가 학습하는 별도 연구 트랙입니다.
 
 기존 XGBoost 모델과 5 코인 현물 가상 계좌는 그대로 유지합니다. 모델 이름이나 일반 시계열 벤치마크 순위만으로 업 비트 수익성을 단정하지 않습니다.
 
 <a name="features"></a>
 
 <a name="-핵심-기능과-보존-범위"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 핵심 기능과 보존 범위
 
@@ -1858,10 +1823,7 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 매매 평가·적용은 하지 않았습니다.
 
-
 <a name="-입력처리출력"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 입력·처리·출력
 
@@ -1875,8 +1837,6 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 <a name="️-화면과-사용-흐름"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 화면과 사용 흐름
 
 1.
@@ -1889,8 +1849,6 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 <a name="structure"></a>
 
 <a name="-실제-자료-구성"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실제 자료 구성
 
@@ -1907,8 +1865,6 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 <a name="-주요-모듈과-코드-읽기"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 주요 모듈과 코드 읽기
 
 | 파일 | 원문에 정의된 역할·구성 |
@@ -1919,11 +1875,9 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 <a name="-설치-환경과-실행사용법"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 설치 환경과 실행·사용법
 
-**requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.**
+requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.
 
 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
 
@@ -1990,7 +1944,7 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 - 상대 MAE 0.210743%, 종가 유지 상대 MAE 0.204550%, 방향 일치율 20개 창에서 20%. 기준선보다 나빠 성능 개선을 확인하지 못했습니다. 수익률·완료 거래는 미 평가이며 기존 운용 모델을 교체하지 않았습니다.
 - 미 사용 평가 예약을 첫 예측 전에 저장하고 실패 회차도 다음 노출 상한에 포함합니다. 실제 Trainer 복제 모델의 첫 optimizer step 전 CUDA 검사와 손상 checkpoint의 원본 초기화 거부를 유지합니다.
 
-**추가 독립 검토·공식 영수증·공개 반영·원격 확인은 실제 완료 기록과 구분합니다.**
+추가 독립 검토·공식 영수증·공개 반영·원격 확인은 실제 완료 기록과 구분합니다.
 
 앞선 실패는 후속 통과로 지우지 않습니다. 새 모델은 단일 회차 연구 도구이며 기존 연속 연구·모의매매와 별도입니다.
 
@@ -2003,7 +1957,6 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 | **[shadow_research.py](shadow_research.py)** | `--config`, `--once` |
 
 각 옵션의 기본 값·필수값·부작용은 해당 main과 인자 정의를 함께 확인합니다.
-
 
 <details>
 <summary><strong>함수 역할·기본값·입력 거부 조건의 세부 참조</strong></summary>
@@ -2057,7 +2010,6 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 **설정·옵션:** [`PROTECTED`](shadow_research.py#L30)
 
 **코드의 선언:** `정의=[('2026-10-19T00:00:00Z', '2026-10-20T00:00:00Z')]`
-
 
 **거부 조건:** [`not isinstance(value, dt.datetime) or value.utcoffset() != dt.timedelta(0)`](shadow_research.py#L56)
 
@@ -2291,24 +2243,19 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 **오류 메시지:** 학습 손실이 유한하지 않습니다
 
-
 </details>
 
 <a name="results"></a>
 
 <a name="-처리-결과와-출력-읽기"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 처리 결과와 출력 읽기
 
-**자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.**
+자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.
 
 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
 
 <a name="️-제약과-문제-해결"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 제약과 문제 해결
 
@@ -2324,12 +2271,9 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 **확인할 내용:** 루트 공통 엔진·설정·검사와 차수 연결 파일의 실제 import 경로를 확인합니다.
 
-
 <a name="changes"></a>
 
 <a name="-직전-자료와-전체-비교"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 직전 자료와 전체 비교
 
@@ -2340,4 +2284,3 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 추가·수정·삭제, 주석·공백·개행과 바이너리 크기·해시는 연결된 원래 비교 자료에서 확인합니다.
 
 </details>
-

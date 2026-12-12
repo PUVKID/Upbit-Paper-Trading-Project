@@ -1,7 +1,7 @@
 # 13차 화면 후속 예약 / Design follow-up queue
 
 | 항목 / Item | 내용 / Detail |
-|---|---|
+| :--- | :--- |
 | 배정 / Allocation | 2026-12-03 슬롯 5, 기존 1–4 보존 / Slot 5; preserve slots 1–4 |
 | 일정 / Schedule | 한국 시간 09:00, 실패 시 10:00 / KST 09:00; retry 10:00 |
 | 등록 시점 / Registration | 09시 이후 등록되면 다음 10시 실행에서 처리 / Registration after 09:00 is handled by the next 10:00 run |

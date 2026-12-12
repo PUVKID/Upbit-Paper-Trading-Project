@@ -1,7 +1,7 @@
 # Upbit 13차 예약 게시 · Scheduled publication
 
 | 항목 / Item | 내용 / Behavior |
-|---|---|
+| :--- | :--- |
 | 변경 / Change | 운영 화면·서비스 제어·별도 체크포인트 유틸 / Operations dashboard, controls, separate checkpoint utilities |
 | 일정 / Schedule | 2026-12-03 한국 시간 09:00, 실패 시 10:00 재시도 / KST 09:00, retry 10:00 |
 | 배정 / Allocation | 하나의 검증 묶음, 슬롯 4. 기존 슬롯 1–3 보존 / One reviewed change set; earlier allocations preserved |

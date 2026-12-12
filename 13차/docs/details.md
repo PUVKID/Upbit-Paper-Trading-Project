@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="details.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fdocs%2Fdetails.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="details.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fdocs%2Fdetails.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 13차 상세
@@ -23,8 +22,6 @@
 [첫 화면](../README.md) · [English](../en/docs/details.md)  
 [LEVEL 1](reading-levels.md#reading-level-1) · [LEVEL 2](reading-levels.md#reading-level-2) · [LEVEL 3](reading-levels.md#reading-level-3) · [LEVEL 4](reading-levels.md#reading-level-4) · [LEVEL 5](reading-levels.md#reading-level-5)
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 상태와 시간
 
 | 표시 | 계산·조건 | 제한 |
@@ -44,8 +41,6 @@
 
 서버의 작업 관측 신선도 기준 30초와 화면의 운영 응답 기준 10초는 서로 다른 기준입니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 제어 계약
 
 | 동작 | 적용 범위 | 사용자에게 필요한 구분 |
@@ -61,8 +56,6 @@ PID 보호를 포함한 F1~F8 지정 검토는 수정 후 독립 재검사를 �
 
 일시정지 중에도 시장 가격은 변하며 위험 판단과 가상 청산도 멈춥니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 복구와 검사
 
 | 근거 | 확인된 결과 | 넘지 못한 범위 |
@@ -76,8 +69,6 @@ PID 보호를 포함한 F1~F8 지정 검토는 수정 후 독립 재검사를 �
 기록된 검사 명령은 13차 루트 기준 `python -B -X utf8 -m unittest discover -s tests -p 'test_*.py' -v`와 `node --test web/operations.test.cjs`입니다. 문서 편집 중 재실행한 결과로 표시하지 않습니다. 최종 전달된 결과는 Python 30/30·Node 14/14, 각각 종료 0이며 문서 담당자의 재실행 증거와 구분합니다.
 
 복구 도구는 입력 배열의 형태·자료형·해시, 구간, 설정, seed, 전처리, 코드, Python·XGBoost·GPU 환경을 묶습니다. 완료 모델 UBJ와 전처리, 단계 산출물 해시를 저장하고 완료 기록과 포인터를 원자 갱신합니다. 조건 변경은 별도 결과로 구분하고 손상·불완전 기록은 거부합니다. 완료된 fit만 재사용하며 진행 중 부스팅은 복원하지 않습니다. 현재 게이트웨이는 checkpoint를 `staged`로 표시하고 실제 12차 신규·재사용 횟수는 미확인으로 둡니다.
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 초기 검토 이력과 해결
 
@@ -100,8 +91,6 @@ PID 보호를 포함한 F1~F8 지정 검토는 수정 후 독립 재검사를 �
 
 백엔드 재시작 없이 실제 8765 화면 새로고침으로 갱신 JS 제공을 확인했습니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## GPU 저장·복원 이력
 
 | 단계 | 실제 결과 | 해석 |
@@ -116,11 +105,9 @@ PID 보호를 포함한 F1~F8 지정 검토는 수정 후 독립 재검사를 �
 
 실패 이력은 보존하며 현재 12차 가중치에 새 계약을 소급하지 않습니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 실제 적용과 남은 범위
 
-**기존 주소 8765에 게이트웨이를 실제 적용했으며 교체 대상은 기존 읽기 전용 서버뿐이었습니다.**
+기존 주소 8765에 게이트웨이를 실제 적용했으며 교체 대상은 기존 읽기 전용 서버뿐이었습니다.
 
 기존 소스·입력·STOP·장부·모델은 초기화하지 않았고 연구 작업자는 12차에 그대로 남았습니다.
 
@@ -131,8 +118,6 @@ PID 보호를 포함한 F1~F8 지정 검토는 수정 후 독립 재검사를 �
 이 문서 담당자는 제공된 최종 적용·독립 검증 사실을 반영했으며 해당 시험·전환을 직접 재실행하지 않았습니다. 원격 게시 완료 주장도 아닙니다.
 
 원시 자료·가중치·계좌·로그·개인 경로·실제 PID·비공개 지침은 공개하지 않습니다. 새 논문이나 PDF는 없습니다.
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 수준별 상세 연결
 
@@ -180,7 +165,7 @@ PID 보호를 포함한 F1~F8 지정 검토는 수정 후 독립 재검사를 �
 
 ### LEVEL 5 - Expert
 
-**단위검사·별도 실제 프로세스·합성 GPU 직렬화·배포를 다른 증거로 평가해야 합니다.**
+단위검사·별도 실제 프로세스·합성 GPU 직렬화·배포를 다른 증거로 평가해야 합니다.
 
 완료 fit 재사용을 시장 성능으로 해석하지 않습니다.
 

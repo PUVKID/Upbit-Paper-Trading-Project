@@ -1,9 +1,6 @@
 # 차수별 공개 비교
 
-
 <a name="-모든-차수보관본과-전체-차이"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 모든 차수·보관본과 전체 차이
 
@@ -21,7 +18,6 @@
 | **GPU 처리량** | [44개](../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89) | [자료 범위](../docs/revision-audit/GPU%EC%B2%98%EB%A6%AC%EB%9F%89.md) | [파일·주석·공백·해시](../docs/revision-audit/GPU%EC%B2%98%EB%A6%AC%EB%9F%89.md) |
 
 2차 문서는 학습 조건을 기록하고, GPU 개선은 날짜별 코드 스냅샷으로 보관합니다. 루트 실행 본과 각 스냅샷을 비교합니다.
-
 
 <a name="️-차수별-화면과-검증-이미지"></a>
 

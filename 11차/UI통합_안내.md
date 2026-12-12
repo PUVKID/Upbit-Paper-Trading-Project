@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="UI%ED%86%B5%ED%95%A9_%EC%95%88%EB%82%B4.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=11%EC%B0%A8%2FUI%ED%86%B5%ED%95%A9_%EC%95%88%EB%82%B4.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="UI%ED%86%B5%ED%95%A9_%EC%95%88%EB%82%B4.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=11%EC%B0%A8%2FUI%ED%86%B5%ED%95%A9_%EC%95%88%EB%82%B4.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 11차 대시보드 통합
@@ -18,8 +17,6 @@
 아래 다섯 설명은 같은 통합을 서로 다른 출발점에서 설명합니다. 대시보드 안의 README는 통합 준비 시점의 문서를 원문 보존한 것입니다. 실제 화면 교체 확인과 현재 제약은 이 안내에서 구분합니다.
 
 <a id="reading-level-1"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -39,11 +36,9 @@
 
 <a id="reading-level-2"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 2 - Explorer
 
-**Astryx는 화면 요소의 색·간격·테두리·조작 상태를 일관되게 연결하는 디자인 체계입니다.**
+Astryx는 화면 요소의 색·간격·테두리·조작 상태를 일관되게 연결하는 디자인 체계입니다.
 
 기존 DOM과 데이터 처리를 유지하면서 공식 중립 CSS·생성 토큰·화면 어댑터를 함께 사용합니다.
 
@@ -58,8 +53,6 @@
 [같은 수준 연구 설명](README.md#user-content-reading-level-2) · [같은 수준 프로젝트](../docs/읽기안내/레벨2.md)
 
 <a id="reading-level-3"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -78,8 +71,6 @@
 
 <a id="reading-level-4"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 4 - Advanced
 
 화면 파일 24개와 통합 안내·시작 진입점 3개를 실제 E11에서 보존했습니다. `server.py`의 `ROOT/web`는 현재 대시보드를 가리키며, 기본 포트 8881과 D 원본 relay 호출은 바꾸지 않았습니다.
@@ -96,8 +87,6 @@ D의 기존 root/web는 현재 역할을 임의 확정해 삭제하거나 교체
 [같은 수준 연구 설명](README.md#user-content-reading-level-4) · [같은 수준 프로젝트](../docs/읽기안내/레벨4.md)
 
 <a id="reading-level-5"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 

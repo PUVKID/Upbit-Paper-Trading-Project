@@ -2,15 +2,11 @@
 
 # 화면·이미지 자료 1
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
 <div align="center">
 
 [전체 목차](../IMAGE_MATERIALS.md)
 
 </div>
-
 
 **원문 이미지:** [e183b337de20_learning-verifier-1024.png](../../%EC%9E%90%EB%A3%8C/%ED%99%94%EB%A9%B4%EA%B3%BC%EA%B2%80%EC%A6%9D/e183b337de20_learning-verifier-1024.png)
 
@@ -611,4 +607,3 @@
 **원본 차수·경로:** `evidence/디자인/real3d-stage-features.png`
 
 **크기·SHA256:** 1238×314 · 112,767 B<br>`32dfae4c8c803e72debac179ee78f2450f1f2d7b13b1e69ebfc36f164179d5bf`
-

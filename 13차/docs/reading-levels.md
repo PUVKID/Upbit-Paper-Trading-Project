@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="reading-levels.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fdocs%2Freading-levels.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="reading-levels.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fdocs%2Freading-levels.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 13차 읽기 수준
@@ -29,8 +28,6 @@
 백엔드 재시작 없이 실제 8765 화면 새로고침으로 갱신 JS 제공을 확인했습니다.
 
 <a id="reading-level-1"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -63,8 +60,6 @@
 
 <a id="reading-level-2"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 2 - Explorer
 
 | 흐름 | 입력 → 처리 → 출력 | 경계 |
@@ -93,12 +88,10 @@ Python 최종 30/30·Node 14/14 통과 기록, 별도 더미 프로세스 제어
 
 <a id="reading-level-3"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 3 - Practitioner
 
 | 순서 | 확인할 항목 | 판단 |
-| :---: | :--- | :--- |
+| ---: | :--- | :--- |
 | **1** | 12차 상태 시각과 게이트웨이 활성화 여부 | 8765 주소가 열린 것만으로 13차 전환을 단정하지 않음 |
 | **2** | 수집 초기 목표 / 총량, 학습 상태 | 30,000행 목표와 관측 누적 30,705행 구분 |
 | **3** | 관측이 신선한지, 버튼이 가능한지 | 조회 실패·10초 초과 응답이면 제어 잠금 |
@@ -125,8 +118,6 @@ Python 최종 30/30·Node 14/14 통과 기록, 별도 더미 프로세스 제어
 [같은 수준 첫 화면](../README.md#reading-level-3) · [상세](details.md#reading-level-3) · [비교](comparison.md#reading-level-3) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-3) · [English](../en/docs/reading-levels.md#reading-level-3)
 
 <a id="reading-level-4"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
@@ -159,8 +150,6 @@ Python 최종 30/30·Node 14/14 통과 기록, 별도 더미 프로세스 제어
 [같은 수준 첫 화면](../README.md#reading-level-4) · [상세](details.md#reading-level-4) · [비교](comparison.md#reading-level-4) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-4) · [English](../en/docs/reading-levels.md#reading-level-4)
 
 <a id="reading-level-5"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 

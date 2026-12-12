@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../../en/README.md"><img src="../../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="reading-levels.md">한국어</a> &nbsp; · &nbsp; <a href="../../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fen%2Fdocs%2Freading-levels.md"><strong>Open explorer ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../../en/README.md">Overview</a> &nbsp;·&nbsp; <a href="reading-levels.md">한국어</a> &nbsp;·&nbsp; <a href="../../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fen%2Fdocs%2Freading-levels.md">Open explorer ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # Revision 13 Reading Levels
@@ -31,8 +30,6 @@ A RED → GREEN display check was added for small positive observed rates not ro
 Reloading actual 8765 served the updated JS without a backend restart.
 
 <a id="reading-level-1"></a>
-
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -73,8 +70,6 @@ No raw data, weights, accounts, private paths or actual PIDs are published. Ther
 
 <a id="reading-level-2"></a>
 
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 2 - Explorer
 
 | Flow | Input → processing → output | Boundary |
@@ -113,12 +108,10 @@ Evidence remains limited to the checked scope. Raw data, weights, private paths 
 
 <a id="reading-level-3"></a>
 
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 3 - Practitioner
 
 | Step | Check | Decision |
-| :---: | :--- | :--- |
+| ---: | :--- | :--- |
 | **1** | Revision 12 state time and gateway activation | An open 8765 page alone does not prove revision 13 is active |
 | **2** | Initial goal versus total, and training state | Distinguish 30,000 goal rows from 30,705 observed total |
 | **3** | Freshness and enabled controls | Failed reads or responses older than 10 seconds lock controls |
@@ -155,8 +148,6 @@ Raw data, weights, ledger, tokens, private paths and actual PIDs are not public.
 [Project at this level](../README.md#reading-level-3) · [Details](details.md#reading-level-3) · [Comparison](comparison.md#reading-level-3) · [Revision 12 at this level, Korean](../../../12차/docs/12차_설명.md#reading-level-3) · [한국어](../../docs/reading-levels.md#reading-level-3)
 
 <a id="reading-level-4"></a>
-
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
@@ -203,8 +194,6 @@ Recorded Python 30/30 and Node 14/14 checks and isolated dummy control/pause-per
 [Project at this level](../README.md#reading-level-4) · [Details](details.md#reading-level-4) · [Comparison](comparison.md#reading-level-4) · [Revision 12 at this level, Korean](../../../12차/docs/12차_설명.md#reading-level-4) · [한국어](../../docs/reading-levels.md#reading-level-4)
 
 <a id="reading-level-5"></a>
-
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 

@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="README.md"><img src="assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="%EC%9B%90%EB%B3%B8_README.md">한국어</a> &nbsp; · &nbsp; <a href="en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=%EC%9B%90%EB%B3%B8_README.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="README.md">프로젝트</a> &nbsp;·&nbsp; <a href="%EC%9B%90%EB%B3%B8_README.md">한국어</a> &nbsp;·&nbsp; <a href="en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=%EC%9B%90%EB%B3%B8_README.md">웹에서 보기 ↗</a></p>
+<p><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 모의 투자 스튜디오
@@ -69,8 +68,6 @@ GPU 사용률 100%나 반복 횟수에 비례한 수익 개선을 보장하지 �
 
 운용 검증은 5분마다 SQLite 무결성·기본 봉 최신성·완성 모델의 GPU 학습 근거·현물 잔고·예약 전 체결 여부를 점검합니다. 결과는 `work/service/health_result.json`에 기록합니다. 이 검사는 코드의 독립 검증이나 실제 수익 검증을 대신하지 않습니다.
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 운영
 
 이 폴더에서 `운영.ps1`을 실행합니다. 인자를 생략하면 현재 상태를 조회합니다.
@@ -95,8 +92,6 @@ GPU 사용률 100%나 반복 횟수에 비례한 수익 개선을 보장하지 �
 
 다른 프로젝트와 2026 자체를 정지하거나 삭제하지 않습니다.
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 실제 기록
 
 - `work/data/candles.sqlite3`: 완료된 UTC 캔들, 과거 이력 커서, API 요청 속도 공유 제어.
@@ -113,8 +108,6 @@ GPU 사용률 100%나 반복 횟수에 비례한 수익 개선을 보장하지 �
 이는 실행 기간 제한이 아니며 현재 시장의 장기 이력을 포함하도록 설정한 자원 상한입니다.
 
 향후 이 상한에 도달하면 실제 메모리 사용량을 검토한 뒤 확장해야 합니다.
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 평가 해석
 

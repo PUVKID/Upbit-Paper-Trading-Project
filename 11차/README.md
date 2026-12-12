@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=11%EC%B0%A8%2FREADME.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=11%EC%B0%A8%2FREADME.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # TimesFM 사전학습 모델의 Zero-Shot 비교
@@ -18,13 +17,11 @@
 
 <a id="reading-level-1"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 1 - Beginner
 
 ### LEVEL 1 · 대시보드 통합 안내
 
-**화면이 정돈된 것과 연구 성적이 좋아진 것은 다릅니다. 11차의 조회 화면을 실제 파일로 통합했으며 연구 결과·손실·미채택·STOP은 그대로입니다.**
+화면이 정돈된 것과 연구 성적이 좋아진 것은 다릅니다. 11차의 조회 화면을 실제 파일로 통합했으며 연구 결과·손실·미채택·STOP은 그대로입니다.
 
 화면 문서200과 데이터 조회503을 구분합니다.
 
@@ -240,7 +237,6 @@ suite는 실행 전 예약·기존 예약 거부·실패 재시도 금지·STOP 
 
 **입력·출력과 중단 조건:** 허용 필드만 공개하고 GPU 처리 창·추가 학습 0회·운용 미적용을 구분합니다. 화면 진행률은 적합 횟수가 아닙니다.
 
-
 #### LEVEL 1 · 가중치와 실행 환경의 경계
 
 모델 ID는 `google/timesfm-2.5-200m-pytorch`, 고정 revision은 `1d952420fba87f3c6dee4f240de0f1a0fbc790e3`입니다.
@@ -370,7 +366,6 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 
 [이 차수의 원래 전체 상세](#user-content-reading-level-5) · [같은 수준 프로젝트 안내](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)
 
-
 </details>
 
 <details>
@@ -378,13 +373,11 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 
 <a id="reading-level-2"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 2 - Explorer
 
 ### LEVEL 2 · 대시보드 통합 안내
 
-**기존 DOM·데이터 흐름에 공식 중립 CSS·Rust 생성 토큰·화면 어댑터를 연결했습니다.**
+기존 DOM·데이터 흐름에 공식 중립 CSS·Rust 생성 토큰·화면 어댑터를 연결했습니다.
 
 현재 조회 UI는 E11의8881하나이며 D원본 relay 의존은 남습니다. 새 연구·컨테이너·수집·주문을 시작하지 않습니다.
 
@@ -598,7 +591,6 @@ suite는 실행 전 예약·기존 예약 거부·실패 재시도 금지·STOP 
 
 **입력·출력과 중단 조건:** 허용 필드만 공개하고 GPU 처리 창·추가 학습 0회·운용 미적용을 구분합니다. 화면 진행률은 적합 횟수가 아닙니다.
 
-
 #### LEVEL 2 · 가중치와 실행 환경의 경계
 
 모델 ID는 `google/timesfm-2.5-200m-pytorch`, 고정 revision은 `1d952420fba87f3c6dee4f240de0f1a0fbc790e3`입니다.
@@ -728,7 +720,6 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 
 [이 차수의 원래 전체 상세](#user-content-reading-level-5) · [같은 수준 프로젝트 안내](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)
 
-
 </details>
 
 <details>
@@ -736,13 +727,11 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 
 <a id="reading-level-3"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 3 - Practitioner
 
 ### LEVEL 3 · 대시보드 통합 안내
 
-**현재 실제 파일은 E11/대시보드이며 그곳의 server.py --port 8881과 시작.ps1이 진입점입니다.**
+현재 실제 파일은 E11/대시보드이며 그곳의 server.py --port 8881과 시작.ps1이 진입점입니다.
 
 이미 실행 중인 포트를 중복 기동하지 않습니다. 생성 CSS는 보존하지만 공통 Rust 환경·Drelay·비공개 검사 입력이 없어 공개 다운로드만으로 전체 재현 가능한 묶음은 아닙니다.
 
@@ -956,7 +945,6 @@ suite는 실행 전 예약·기존 예약 거부·실패 재시도 금지·STOP 
 
 **입력·출력과 중단 조건:** 허용 필드만 공개하고 GPU 처리 창·추가 학습 0회·운용 미적용을 구분합니다. 화면 진행률은 적합 횟수가 아닙니다.
 
-
 #### LEVEL 3 · 가중치와 실행 환경의 경계
 
 모델 ID는 `google/timesfm-2.5-200m-pytorch`, 고정 revision은 `1d952420fba87f3c6dee4f240de0f1a0fbc790e3`입니다.
@@ -1086,7 +1074,6 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 
 [이 차수의 원래 전체 상세](#user-content-reading-level-5) · [같은 수준 프로젝트 안내](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)
 
-
 </details>
 
 <details>
@@ -1094,13 +1081,11 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 
 <a id="reading-level-4"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 4 - Advanced
 
 ### LEVEL 4 · 대시보드 통합 안내
 
-**실제 E11의24개 보존 파일과3개 안내·시작 파일을 같은 바이트로 공개 사본에 연결했습니다.**
+실제 E11의24개 보존 파일과3개 안내·시작 파일을 같은 바이트로 공개 사본에 연결했습니다.
 
 서버의 ROOT/web·기본8881·Drelay는 유지하며 연구 소스·STOP·결과를 수정하지 않았습니다. 이전 UI45와 독립 PASS는 재사용하고 공개 문서 영향만 새로 확인합니다.
 
@@ -1312,7 +1297,6 @@ suite는 실행 전 예약·기존 예약 거부·실패 재시도 금지·STOP 
 
 **입력·출력과 중단 조건:** 허용 필드만 공개하고 GPU 처리 창·추가 학습 0회·운용 미적용을 구분합니다. 화면 진행률은 적합 횟수가 아닙니다.
 
-
 #### LEVEL 4 · 가중치와 실행 환경의 경계
 
 모델 ID는 `google/timesfm-2.5-200m-pytorch`, 고정 revision은 `1d952420fba87f3c6dee4f240de0f1a0fbc790e3`입니다.
@@ -1449,13 +1433,11 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 
 <a id="reading-level-5"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 5 - Expert
 
 ### LEVEL 5 · 대시보드 통합 안내
 
-**서버·생성CSS·27파일 해시는 UI 전용 비교와 별도 동결 목록으로 대조합니다.**
+서버·생성CSS·27파일 해시는 UI 전용 비교와 별도 동결 목록으로 대조합니다.
 
 기존 UI45·Rust 생성 근거·E11교체GET을 재사용하며 새 제품 검사는 수행하지 않습니다. 화면200·테마200·어댑터200·상태503과 실제 브라우저 표시 미확인을 구분하고 이번 공개의 별도 의미 검토·원격 확인은 남겨 둡니다.
 
@@ -1464,10 +1446,7 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 기존의 전체 설명·표·코드·함수 참조·파일별 비교는 아래에 그대로 이어집니다. [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 <!-- reading-levels:end -->
 
-
 후속 [Windows 원자 저장 보완](Windows_원자저장_보완.md)은 기존 실험과 별도의 코드·검증 보완이며, 원래 전체 비교 원문과 이 문서의 기존 상세 안내를 보존합니다.
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 목적과 현재 상태
 
@@ -1480,8 +1459,6 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 사전 학습 가중치를 그대로 사용하는 zero-shot 추론으로 추가 학습 적합은 0회이며 신규 후보는 미채택, 가상 투자 미 적용 상태입니다.
 
 방향 일치율은 거래 승률이나 수익률이 아닙니다. 10차의 30회 적합 결과와 이번 11차의 GPU 추론을 구분합니다.
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 비교 계약
 
@@ -1497,8 +1474,6 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 - 라이선스·고정 모델 revision·파일 해시·실제 CUDA 실행을 확인합니다. CPU 전처리·검사는 허용하지만 모델 추론을 CPU 성공으로 대체하지 않습니다. 기존 실행 환경을 덮어쓰지 않습니다.
 - TimesFM3.0 다운로드 가중치의 비상업·비운영 제한 때문에 자동 대체하지 않습니다. 다른 모델·추론 설정으로 바뀌면 동일 실험의 성과로 합치지 않습니다.
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 운영과 후속 연구
 
 **기존 5 코인 현물 모의 매매·시세 수집·가상 원금·기존 모델을 유지합니다.**
@@ -1510,8 +1485,6 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 실험마다 범위·평가 노출·실행 예산을 구분하고 각 검증된 변경 묶음의 로컬 기록·독립 검토·GitHub 원격 확인을 별도 관리합니다. 동일 실험 재실행·강제 거래·미검증 승격은 하지 않습니다.
 
 수익·정확도 100%·낙폭 10% 이내·최강 모델을 보장하지 않습니다.
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 관측 결과의 범위
 
@@ -1536,8 +1509,6 @@ PC 실제 완료 화면에서는 94mesh·비어 있지 않은 캔버스·가로 
 두 시간은 정의가 다르며 GPU 커널의 순수 실행 시간으로 표현하지 않습니다. [공개 집계](실험결과.json)는 10개 manifest의 전체 산출물 inventory·해시·재로드 수치 재계산과 기존 7개 결과 불변 대조를 거쳐 생성됐습니다.
 
 해당 검증 원문은 비공개이며 최종 독립 검증과 원격 반영은 별도 영수증으로 관리합니다.
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 회차별 결과
 
@@ -1584,8 +1555,6 @@ PC 실제 완료 화면에서는 94mesh·비어 있지 않은 캔버스·가로 
 
 직접 검사 506개·총 28.188초의 30초 capture, 정적 검사 159개 PASS·Node 20개 PASS·PC 실제 QA와 최종 독립 영수증·원격 반영을 구분합니다.
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 실행 CLI
 
 PC의 기존 Linux 컨테이너 프로젝트 root에서 검증된 Torch/CUDA Python을 사용합니다.
@@ -1602,8 +1571,6 @@ python -B -X utf8 11차/pretrained_benchmark.py --once --run NEW_APPROVED_RUN --
 ```
 
 suite는 실행 전 예약·기존 예약 거부·실패 재시도 금지·STOP 전용 그룹 중 지를 적용합니다. 자료 부족 보완은 [고정된보완계획](실행보완계획.json)에 기록한 별도 실행이며 원 7회를 다시 돌리거나 원 6시간 예산을 초기화하는 resume가 아닙니다.
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 자료와 공개 범위
 
@@ -1624,16 +1591,12 @@ suite는 실행 전 예약·기존 예약 거부·실패 재시도 금지·STOP 
 
 새 논문·원고가 없어 PDF는 만들지 않습니다. `11차/work`의 가중치·캐시·원시 입력·계좌·운영 로그·환경 진단·검증 원문과 개인정보·인증정보는 공개하지 않습니다. 공개 대상은 코드·계약·검사·설명과 실제 근거를 갖춘 집계입니다.
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 공식 근거
 
 - [Google TimesFM 공식 저장소](https://github.com/google-research/timesfm)
 - [TimesFM2.5 200M 모델 카드와 Apache-2.0 표시](https://huggingface.co/google/timesfm-2.5-200m-pytorch)
 
 <a name="-코드에서-이어지는-실제-연구-흐름"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 코드에서 이어지는 실제 연구 흐름
 
@@ -1680,7 +1643,6 @@ suite는 실행 전 예약·기존 예약 거부·실패 재시도 금지·STOP 
 **담당 동작:** 별도 사전학습 연구 상태를 기존 PC 대시보드에 표시
 
 **입력·출력과 중단 조건:** 허용 필드만 공개하고 GPU 처리 창·추가 학습 0회·운용 미적용을 구분합니다. 화면 진행률은 적합 횟수가 아닙니다.
-
 
 <a name="-가중치와-실행-환경의-경계"></a>
 
@@ -1822,4 +1784,3 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 원래 10차 이후의 기능 차이와 이 문서 보강을 같은 실험 변화로 합치지 않습니다.
 
 </details>
-

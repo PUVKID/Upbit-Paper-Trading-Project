@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=6%EC%B0%A8%2FREADME.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=6%EC%B0%A8%2FREADME.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <div align="center">
@@ -10,7 +9,7 @@
 
 # 6차 연속 데이터 연구
 
-**새 자료 수집·GPU 학습·시간 순 검증을 자동으로 연결하고 기존 모델의 업 비트 현물 모의 매매는 별도로 유지하는 차수입니다.**
+새 자료 수집·GPU 학습·시간 순 검증을 자동으로 연결하고 기존 모델의 업 비트 현물 모의 매매는 별도로 유지하는 차수입니다.
 
 초기 50GB 연구 이후 매번 사용자의 요청을 기다리던 4차 정책을 연속 반복 방식으로 변경합니다.
 
@@ -29,8 +28,6 @@
 
 <a id="reading-level-1"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 1 - Beginner
 
 ### LEVEL 1 · 이 자료가 하는 일과 달라진 점
@@ -39,7 +36,6 @@
 | :---: | :--- |
 | **연속 연구·모의매매 분리** | 새 자료 수집·GPU 학습·시간 순 검증을 자동으로 연결하고 기존 모델의 업비트 현물 모의 매매는 별도로 유지하는 차수입니다. |
 | **요청 대기·연속 반복 변경** | 초기 50GB 연구 이후 매번 사용자의 요청을 기다리던 4차 정책을 연속 반복 방식으로 변경합니다. |
-
 
 ### LEVEL 1 · 실제 동작을 따라 읽기
 
@@ -65,7 +61,6 @@
 | **수집·연구 처리 흐름** | 처리 — 새 자료 수집 → 준비 조건 확인 → GPU 연구 → 시간순 검증 → 다음 목표 |
 | **연구 진단·후보 출력** | 출력 — 연속 연구 상태·확률/신호/거래 진단·검증 후보 |
 
-
 ### LEVEL 1 · 준비하고 확인할 것
 
 | 구분 | 동작·조건과 확인 범위 |
@@ -75,7 +70,6 @@
 | **외부 수집 준비 조건** | 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다. |
 | **역사적 실행 계약** | 연속 연구의 역사적 실행 계약을 설명합니다. |
 | **현재 중지·재개 경계** | 현재 학습 중지 경계는 9차 안내를 함께 확인하며 사용자 명시 재개 없이 새로운 적합을 시작하지 않습니다. |
-
 
 #### LEVEL 1 · 이 차수 원래 안내의 세부 조건
 
@@ -99,7 +93,6 @@
 | **선행 수집·최신성 복구** | 준비된 자료가 선행 한도에 도달하면 과거 수집은 대기하지만, 최근 분봉 누락·최신성 부족은 기존 제한된 일별·월별 klines 복구 계획으로 보완합니다. |
 | **복구·신규 목표 구분** | 이 복구를 별도 새 2GB 달성으로 꾸미지 않습니다. |
 
-
 #### LEVEL 1 · 모델과 모의매매
 
 | 구분 | 동작·조건과 확인 범위 |
@@ -122,7 +115,6 @@
 | **선행 수집·중복 계산** | 3. 학습 중 수집은 다음 자료 최대 2GB를 선행 준비하고 이미 받은 자료를 다시 새 목표로 세지 않습니다. |
 | **평가·모의매매 분리 확인** | 4. 확률 보정·정책 선정·후속 평가와 기존 모의매매를 분리해 확인합니다. |
 
-
 ### LEVEL 1 · 결과와 주의할 범위
 
 | 구분 | 동작·조건과 확인 범위 |
@@ -131,17 +123,13 @@
 | **모의 손익·실거래 구분** | 모의 손익은 실제 주문 성과가 아닙니다. |
 | **자원 개선·수익 구분** | GPU 사용률·처리량 개선도 수익 개선과 별개입니다. |
 
-
 | 상황 | 확인할 내용 |
 | :--- | :--- |
 | **연구가 대기함** | 자료량·최근 분봉 커버리지·최신성·GPU 사전 조건을 확인합니다.<br>대기 상태를 임의 학습 성공으로 바꾸지 않습니다. |
 | **외부 자료 검증 실패** | 공식 아카이브·체크섬·원문 체결 형식·완료봉을 확인합니다.<br>보간이나 기존 봉 덮어쓰기로 우회하지 않습니다. |
 | **차수 폴더만 실행할 수 없음** | 루트 공통 엔진·설정·검사와 차수 연결 파일의 실제 import 경로를 확인합니다. |
 
-
-
 [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
-
 
 </details>
 
@@ -150,13 +138,11 @@
 
 <a id="reading-level-2"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 2 - Explorer
 
 ### LEVEL 2 · 목적과 구성의 연결
 
-**새 자료 수집·GPU 학습·시간 순 검증을 자동으로 연결하고 기존 모델의 업 비트 현물 모의 매매는 별도로 유지하는 차수입니다.**
+새 자료 수집·GPU 학습·시간 순 검증을 자동으로 연결하고 기존 모델의 업 비트 현물 모의 매매는 별도로 유지하는 차수입니다.
 
 초기 50GB 연구 이후 매번 사용자의 요청을 기다리던 4차 정책을 연속 반복 방식으로 변경합니다.
 
@@ -245,7 +231,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 ### LEVEL 2 · 관측과 해석을 구분하기
 
-**자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.**
+자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.
 
 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
 
@@ -261,9 +247,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 **확인할 내용:** 루트 공통 엔진·설정·검사와 차수 연결 파일의 실제 import 경로를 확인합니다.
 
-
 [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
-
 
 </details>
 
@@ -272,13 +256,11 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 <a id="reading-level-3"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 3 - Practitioner
 
 ### LEVEL 3 · 이 차수를 준비하는 범위
 
-**새 자료 수집·GPU 학습·시간 순 검증을 자동으로 연결하고 기존 모델의 업 비트 현물 모의 매매는 별도로 유지하는 차수입니다.**
+새 자료 수집·GPU 학습·시간 순 검증을 자동으로 연결하고 기존 모델의 업 비트 현물 모의 매매는 별도로 유지하는 차수입니다.
 
 초기 50GB 연구 이후 매번 사용자의 요청을 기다리던 4차 정책을 연속 반복 방식으로 변경합니다.
 
@@ -343,7 +325,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 ### LEVEL 3 · 결과와 실패를 확인하기
 
-**자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.**
+자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.
 
 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
 
@@ -359,10 +341,9 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 **확인할 내용:** 루트 공통 엔진·설정·검사와 차수 연결 파일의 실제 import 경로를 확인합니다.
 
-
 ### LEVEL 3 · 실행 전 대조할 차수 조건
 
-**새 자료 수집·GPU 학습·시간 순 검증을 자동으로 연결하고 기존 모델의 업 비트 현물 모의 매매는 별도로 유지하는 차수입니다.**
+새 자료 수집·GPU 학습·시간 순 검증을 자동으로 연결하고 기존 모델의 업 비트 현물 모의 매매는 별도로 유지하는 차수입니다.
 
 초기 50GB 연구 이후 매번 사용자의 요청을 기다리던 4차 정책을 연속 반복 방식으로 변경합니다.
 
@@ -386,7 +367,6 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 
-
 </details>
 
 <details>
@@ -394,13 +374,11 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 <a id="reading-level-4"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 4 - Advanced
 
 ### LEVEL 4 · 설계 의도와 검토 경계
 
-**새 자료 수집·GPU 학습·시간 순 검증을 자동으로 연결하고 기존 모델의 업 비트 현물 모의 매매는 별도로 유지하는 차수입니다.**
+새 자료 수집·GPU 학습·시간 순 검증을 자동으로 연결하고 기존 모델의 업 비트 현물 모의 매매는 별도로 유지하는 차수입니다.
 
 초기 50GB 연구 이후 매번 사용자의 요청을 기다리던 4차 정책을 연속 반복 방식으로 변경합니다.
 
@@ -438,7 +416,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 ### LEVEL 4 · 조건·변경·결과를 함께 검토하기
 
-**requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.**
+requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.
 
 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
 
@@ -498,7 +476,6 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 **확인할 내용:** 루트 공통 엔진·설정·검사와 차수 연결 파일의 실제 import 경로를 확인합니다.
 
-
 ### LEVEL 4 · 재현과 전체 비교
 
 1. research.continuous의 기본값 false와 이 차수의 연속 모드 계약을 읽습니다.
@@ -517,31 +494,24 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 <a id="reading-level-5"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 5 - Expert
 
 기존의 전체 설명·표·코드·함수 참조·파일별 비교는 아래에 그대로 이어집니다. [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 <!-- reading-levels:end -->
 
-
 [프로젝트](../README.md) · [전체 차수](../docs/REVISION_INDEX.md) · [원본 자료](.) · [← 이전: 5차](../docs/versions/5%EC%B0%A8.md) · [다음: 7차 →](../7%EC%B0%A8/README.md)
 
 <a name="-목적과-이-차수의-역할"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 목적과 이 차수의 역할
 
-**새 자료 수집·GPU 학습·시간 순 검증을 자동으로 연결하고 기존 모델의 업 비트 현물 모의 매매는 별도로 유지하는 차수입니다.**
+새 자료 수집·GPU 학습·시간 순 검증을 자동으로 연결하고 기존 모델의 업 비트 현물 모의 매매는 별도로 유지하는 차수입니다.
 
 초기 50GB 연구 이후 매번 사용자의 요청을 기다리던 4차 정책을 연속 반복 방식으로 변경합니다.
 
 <a name="features"></a>
 
 <a name="-핵심-기능과-보존-범위"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 핵심 기능과 보존 범위
 
@@ -575,10 +545,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 연속 학습은 성능·수익 보장이 아닙니다.
 
-
 <a name="-입력처리출력"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 입력·처리·출력
 
@@ -592,8 +559,6 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 <a name="️-화면과-사용-흐름"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 화면과 사용 흐름
 
 1. research.continuous의 기본값 false와 이 차수의 연속 모드 계약을 읽습니다.
@@ -604,8 +569,6 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 <a name="structure"></a>
 
 <a name="-실제-자료-구성"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실제 자료 구성
 
@@ -619,11 +582,9 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 <a name="-설치-환경과-실행사용법"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 설치 환경과 실행·사용법
 
-**requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.**
+requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 확인합니다.
 
 실제 거래 계정·운영 DB·모델·개인 로그는 공개 코드와 별도입니다. 외부 수집에는 네트워크·디스크 여유·체크섬과 최신성 조건이 필요합니다.
 
@@ -675,17 +636,13 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 <a name="-처리-결과와-출력-읽기"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 처리 결과와 출력 읽기
 
-**자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.**
+자료 크기·고유 아카이브 크기·DB 크기를 구분하고 준비/학습/승격 상태를 함께 확인합니다.
 
 모의 손익은 실제 주문 성과가 아닙니다. GPU 사용률·처리량 개선도 수익 개선과 별개입니다.
 
 <a name="️-제약과-문제-해결"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 제약과 문제 해결
 
@@ -701,12 +658,9 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 **확인할 내용:** 루트 공통 엔진·설정·검사와 차수 연결 파일의 실제 import 경로를 확인합니다.
 
-
 <a name="changes"></a>
 
 <a name="-직전-자료와-전체-비교"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 직전 자료와 전체 비교
 
@@ -717,4 +671,3 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 추가·수정·삭제, 주석·공백·개행과 바이너리 크기·해시는 연결된 원래 비교 자료에서 확인합니다.
 
 </details>
-
