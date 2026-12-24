@@ -1,11 +1,16 @@
-<!-- ky-reader:start -->
-<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=10%EC%B0%A8%2FREADME.md">웹에서 보기 ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
-<!-- ky-reader:end -->
-
 <a name="-10차--비용-차감-수익-연구와-거래-장부-진단"></a>
 
 # 10차·비용 차감 수익 연구와 거래 장부 진단
+
+<!-- portfolio-doc-nav:start -->
+
+[프로젝트 개요](../README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&view=doc&file=10%EC%B0%A8%2FREADME.md)
+
+**읽기 수준** · [1 입문](#user-content-reading-level-1) · [2 초급](#user-content-reading-level-2) · [3 중급](#user-content-reading-level-3) · [4 고급](#user-content-reading-level-4) · [5 전문가](#user-content-reading-level-5)
+
+[English overview](../en/README.md)
+
+<!-- portfolio-doc-nav:end -->
 
 <!-- reading-levels:start -->
 [LEVEL 1 - Beginner](#user-content-reading-level-1) · [LEVEL 2 - Explorer](#user-content-reading-level-2) · [LEVEL 3 - Practitioner](#user-content-reading-level-3) · [LEVEL 4 - Advanced](#user-content-reading-level-4) · [LEVEL 5 - Expert](#user-content-reading-level-5)
@@ -17,7 +22,9 @@
 
 <a id="reading-level-1"></a>
 
-## LEVEL 1 - Beginner
+<a id="level-1---beginner"></a>
+
+## 레벨 1 · 입문
 
 ### LEVEL 1 · 처음 읽는 분을 위한 동작과 결과
 
@@ -270,7 +277,9 @@
 
 <a id="reading-level-2"></a>
 
-## LEVEL 2 - Explorer
+<a id="level-2---explorer"></a>
+
+## 레벨 2 · 초급
 
 ### LEVEL 2 · 구성과 조건의 관계
 
@@ -519,7 +528,9 @@
 
 <a id="reading-level-3"></a>
 
-## LEVEL 3 - Practitioner
+<a id="level-3---practitioner"></a>
+
+## 레벨 3 · 중급
 
 ### LEVEL 3 · 사용·실험 조건을 대조하는 순서
 
@@ -770,7 +781,9 @@ Linux와 명시 allow_training, 고유 run 및 runner.lock, 기존 DB/모델·�
 
 <a id="reading-level-4"></a>
 
-## LEVEL 4 - Advanced
+<a id="level-4---advanced"></a>
+
+## 레벨 4 · 고급
 
 ### LEVEL 4 · 설계·평가·실패 경계
 
@@ -1021,7 +1034,9 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 
 <a id="reading-level-5"></a>
 
-## LEVEL 5 - Expert
+<a id="level-5---expert"></a>
+
+## 레벨 5 · 전문가
 
 기존의 전체 설명·표·코드·함수 참조·파일별 비교는 아래에 그대로 이어집니다. [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 <!-- reading-levels:end -->

@@ -1,9 +1,14 @@
-<!-- ky-reader:start -->
-<p><a href="../../en/README.md">Overview</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fen%2FREADME.md">Open explorer ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
-<!-- ky-reader:end -->
-
 # Upbit 5-Coin Project · Revision 13
+
+<!-- portfolio-doc-nav:start -->
+
+[프로젝트 개요](../../README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&view=doc&file=13%EC%B0%A8%2Fen%2FREADME.md)
+
+**읽기 수준** · [1 입문](#user-content-reading-level-1) · [2 초급](#user-content-reading-level-2) · [3 중급](#user-content-reading-level-3) · [4 고급](#user-content-reading-level-4) · [5 전문가](#user-content-reading-level-5)
+
+[Overview](../../en/README.md)
+
+<!-- portfolio-doc-nav:end -->
 
 **Design follow-up:** Shared typography, themes and layout now apply; existing observed-data charts and controls are retained. [Changes and validation limits](docs/design-followup.md).
 

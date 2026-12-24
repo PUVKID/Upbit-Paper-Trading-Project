@@ -2,6 +2,14 @@
 <a name="upbit-paper-trading-project"></a>
 <p><a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project"><img alt="PUVKID" src="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/logo.svg" width="38" /></a></p>
 <h1 id="project-title">Upbit 모의투자</h1>
+
+<!-- portfolio-doc-nav:start -->
+
+[한국어](README.md) · [English](en/README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&view=rounds)
+
+**읽기 수준** · [1 입문](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) · [2 초급](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md) · [3 중급](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md) · [4 고급](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md) · [5 전문가](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
+
+<!-- portfolio-doc-nav:end -->
 <p>가격 예측부터 모의 체결과 결과 조회까지 추적합니다.</p>
 <p><a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project">포트폴리오에서 보기 ↗</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=rounds">전체 차수</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=docs">문서</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="en/README.md">English</a></p>
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/Upbit-Paper-Trading-Project-dark.svg" /><img alt="시장 가격 데이터 → 방향 예측 실행 → 모의 주문·체결 → 검증 지표·결과 확인" src="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/Upbit-Paper-Trading-Project-light.svg" width="540" /></picture></p>

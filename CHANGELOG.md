@@ -1,5 +1,11 @@
 # 변경 기록
 
+<!-- portfolio-doc-nav:start -->
+
+[프로젝트 개요](README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&view=doc&file=CHANGELOG.md)
+
+<!-- portfolio-doc-nav:end -->
+
 ## 2026-11-03 11차 Zero-Shot GPU10회 완료·미채택
 
 - 원 7 +원 계획 잔여 2 +자료 부족 대체 Nov8의 1회로 유효 10회를 완료했습니다. 원 Jan3는 공통 문맥 100개 미만·GPU0 실패로 보존합니다. 추가 학습 0·자동 반복 일시 정지·11차 STOP과 기존 6차 pause/7·8차 STOP·5 코인 모의 매매를 유지합니다.

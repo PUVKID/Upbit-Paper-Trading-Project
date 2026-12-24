@@ -1,13 +1,18 @@
-<!-- ky-reader:start -->
-<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=8%EC%B0%A8%2FREADME.md">웹에서 보기 ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
-<!-- ky-reader:end -->
-
 <div align="center">
 
 <a name="-8차-고정-자료-반복-학습"></a>
 
 # 8차: 고정 자료 반복 학습
+
+<!-- portfolio-doc-nav:start -->
+
+[프로젝트 개요](../README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&view=doc&file=8%EC%B0%A8%2FREADME.md)
+
+**읽기 수준** · [1 입문](#user-content-reading-level-1) · [2 초급](#user-content-reading-level-2) · [3 중급](#user-content-reading-level-3) · [4 고급](#user-content-reading-level-4) · [5 전문가](#user-content-reading-level-5)
+
+[English overview](../en/README.md)
+
+<!-- portfolio-doc-nav:end -->
 
 검증된 7차 완료 checkpoint에서 출발하여 동일한 고정 train/tune 자료로 `fit()`을 10번 호출합니다.
 
@@ -28,7 +33,9 @@
 
 <a id="reading-level-1"></a>
 
-## LEVEL 1 - Beginner
+<a id="level-1---beginner"></a>
+
+## 레벨 1 · 입문
 
 ### LEVEL 1 · 이 자료가 하는 일과 달라진 점
 
@@ -381,7 +388,9 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 <a id="reading-level-2"></a>
 
-## LEVEL 2 - Explorer
+<a id="level-2---explorer"></a>
+
+## 레벨 2 · 초급
 
 ### LEVEL 2 · 목적과 구성의 연결
 
@@ -728,7 +737,9 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 <a id="reading-level-3"></a>
 
-## LEVEL 3 - Practitioner
+<a id="level-3---practitioner"></a>
+
+## 레벨 3 · 중급
 
 ### LEVEL 3 · 이 차수를 준비하는 범위
 
@@ -1073,7 +1084,9 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 <a id="reading-level-4"></a>
 
-## LEVEL 4 - Advanced
+<a id="level-4---advanced"></a>
+
+## 레벨 4 · 고급
 
 ### LEVEL 4 · 설계 의도와 검토 경계
 
@@ -1422,7 +1435,9 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 <a id="reading-level-5"></a>
 
-## LEVEL 5 - Expert
+<a id="level-5---expert"></a>
+
+## 레벨 5 · 전문가
 
 기존의 전체 설명·표·코드·함수 참조·파일별 비교는 아래에 그대로 이어집니다. [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 <!-- reading-levels:end -->
