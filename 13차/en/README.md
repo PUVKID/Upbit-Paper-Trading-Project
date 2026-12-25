@@ -2,9 +2,9 @@
 
 <!-- portfolio-doc-nav:start -->
 
-[프로젝트 개요](../../README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&view=doc&file=13%EC%B0%A8%2Fen%2FREADME.md)
+[Project overview](../../en/README.md) · [한국어 · 13차](../README.md) · [View portfolio ↗](https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project&view=doc&file=13%EC%B0%A8%2Fen%2FREADME.md)
 
-**읽기 수준** · [1 입문](#user-content-reading-level-1) · [2 초급](#user-content-reading-level-2) · [3 중급](#user-content-reading-level-3) · [4 고급](#user-content-reading-level-4) · [5 전문가](#user-content-reading-level-5)
+**Reading levels** · [1 Beginner](#user-content-reading-level-1) · [2 Explorer](#user-content-reading-level-2) · [3 Practitioner](#user-content-reading-level-3) · [4 Advanced](#user-content-reading-level-4) · [5 Expert](#user-content-reading-level-5)
 
 [Overview](../../en/README.md)
 
@@ -14,13 +14,13 @@
 
 **Live environment and published source**
 
-Against the public baseline, revision 12 changes `runtime/service.py` error reporting and training-child exit handling, `runtime/storage.py` permission-error retries, and `tests/test_recovery.py`. Statements below about retained worker identity and SHA digests describe the live research environment during the 8765 dashboard replacement. They do not claim that these published recovery fixes were restarted or deployed into the currently running worker.
+The revision 13 publication includes patches to the revision 12 source: error reporting and training subprocess exit handling in `runtime/service.py`, permission-error retries in `runtime/storage.py`, and the addition of `tests/test_recovery.py`. The research process and its source digests remained unchanged during the observed dashboard replacement. The running worker did not receive these recovery patches.
 
 | Area | Change | Current boundary |
 | :--- | :--- | :--- |
 | **Operations UI** | Progress, timing and controls at the existing `http://127.0.0.1:8765/` address | Applied at existing 8765; actual PC rendering verified |
 | **Research** | Keep revision 12 collection, GPU research and spot-paper decisions | No model, input, evaluation-policy or performance change |
-| **Controls** | Whole-service pause, same-process resume and confirmed stop | All three activities pause; no forced liquidation |
+| **Controls** | Pause, same-process resume and stop tested on a separate counter process | The live check observed status and opened then cancelled the stop dialog. No pause or stop command was sent to the research worker. |
 | **Recovery** | Save a completed GPU fit and restore it in a new process | Isolated utility staged; not wired into running revision 12 |
 | **Review** | Recorded Python 30/30 and Node 14/14 checks passed | F1–F8 independent rechecks PASS; not an overall guarantee |
 

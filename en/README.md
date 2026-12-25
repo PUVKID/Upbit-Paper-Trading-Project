@@ -16,13 +16,13 @@
 <p><strong>Reading level</strong> &nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">1 Beginner</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">2 Explorer</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">3 Practitioner</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">4 Advanced</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">5 Expert</a></p>
 <!-- ky-reader:end -->
 
-> Latest operations layer: [revision 13](../13차/en/README.md). Applied at the existing dashboard address without restarting research. The separately tested checkpoint utility is not wired into revision 12. Earlier notices below are history.
+> [Revision 13 operations dashboard](../13차/en/README.md) was applied at the existing address while the research worker continued running. Pause, resume, stop and checkpoint recovery were tested separately.
 
 | Revision | Source | Details | Full comparison |
 | :---: | :---: | :--- | :--- |
 | **13차 / Revision 13** | [Code](../13차) | [English five levels](../13차/en/docs/reading-levels.md) · [Korean source](../13차/docs/reading-levels.md) | [Full diff index, Korean](../13차/전체비교.md) |
 
-> Latest published research experiment: [revision 12](12차/README.md). New CUDA research and a paper-account dashboard; first candidate rejected. Continuous operation and repaired-strategy profitability remain unverified. Earlier material below is preserved history.
+> [Revision 12](12차/README.md) records the CUDA research. The first candidate was rejected. Continuous operation and the profitability of the repaired strategy remain unverified.
 
 <a name="-upbit-paper-trading-project"></a>
 <a id="upbit-paper-trading-project"></a>

@@ -1,15 +1,17 @@
 <!-- ky-reader:start -->
-<p><a href="../../../en/README.md">Overview</a> &nbsp;·&nbsp; <a href="details.md">한국어</a> &nbsp;·&nbsp; <a href="../../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fen%2Fdocs%2Fdetails.md">Open explorer ↗</a></p>
+<p><a href="../../../en/README.md">Overview</a> &nbsp;·&nbsp; <a href="../../docs/details.md">한국어</a> &nbsp;·&nbsp; <a href="../../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fen%2Fdocs%2Fdetails.md">Open explorer ↗</a></p>
 <p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # Revision 13 Details
 
+[한국어 · 13차](../../docs/details.md)
+
 **Design follow-up:** Shared typography, themes and layout now apply; existing observed-data charts and controls are retained. [Changes and validation limits](design-followup.md).
 
 **Live environment and published source**
 
-Against the public baseline, revision 12 changes `runtime/service.py` error reporting and training-child exit handling, `runtime/storage.py` permission-error retries, and `tests/test_recovery.py`. Statements below about retained worker identity and SHA digests describe the live research environment during the 8765 dashboard replacement. They do not claim that these published recovery fixes were restarted or deployed into the currently running worker.
+The revision 13 publication includes patches to the revision 12 source: error reporting and training subprocess exit handling in `runtime/service.py`, permission-error retries in `runtime/storage.py`, and the addition of `tests/test_recovery.py`. The research process and its source digests remained unchanged during the observed dashboard replacement. The running worker did not receive these recovery patches.
 
 | Component | Actual role | Not its role |
 | :--- | :--- | :--- |
@@ -68,7 +70,7 @@ A user stop is never overridden by auto-resume. Market prices can move while pau
 | :--- | :--- | :--- |
 | **Python suite** | Final 30 / 30, exit 0 | Approval of all subsequent changes or long-running operation |
 | **Node suite** | Final 14 / 14, exit 0 | Real-browser rendering or deployment |
-| **Separate real dummy process** | Counter unchanged while paused, increased after resume, stop exited 0 | Controls exercised against the actual research worker |
+| **Separate counter process** | Counter unchanged while paused; increased after resume; stop exited with code 0 | The live research worker received no pause or stop command. |
 | **Persisted pause** | Controller reconstruction retained paused state | Restoration of a terminated research process |
 | **Separate real GPU probe** | Completed fit saved → requested os._exit(17), actual Windows exit -1073740791 → same-environment new restore-only process: exit 0, 0 new fits, 1 reuse, matching predictions | Market accuracy; this uses synthetic inputs |
 
