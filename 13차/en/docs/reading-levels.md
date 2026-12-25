@@ -33,6 +33,8 @@ Reloading actual 8765 served the updated JS without a backend restart.
 
 ## LEVEL 1 - Beginner
 
+[Previous: revision 12](../../../en/12%EC%B0%A8/docs/details.md#user-content-reading-level-1) · [Same level in Korean](../../../13%EC%B0%A8/docs/reading-levels.md#user-content-reading-level-1)
+
 | Item | What the display tells you | Caution |
 | :--- | :--- | :--- |
 | **Assets and prices** | Existing BTC, SOL, ETH, XRP and DOGE paper-account screen | Not a real-order screen |
@@ -72,6 +74,8 @@ No raw data, weights, accounts, private paths or actual PIDs are published. Ther
 
 ## LEVEL 2 - Explorer
 
+[Previous: revision 12](../../../en/12%EC%B0%A8/docs/details.md#user-content-reading-level-2) · [Same level in Korean](../../../13%EC%B0%A8/docs/reading-levels.md#user-content-reading-level-2)
+
 | Flow | Input → processing → output | Boundary |
 | :--- | :--- | :--- |
 | **Existing research** | Completed candles → GPU candidates and unused test → paper decisions | Keep revision 12 worker, inputs and policy |
@@ -109,6 +113,8 @@ Evidence remains limited to the checked scope. Raw data, weights, private paths 
 <a id="reading-level-3"></a>
 
 ## LEVEL 3 - Practitioner
+
+[Previous: revision 12](../../../en/12%EC%B0%A8/docs/details.md#user-content-reading-level-3) · [Same level in Korean](../../../13%EC%B0%A8/docs/reading-levels.md#user-content-reading-level-3)
 
 | Step | Check | Decision |
 | ---: | :--- | :--- |
@@ -150,6 +156,8 @@ Raw data, weights, ledger, tokens, private paths and actual PIDs are not public.
 <a id="reading-level-4"></a>
 
 ## LEVEL 4 - Advanced
+
+[Previous: revision 12](../../../en/12%EC%B0%A8/docs/details.md#user-content-reading-level-4) · [Same level in Korean](../../../13%EC%B0%A8/docs/reading-levels.md#user-content-reading-level-4)
 
 | Boundary | Design | Failure handling or trade-off |
 | :--- | :--- | :--- |
@@ -196,6 +204,8 @@ Recorded Python 30/30 and Node 14/14 checks and isolated dummy control/pause-per
 <a id="reading-level-5"></a>
 
 ## LEVEL 5 - Expert
+
+[Previous: revision 12](../../../en/12%EC%B0%A8/docs/details.md#user-content-reading-level-5) · [Same level in Korean](../../../13%EC%B0%A8/docs/reading-levels.md#user-content-reading-level-5)
 
 | Evidence class | Protocol or value | Supported conclusion |
 | :--- | :--- | :--- |

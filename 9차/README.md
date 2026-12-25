@@ -37,6 +37,8 @@
 
 ## 레벨 1 · 입문
 
+[English · same level](../en/docs/revisions/revision-9.md#user-content-reading-level-1) · [다음: 10차](../10%EC%B0%A8/README.md#user-content-reading-level-1)
+
 ### LEVEL 1 · 이 자료가 하는 일과 달라진 점
 
 **자동 학습을 중지하고 기존 체크포인트·모의계좌·시세 자료를 보존합니다.**
@@ -143,6 +145,8 @@
 <a id="level-2---explorer"></a>
 
 ## 레벨 2 · 초급
+
+[English · same level](../en/docs/revisions/revision-9.md#user-content-reading-level-2) · [다음: 10차](../10%EC%B0%A8/README.md#user-content-reading-level-2)
 
 ### LEVEL 2 · 목적과 구성의 연결
 
@@ -251,6 +255,8 @@
 
 ## 레벨 3 · 중급
 
+[English · same level](../en/docs/revisions/revision-9.md#user-content-reading-level-3) · [다음: 10차](../10%EC%B0%A8/README.md#user-content-reading-level-3)
+
 ### LEVEL 3 · 이 차수를 준비하는 범위
 
 **자동 학습을 중지하고 기존 체크포인트·모의계좌·시세 자료를 보존합니다.**
@@ -355,6 +361,8 @@
 <a id="level-4---advanced"></a>
 
 ## 레벨 4 · 고급
+
+[English · same level](../en/docs/revisions/revision-9.md#user-content-reading-level-4) · [다음: 10차](../10%EC%B0%A8/README.md#user-content-reading-level-4)
 
 ### LEVEL 4 · 설계 의도와 검토 경계
 
@@ -468,6 +476,8 @@
 <a id="level-5---expert"></a>
 
 ## 레벨 5 · 전문가
+
+[English · same level](../en/docs/revisions/revision-9.md#user-content-reading-level-5) · [다음: 10차](../10%EC%B0%A8/README.md#user-content-reading-level-5)
 
 기존의 전체 설명·표·코드·함수 참조·파일별 비교는 아래에 그대로 이어집니다. [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 <!-- reading-levels:end -->

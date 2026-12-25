@@ -10,6 +10,8 @@
 
 <!-- portfolio-doc-nav:end -->
 
+[English · this revision](../13%EC%B0%A8/en/docs/reading-levels.md) · [레벨 1 입문](../13%EC%B0%A8/docs/reading-levels.md#user-content-reading-level-1) · [레벨 2 초급](../13%EC%B0%A8/docs/reading-levels.md#user-content-reading-level-2) · [레벨 3 중급](../13%EC%B0%A8/docs/reading-levels.md#user-content-reading-level-3) · [레벨 4 고급](../13%EC%B0%A8/docs/reading-levels.md#user-content-reading-level-4) · [레벨 5 전문가](../13%EC%B0%A8/docs/reading-levels.md#user-content-reading-level-5)
+
 **화면 후속 수정:** 공통 글꼴·테마·배치를 적용하고 실측 차트와 기존 제어 동작을 유지합니다. [변경 내용과 검증 범위](docs/design-followup.md).
 
 **실행 환경과 공개 코드의 범위**

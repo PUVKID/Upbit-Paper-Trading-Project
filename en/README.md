@@ -22,7 +22,7 @@
 | :---: | :---: | :--- | :--- |
 | **13차 / Revision 13** | [Code](../13차) | [English five levels](../13차/en/docs/reading-levels.md) · [Korean source](../13차/docs/reading-levels.md) | [Full diff index, Korean](../13차/전체비교.md) |
 
-> Latest experiment: [revision12](12차/README.md). New CUDA research and a paper-account dashboard; first candidate rejected. Continuous operation and repaired-strategy profitability remain unverified. Earlier material below is preserved history.
+> Latest published research experiment: [revision 12](12차/README.md). New CUDA research and a paper-account dashboard; first candidate rejected. Continuous operation and repaired-strategy profitability remain unverified. Earlier material below is preserved history.
 
 <a name="-upbit-paper-trading-project"></a>
 <a id="upbit-paper-trading-project"></a>
@@ -33,6 +33,8 @@ See [Windows atomic-save improvements (Korean source)](../11차/Windows_원자�
 <a id="읽는-수준-선택"></a>
 
 ## Choose a reading level
+
+[Read the published revisions in English](docs/REVISION_INDEX.md)
 
 | Level | What this guide covers |
 | :---: | :--- |

@@ -31,6 +31,8 @@
 
 ## LEVEL 1 - Beginner
 
+[English · same level](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-1)
+
 | 대상 | 화면에서 알 수 있는 것 | 주의 |
 | :---: | :--- | :--- |
 | **자산·시세** | BTC·SOL·ETH·XRP·DOGE의 기존 모의계좌 화면 | 실제 돈의 주문 화면 아님 |
@@ -62,6 +64,8 @@
 
 ## LEVEL 2 - Explorer
 
+[English · same level](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-2)
+
 | 흐름 | 입력 → 처리 → 출력 | 경계 |
 | :---: | :--- | :--- |
 | **기존 연구** | 완료 봉 → GPU 후보·미사용 시험 → 모의판단 | 12차 작업자·입력·정책 유지 |
@@ -89,6 +93,8 @@ Python 최종 30/30·Node 14/14 통과 기록, 별도 더미 프로세스 제어
 <a id="reading-level-3"></a>
 
 ## LEVEL 3 - Practitioner
+
+[English · same level](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-3)
 
 | 순서 | 확인할 항목 | 판단 |
 | ---: | :--- | :--- |
@@ -121,6 +127,8 @@ Python 최종 30/30·Node 14/14 통과 기록, 별도 더미 프로세스 제어
 
 ## LEVEL 4 - Advanced
 
+[English · same level](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-4)
+
 | 경계 | 설계 | 실패 처리·절충 |
 | :---: | :--- | :--- |
 | **원본 자산** | 12차 파일 읽기, 응답 HTML에 operations CSS/JS 추가 | 복제한 UI와 원본의 버전 불일치 회피 |
@@ -152,6 +160,8 @@ Python 최종 30/30·Node 14/14 통과 기록, 별도 더미 프로세스 제어
 <a id="reading-level-5"></a>
 
 ## LEVEL 5 - Expert
+
+[English · same level](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-5)
 
 | 증거 종류 | 프로토콜·값 | 유효한 결론 |
 | :---: | :--- | :--- |

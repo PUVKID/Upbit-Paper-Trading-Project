@@ -12,6 +12,20 @@ The original 14 history entries remain in the [canonical index](../../docs/REVIS
 
 <!-- revision12-pending:start -->
 
+## Revisions 3–11
+
+| Revision | English reading guide | Korean detailed record |
+| ---: | --- | --- |
+| 3 | [External archive intake and readiness](revisions/revision-3.md) | [Korean](../../docs/versions/3%EC%B0%A8.md) |
+| 4 | [Separate research batches and paper operation](revisions/revision-4.md) | [Korean](../../docs/versions/4%EC%B0%A8.md) |
+| 5 | [Month-boundary data recovery](revisions/revision-5.md) | [Korean](../../docs/versions/5%EC%B0%A8.md) |
+| 6 | [Continuous data research](revisions/revision-6.md) | [Korean](../../6%EC%B0%A8/README.md) |
+| 7 | [Fine-tuning a pretrained time-series model](revisions/revision-7.md) | [Korean](../../7%EC%B0%A8/README.md) |
+| 8 | [Repeated fine-tuning on fixed data](revisions/revision-8.md) | [Korean](../../8%EC%B0%A8/README.md) |
+| 9 | [Training stopped and model evidence preserved](revisions/revision-9.md) | [Korean](../../9%EC%B0%A8/README.md) |
+| 10 | [Cost-adjusted research and ledger diagnostics](revisions/revision-10.md) | [Korean](../../10%EC%B0%A8/README.md) |
+| 11 | [Zero-shot TimesFM comparison](revisions/revision-11.md) | [Korean](../../11%EC%B0%A8/README.md) |
+
 ## Revision 12 · GPU research and paper account
 
 The original text below/above remains historical.

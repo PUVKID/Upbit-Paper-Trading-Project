@@ -11,6 +11,8 @@ Research completion, model approval, quote observation and continuous operation 
 
 ## LEVEL 1 - Beginner · Account and status
 
+[Previous: revision 11](../../docs/revisions/revision-11.md#user-content-reading-level-1) · [Next: revision 13](../../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-1) · [Same level in Korean](../../../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-1)
+
 [Same-level guide](../../docs/읽기안내/레벨1.md) · [Same-level comparison](comparison.md#reading-level-1)
 
 | View | Meaning | Caution |
@@ -31,6 +33,8 @@ Stale observations are labelled rather than presented as live operation.
 <a id="reading-level-2"></a>
 
 ## LEVEL 2 - Explorer · Independent flows
+
+[Previous: revision 11](../../docs/revisions/revision-11.md#user-content-reading-level-2) · [Next: revision 13](../../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-2) · [Same level in Korean](../../../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-2)
 
 [Same-level guide](../../docs/읽기안내/레벨2.md) · [Same-level comparison](comparison.md#reading-level-2)
 
@@ -54,6 +58,8 @@ Each study trains new candidates from retained history; a single neural model is
 
 ## LEVEL 3 - Practitioner · Run and stop
 
+[Previous: revision 11](../../docs/revisions/revision-11.md#user-content-reading-level-3) · [Next: revision 13](../../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-3) · [Same level in Korean](../../../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-3)
+
 [Same-level guide](../../docs/읽기안내/레벨3.md) · [Same-level comparison](comparison.md#reading-level-3)
 
 Python3.12 and a compatible CUDA environment are required. Install `12차/requirements.txt` in a dedicated environment. The read-only dashboard runs independently with `python server.py --port 8765` from the revision12 folder.
@@ -76,6 +82,8 @@ Windows-native CUDA execution is distinct from Docker; Docker engine connectivit
 <a id="reading-level-4"></a>
 
 ## LEVEL 4 - Advanced · Model and risk
+
+[Previous: revision 11](../../docs/revisions/revision-11.md#user-content-reading-level-4) · [Next: revision 13](../../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-4) · [Same level in Korean](../../../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-4)
 
 [Same-level guide](../../docs/읽기안내/레벨4.md) · [Same-level comparison](comparison.md#reading-level-4)
 
@@ -112,6 +120,8 @@ Liquidity, gaps and actual fill quality are not verified by this simulation.
 <a id="reading-level-5"></a>
 
 ## LEVEL 5 - Expert · Evidence and limitations
+
+[Previous: revision 11](../../docs/revisions/revision-11.md#user-content-reading-level-5) · [Next: revision 13](../../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-5) · [Same level in Korean](../../../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-5)
 
 [Same-level guide](../../docs/읽기안내/레벨5.md) · [Same-level comparison](comparison.md#reading-level-5)
 

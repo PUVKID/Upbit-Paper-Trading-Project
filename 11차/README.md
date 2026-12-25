@@ -26,6 +26,8 @@
 
 ## 레벨 1 · 입문
 
+[English · same level](../en/docs/revisions/revision-11.md#user-content-reading-level-1) · [다음: 12차](../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-1)
+
 ### LEVEL 1 · 대시보드 통합 안내
 
 화면이 정돈된 것과 연구 성적이 좋아진 것은 다릅니다. 11차의 조회 화면을 실제 파일로 통합했으며 연구 결과·손실·미채택·STOP은 그대로입니다.
@@ -384,6 +386,8 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 
 ## 레벨 2 · 초급
 
+[English · same level](../en/docs/revisions/revision-11.md#user-content-reading-level-2) · [다음: 12차](../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-2)
+
 ### LEVEL 2 · 대시보드 통합 안내
 
 기존 DOM·데이터 흐름에 공식 중립 CSS·Rust 생성 토큰·화면 어댑터를 연결했습니다.
@@ -739,6 +743,8 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 <a id="level-3---practitioner"></a>
 
 ## 레벨 3 · 중급
+
+[English · same level](../en/docs/revisions/revision-11.md#user-content-reading-level-3) · [다음: 12차](../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-3)
 
 ### LEVEL 3 · 대시보드 통합 안내
 
@@ -1096,6 +1102,8 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 
 ## 레벨 4 · 고급
 
+[English · same level](../en/docs/revisions/revision-11.md#user-content-reading-level-4) · [다음: 12차](../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-4)
+
 ### LEVEL 4 · 대시보드 통합 안내
 
 실제 E11의24개 보존 파일과3개 안내·시작 파일을 같은 바이트로 공개 사본에 연결했습니다.
@@ -1449,6 +1457,8 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 <a id="level-5---expert"></a>
 
 ## 레벨 5 · 전문가
+
+[English · same level](../en/docs/revisions/revision-11.md#user-content-reading-level-5) · [다음: 12차](../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-5)
 
 ### LEVEL 5 · 대시보드 통합 안내
 

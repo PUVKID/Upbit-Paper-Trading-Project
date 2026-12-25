@@ -26,6 +26,8 @@
 
 ## 레벨 1 · 입문
 
+[English · same level](../en/docs/revisions/revision-10.md#user-content-reading-level-1) · [다음: 11차](../11%EC%B0%A8/README.md#user-content-reading-level-1)
+
 ### LEVEL 1 · 처음 읽는 분을 위한 동작과 결과
 
 10차는 비용을 뺀 수익을 예측하는 후보를 두 기간에서 시험하고, 기존 가상 계좌의 거래 장부를 별도로 진단한 차수입니다.
@@ -281,6 +283,8 @@
 
 ## 레벨 2 · 초급
 
+[English · same level](../en/docs/revisions/revision-10.md#user-content-reading-level-2) · [다음: 11차](../11%EC%B0%A8/README.md#user-content-reading-level-2)
+
 ### LEVEL 2 · 구성과 조건의 관계
 
 자료 준비 →CUDA 적합 →정책 선택 →후속 평가를 시간 순으로 나눕니다. 90일 학습·2일 튜닝·2일 선택·2일 후속 평가, 5분봉 12개 지평과 두 구간을 사용하며 학습 창은 겹칩니다.
@@ -531,6 +535,8 @@
 <a id="level-3---practitioner"></a>
 
 ## 레벨 3 · 중급
+
+[English · same level](../en/docs/revisions/revision-10.md#user-content-reading-level-3) · [다음: 11차](../11%EC%B0%A8/README.md#user-content-reading-level-3)
 
 ### LEVEL 3 · 사용·실험 조건을 대조하는 순서
 
@@ -785,6 +791,8 @@ Linux와 명시 allow_training, 고유 run 및 runner.lock, 기존 DB/모델·�
 
 ## 레벨 4 · 고급
 
+[English · same level](../en/docs/revisions/revision-10.md#user-content-reading-level-4) · [다음: 11차](../11%EC%B0%A8/README.md#user-content-reading-level-4)
+
 ### LEVEL 4 · 설계·평가·실패 경계
 
 설정 검증·완료 봉/기간 분리·평균/q10/q90 적합·UBJ 재로딩·현금 대비 정책 점수·후속 비용 스트레스·승격 금지의 경계를 검토합니다.
@@ -1037,6 +1045,8 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 <a id="level-5---expert"></a>
 
 ## 레벨 5 · 전문가
+
+[English · same level](../en/docs/revisions/revision-10.md#user-content-reading-level-5) · [다음: 11차](../11%EC%B0%A8/README.md#user-content-reading-level-5)
 
 기존의 전체 설명·표·코드·함수 참조·파일별 비교는 아래에 그대로 이어집니다. [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 <!-- reading-levels:end -->
