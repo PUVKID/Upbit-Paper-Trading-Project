@@ -1,6 +1,6 @@
 <!-- ky-reader:start -->
 <p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="UI%ED%86%B5%ED%95%A9_%EC%95%88%EB%82%B4.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=11%EC%B0%A8%2FUI%ED%86%B5%ED%95%A9_%EC%95%88%EB%82%B4.md">웹에서 보기 ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
+<p><a href="#user-content-reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 11차 대시보드 통합
@@ -16,7 +16,7 @@
 
 아래 다섯 설명은 같은 통합을 서로 다른 출발점에서 설명합니다. 대시보드 안의 README는 통합 준비 시점의 문서를 원문 보존한 것입니다. 실제 화면 교체 확인과 현재 제약은 이 안내에서 구분합니다.
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 - Beginner
 
@@ -34,7 +34,7 @@
 
 [같은 수준 연구 설명](README.md#user-content-reading-level-1) · [같은 수준 프로젝트](../docs/읽기안내/레벨1.md)
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 - Explorer
 
@@ -52,7 +52,7 @@ Astryx는 화면 요소의 색·간격·테두리·조작 상태를 일관되게
 
 [같은 수준 연구 설명](README.md#user-content-reading-level-2) · [같은 수준 프로젝트](../docs/읽기안내/레벨2.md)
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 - Practitioner
 
@@ -69,7 +69,7 @@ Astryx는 화면 요소의 색·간격·테두리·조작 상태를 일관되게
 
 [같은 수준 연구 설명](README.md#user-content-reading-level-3) · [같은 수준 프로젝트](../docs/읽기안내/레벨3.md)
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 - Advanced
 
@@ -86,7 +86,7 @@ D의 기존 root/web는 현재 역할을 임의 확정해 삭제하거나 교체
 
 [같은 수준 연구 설명](README.md#user-content-reading-level-4) · [같은 수준 프로젝트](../docs/읽기안내/레벨4.md)
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 - Expert
 

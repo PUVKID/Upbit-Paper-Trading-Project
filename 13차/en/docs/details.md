@@ -1,6 +1,6 @@
 <!-- ky-reader:start -->
 <p><a href="../../../en/README.md">Overview</a> &nbsp;·&nbsp; <a href="../../docs/details.md">한국어</a> &nbsp;·&nbsp; <a href="../../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fen%2Fdocs%2Fdetails.md">Open explorer ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
+<p><a href="#user-content-reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # Revision 13 Details
@@ -22,7 +22,7 @@ The revision 13 publication includes patches to the revision 12 source: error re
 | `switch_dashboard.py` | Replaced only the verified old read-only 8765 server | Not executed or deployed by this documentation task |
 
 [Overview](../README.md) · [한국어](../../docs/details.md)  
-[LEVEL 1](reading-levels.md#reading-level-1) · [LEVEL 2](reading-levels.md#reading-level-2) · [LEVEL 3](reading-levels.md#reading-level-3) · [LEVEL 4](reading-levels.md#reading-level-4) · [LEVEL 5](reading-levels.md#reading-level-5)
+[LEVEL 1](reading-levels.md#user-content-reading-level-1) · [LEVEL 2](reading-levels.md#user-content-reading-level-2) · [LEVEL 3](reading-levels.md#user-content-reading-level-3) · [LEVEL 4](reading-levels.md#user-content-reading-level-4) · [LEVEL 5](reading-levels.md#user-content-reading-level-5)
 
 ## State and Timing
 
@@ -141,7 +141,7 @@ There is no new paper or PDF.
 
 ## Level-Specific Details
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ### LEVEL 1 - Beginner
 
@@ -149,9 +149,9 @@ Collection counts and remaining time mean different things.
 
 Whole-service pause also pauses account decisions but sells no assets.
 
-[Complete same-level explanation](reading-levels.md#reading-level-1) · [Same-level comparison](comparison.md#reading-level-1)
+[Complete same-level explanation](reading-levels.md#user-content-reading-level-1) · [Same-level comparison](comparison.md#user-content-reading-level-1)
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ### LEVEL 2 - Explorer
 
@@ -159,9 +159,9 @@ The gateway reads revision 12 state and the operations strip displays it.
 
 The recovery utility remains outside that execution path.
 
-[Complete same-level explanation](reading-levels.md#reading-level-2) · [Same-level comparison](comparison.md#reading-level-2)
+[Complete same-level explanation](reading-levels.md#user-content-reading-level-2) · [Same-level comparison](comparison.md#user-content-reading-level-2)
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ### LEVEL 3 - Practitioner
 
@@ -169,9 +169,9 @@ Check observation freshness and the target before acting.
 
 Resume cannot restart a service after stop.
 
-[Complete same-level explanation](reading-levels.md#reading-level-3) · [Same-level comparison](comparison.md#reading-level-3)
+[Complete same-level explanation](reading-levels.md#user-content-reading-level-3) · [Same-level comparison](comparison.md#user-content-reading-level-3)
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ### LEVEL 4 - Advanced
 
@@ -179,9 +179,9 @@ Handle display/command races, changed instances and stale responses separately.
 
 Passing independent rechecks does not establish guarantees outside their scope.
 
-[Complete same-level explanation](reading-levels.md#reading-level-4) · [Same-level comparison](comparison.md#reading-level-4)
+[Complete same-level explanation](reading-levels.md#user-content-reading-level-4) · [Same-level comparison](comparison.md#user-content-reading-level-4)
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ### LEVEL 5 - Expert
 
@@ -189,4 +189,4 @@ Evaluate unit tests, the separate process test, synthetic GPU serialization and 
 
 Fit reuse does not establish market performance.
 
-[Complete same-level explanation](reading-levels.md#reading-level-5) · [Same-level comparison](comparison.md#reading-level-5)
+[Complete same-level explanation](reading-levels.md#user-content-reading-level-5) · [Same-level comparison](comparison.md#user-content-reading-level-5)

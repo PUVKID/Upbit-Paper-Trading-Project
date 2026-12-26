@@ -1,6 +1,6 @@
 <!-- ky-reader:start -->
 <p><a href="../../../en/README.md">Overview</a> &nbsp;·&nbsp; <a href="../../docs/comparison.md">한국어</a> &nbsp;·&nbsp; <a href="../../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fen%2Fdocs%2Fcomparison.md">Open explorer ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
+<p><a href="#user-content-reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # Revision 12 Source and Revision 13 Gateway
@@ -21,7 +21,7 @@ The revision 13 publication includes patches to the revision 12 source: error re
 
 [Overview](../README.md) · [Details](details.md) · [한국어](../../docs/comparison.md)
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 - Beginner
 
@@ -35,9 +35,9 @@ This is not a stronger-model revision. Collection, training and paper decisions 
 
 Restart after exit is unsupported.
 
-[Same-level explanation](reading-levels.md#reading-level-1) · [Revision 12, Korean](../../../12차/docs/12차_설명.md#reading-level-1) · [한국어](../../docs/comparison.md#reading-level-1)
+[Same-level explanation](reading-levels.md#user-content-reading-level-1) · [Revision 12, Korean](../../../12차/docs/12차_설명.md#user-content-reading-level-1) · [한국어](../../docs/comparison.md#user-content-reading-level-1)
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 - Explorer
 
@@ -50,9 +50,9 @@ Restart after exit is unsupported.
 
 The observed total is 30,705 rows, above the initial goal. This means neither a completed 50GB archive nor improved model performance.
 
-[Same-level explanation](reading-levels.md#reading-level-2) · [Revision 12, Korean](../../../12차/docs/12차_설명.md#reading-level-2) · [한국어](../../docs/comparison.md#reading-level-2)
+[Same-level explanation](reading-levels.md#user-content-reading-level-2) · [Revision 12, Korean](../../../12차/docs/12차_설명.md#user-content-reading-level-2) · [한국어](../../docs/comparison.md#user-content-reading-level-2)
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 - Practitioner
 
@@ -67,9 +67,9 @@ The live switch replaced only the read-only 8765 server.
 
 Research process identity, creation time and all revision 12 runtime/server SHA digests remained unchanged, preserving research code, inputs and user stop intent.
 
-[Same-level explanation](reading-levels.md#reading-level-3) · [Revision 12, Korean](../../../12차/docs/12차_설명.md#reading-level-3) · [한국어](../../docs/comparison.md#reading-level-3)
+[Same-level explanation](reading-levels.md#user-content-reading-level-3) · [Revision 12, Korean](../../../12차/docs/12차_설명.md#user-content-reading-level-3) · [한국어](../../docs/comparison.md#user-content-reading-level-3)
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 - Advanced
 
@@ -82,9 +82,9 @@ Research process identity, creation time and all revision 12 runtime/server SHA 
 
 User pause/stop is never automatically cleared; only same-process resume is offered. No in-flight boosting recovery, automatic restart or forced liquidation is added.
 
-[Same-level explanation](reading-levels.md#reading-level-4) · [Revision 12, Korean](../../../12차/docs/12차_설명.md#reading-level-4) · [한국어](../../docs/comparison.md#reading-level-4)
+[Same-level explanation](reading-levels.md#user-content-reading-level-4) · [Revision 12, Korean](../../../12차/docs/12차_설명.md#user-content-reading-level-4) · [한국어](../../docs/comparison.md#user-content-reading-level-4)
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 - Expert
 
@@ -97,7 +97,7 @@ User pause/stop is never automatically cleared; only same-process resume is offe
 
 No new return/accuracy ranking between revisions is made. Existing weights are not retroactively covered by the checkpoint contract.
 
-[Same-level explanation](reading-levels.md#reading-level-5) · [Revision 12, Korean](../../../12차/docs/12차_설명.md#reading-level-5) · [한국어](../../docs/comparison.md#reading-level-5)
+[Same-level explanation](reading-levels.md#user-content-reading-level-5) · [Revision 12, Korean](../../../12차/docs/12차_설명.md#user-content-reading-level-5) · [한국어](../../docs/comparison.md#user-content-reading-level-5)
 
 ## Added, Modified and Removed
 

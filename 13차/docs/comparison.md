@@ -1,6 +1,6 @@
 <!-- ky-reader:start -->
 <p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="comparison.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fdocs%2Fcomparison.md">웹에서 보기 ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
+<p><a href="#user-content-reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 12차 원본과 13차 게이트웨이 비교
@@ -21,7 +21,7 @@
 
 [첫 화면](../README.md) · [상세](details.md) · [English](../en/docs/comparison.md)
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 - Beginner
 
@@ -33,9 +33,9 @@
 
 모델을 더 강하게 만든 차수가 아닙니다. 수집·학습·모의판단 전체가 멈추며 보유 자산을 팔지 않습니다. 종료 뒤 재시작 기능은 없습니다.
 
-[같은 수준 설명](reading-levels.md#reading-level-1) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-1) · [English](../en/docs/comparison.md#reading-level-1)
+[같은 수준 설명](reading-levels.md#user-content-reading-level-1) · [같은 수준 12차](../../12차/docs/12차_설명.md#user-content-reading-level-1) · [English](../en/docs/comparison.md#user-content-reading-level-1)
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 - Explorer
 
@@ -48,9 +48,9 @@
 
 현재 관측 총량은 30,705행으로 초기 목표보다 많습니다. 50GB 완료나 모델 성능 향상을 뜻하지 않습니다.
 
-[같은 수준 설명](reading-levels.md#reading-level-2) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-2) · [English](../en/docs/comparison.md#reading-level-2)
+[같은 수준 설명](reading-levels.md#user-content-reading-level-2) · [같은 수준 12차](../../12차/docs/12차_설명.md#user-content-reading-level-2) · [English](../en/docs/comparison.md#user-content-reading-level-2)
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 - Practitioner
 
@@ -63,9 +63,9 @@
 
 실제 전환은 읽기 전용 8765 서버만 교체했습니다. 연구 프로세스·생성 시각·12차 runtime/server SHA가 그대로이며 연구 코드·입력·정지 의도를 보존했습니다.
 
-[같은 수준 설명](reading-levels.md#reading-level-3) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-3) · [English](../en/docs/comparison.md#reading-level-3)
+[같은 수준 설명](reading-levels.md#user-content-reading-level-3) · [같은 수준 12차](../../12차/docs/12차_설명.md#user-content-reading-level-3) · [English](../en/docs/comparison.md#user-content-reading-level-3)
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 - Advanced
 
@@ -78,9 +78,9 @@
 
 사용자 pause/stop을 자동 해제하지 않고 같은 프로세스 resume만 제공합니다. 중간 부스팅 복원·자동 재시작·강제 청산은 추가하지 않았습니다.
 
-[같은 수준 설명](reading-levels.md#reading-level-4) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-4) · [English](../en/docs/comparison.md#reading-level-4)
+[같은 수준 설명](reading-levels.md#user-content-reading-level-4) · [같은 수준 12차](../../12차/docs/12차_설명.md#user-content-reading-level-4) · [English](../en/docs/comparison.md#user-content-reading-level-4)
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 - Expert
 
@@ -93,7 +93,7 @@
 
 두 차수의 수익률·정확도를 새로 순위 매기지 않습니다. 기존 가중치에 체크포인트 복구 계약을 소급하지 않습니다.
 
-[같은 수준 설명](reading-levels.md#reading-level-5) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-5) · [English](../en/docs/comparison.md#reading-level-5)
+[같은 수준 설명](reading-levels.md#user-content-reading-level-5) · [같은 수준 12차](../../12차/docs/12차_설명.md#user-content-reading-level-5) · [English](../en/docs/comparison.md#user-content-reading-level-5)
 
 ## 추가·수정·삭제
 

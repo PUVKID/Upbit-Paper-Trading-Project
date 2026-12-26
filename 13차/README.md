@@ -44,11 +44,11 @@
 
 | 수준 | 읽을 내용 | 같은 수준 비교 |
 | :--- | :--- | :---: |
-| <a id="reading-level-1"></a>[LEVEL 1 - Beginner](docs/reading-levels.md#reading-level-1) | 화면과 멈춤의 의미 | [비교](docs/comparison.md#reading-level-1) |
-| <a id="reading-level-2"></a>[LEVEL 2 - Explorer](docs/reading-levels.md#reading-level-2) | 자료·화면·제어의 연결 | [비교](docs/comparison.md#reading-level-2) |
-| <a id="reading-level-3"></a>[LEVEL 3 - Practitioner](docs/reading-levels.md#reading-level-3) | 상태 확인과 사용 순서 | [비교](docs/comparison.md#reading-level-3) |
-| <a id="reading-level-4"></a>[LEVEL 4 - Advanced](docs/reading-levels.md#reading-level-4) | 모듈·상태 전이·실패 처리 | [비교](docs/comparison.md#reading-level-4) |
-| <a id="reading-level-5"></a>[LEVEL 5 - Expert](docs/reading-levels.md#reading-level-5) | 검사·복구 조건·증거 한계 | [비교](docs/comparison.md#reading-level-5) |
+| <a id="reading-level-1"></a>[LEVEL 1 - Beginner](docs/reading-levels.md#user-content-reading-level-1) | 화면과 멈춤의 의미 | [비교](docs/comparison.md#user-content-reading-level-1) |
+| <a id="reading-level-2"></a>[LEVEL 2 - Explorer](docs/reading-levels.md#user-content-reading-level-2) | 자료·화면·제어의 연결 | [비교](docs/comparison.md#user-content-reading-level-2) |
+| <a id="reading-level-3"></a>[LEVEL 3 - Practitioner](docs/reading-levels.md#user-content-reading-level-3) | 상태 확인과 사용 순서 | [비교](docs/comparison.md#user-content-reading-level-3) |
+| <a id="reading-level-4"></a>[LEVEL 4 - Advanced](docs/reading-levels.md#user-content-reading-level-4) | 모듈·상태 전이·실패 처리 | [비교](docs/comparison.md#user-content-reading-level-4) |
+| <a id="reading-level-5"></a>[LEVEL 5 - Expert](docs/reading-levels.md#user-content-reading-level-5) | 검사·복구 조건·증거 한계 | [비교](docs/comparison.md#user-content-reading-level-5) |
 
 <details>
 <summary><strong>확인된 수집·시험·남은 범위</strong></summary>

@@ -1,6 +1,6 @@
 <!-- ky-reader:start -->
 <p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="details.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fdocs%2Fdetails.md">웹에서 보기 ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
+<p><a href="#user-content-reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 13차 · 모의 투자 운영 화면과 복구 검사 기록
@@ -24,7 +24,7 @@
 | `switch_dashboard.py` | 확인된 기존 읽기 전용 8765 서버만 교체 완료 | 이번 문서 작업에서 실행·배포하지 않음 |
 
 [첫 화면](../README.md) · [English](../en/docs/details.md)  
-[LEVEL 1](reading-levels.md#reading-level-1) · [LEVEL 2](reading-levels.md#reading-level-2) · [LEVEL 3](reading-levels.md#reading-level-3) · [LEVEL 4](reading-levels.md#reading-level-4) · [LEVEL 5](reading-levels.md#reading-level-5)
+[LEVEL 1](reading-levels.md#user-content-reading-level-1) · [LEVEL 2](reading-levels.md#user-content-reading-level-2) · [LEVEL 3](reading-levels.md#user-content-reading-level-3) · [LEVEL 4](reading-levels.md#user-content-reading-level-4) · [LEVEL 5](reading-levels.md#user-content-reading-level-5)
 
 ## 상태와 시간
 
@@ -125,7 +125,7 @@ PID 보호를 포함한 F1~F8 지정 검토는 수정 후 독립 재검사를 �
 
 ## 수준별 상세 연결
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ### LEVEL 1 - Beginner
 
@@ -133,9 +133,9 @@ PID 보호를 포함한 F1~F8 지정 검토는 수정 후 독립 재검사를 �
 
 전체 일시정지는 계좌 판단까지 멈추지만 자산을 팔지 않습니다.
 
-[완전한 같은 수준 설명](reading-levels.md#reading-level-1) · [같은 수준 비교](comparison.md#reading-level-1)
+[완전한 같은 수준 설명](reading-levels.md#user-content-reading-level-1) · [같은 수준 비교](comparison.md#user-content-reading-level-1)
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ### LEVEL 2 - Explorer
 
@@ -143,9 +143,9 @@ PID 보호를 포함한 F1~F8 지정 검토는 수정 후 독립 재검사를 �
 
 복구 도구는 이 실행 경로와 분리되어 있습니다.
 
-[완전한 같은 수준 설명](reading-levels.md#reading-level-2) · [같은 수준 비교](comparison.md#reading-level-2)
+[완전한 같은 수준 설명](reading-levels.md#user-content-reading-level-2) · [같은 수준 비교](comparison.md#user-content-reading-level-2)
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ### LEVEL 3 - Practitioner
 
@@ -153,9 +153,9 @@ PID 보호를 포함한 F1~F8 지정 검토는 수정 후 독립 재검사를 �
 
 중지 뒤 재시작을 재개 버튼으로 할 수 없습니다.
 
-[완전한 같은 수준 설명](reading-levels.md#reading-level-3) · [같은 수준 비교](comparison.md#reading-level-3)
+[완전한 같은 수준 설명](reading-levels.md#user-content-reading-level-3) · [같은 수준 비교](comparison.md#user-content-reading-level-3)
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ### LEVEL 4 - Advanced
 
@@ -163,9 +163,9 @@ PID 보호를 포함한 F1~F8 지정 검토는 수정 후 독립 재검사를 �
 
 독립 재검사 통과를 검증 범위 밖의 보장으로 확대하지 않습니다.
 
-[완전한 같은 수준 설명](reading-levels.md#reading-level-4) · [같은 수준 비교](comparison.md#reading-level-4)
+[완전한 같은 수준 설명](reading-levels.md#user-content-reading-level-4) · [같은 수준 비교](comparison.md#user-content-reading-level-4)
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ### LEVEL 5 - Expert
 
@@ -173,4 +173,4 @@ PID 보호를 포함한 F1~F8 지정 검토는 수정 후 독립 재검사를 �
 
 완료 fit 재사용을 시장 성능으로 해석하지 않습니다.
 
-[완전한 같은 수준 설명](reading-levels.md#reading-level-5) · [같은 수준 비교](comparison.md#reading-level-5)
+[완전한 같은 수준 설명](reading-levels.md#user-content-reading-level-5) · [같은 수준 비교](comparison.md#user-content-reading-level-5)

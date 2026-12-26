@@ -1,6 +1,6 @@
 <!-- ky-reader:start -->
 <p><a href="../../../en/README.md">Overview</a> &nbsp;·&nbsp; <a href="../../docs/reading-levels.md">한국어</a> &nbsp;·&nbsp; <a href="../../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fen%2Fdocs%2Freading-levels.md">Open explorer ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
+<p><a href="#user-content-reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # Revision 13 Reading Levels
@@ -15,11 +15,11 @@ The revision 13 publication includes patches to the revision 12 source: error re
 
 | Level | Focus |
 | :---: | :--- |
-| **[LEVEL 1 - Beginner](#reading-level-1)** | Understand the screen |
-| **[LEVEL 2 - Explorer](#reading-level-2)** | Follow the flows |
-| **[LEVEL 3 - Practitioner](#reading-level-3)** | Operate and check |
-| **[LEVEL 4 - Advanced](#reading-level-4)** | Inspect the architecture |
-| **[LEVEL 5 - Expert](#reading-level-5)** | Audit evidence |
+| **[LEVEL 1 - Beginner](#user-content-reading-level-1)** | Understand the screen |
+| **[LEVEL 2 - Explorer](#user-content-reading-level-2)** | Follow the flows |
+| **[LEVEL 3 - Practitioner](#user-content-reading-level-3)** | Operate and check |
+| **[LEVEL 4 - Advanced](#user-content-reading-level-4)** | Inspect the architecture |
+| **[LEVEL 5 - Expert](#user-content-reading-level-5)** | Audit evidence |
 
 Each level explains the same operations change from a different starting point.
 
@@ -31,7 +31,7 @@ A RED → GREEN display check was added for small positive observed rates not ro
 
 Reloading actual 8765 served the updated JS without a backend restart.
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 - Beginner
 
@@ -70,9 +70,9 @@ Live activation and PC rendering were verified, without guaranteeing every possi
 
 No raw data, weights, accounts, private paths or actual PIDs are published. There is no new paper or PDF.
 
-[Project at this level](../README.md#reading-level-1) · [Details](details.md#reading-level-1) · [Comparison](comparison.md#reading-level-1) · [Revision 12 at this level, Korean](../../../12차/docs/12차_설명.md#reading-level-1) · [한국어](../../docs/reading-levels.md#reading-level-1)
+[Project at this level](../README.md#user-content-reading-level-1) · [Details](details.md#user-content-reading-level-1) · [Comparison](comparison.md#user-content-reading-level-1) · [Revision 12 at this level, Korean](../../../12차/docs/12차_설명.md#user-content-reading-level-1) · [한국어](../../docs/reading-levels.md#user-content-reading-level-1)
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 - Explorer
 
@@ -110,9 +110,9 @@ Initial F1–F8 findings covering partial resume, stop persistence, leftover loc
 
 Evidence remains limited to the checked scope. Raw data, weights, private paths and actual PIDs are excluded; no paper or PDF is added.
 
-[Project at this level](../README.md#reading-level-2) · [Details](details.md#reading-level-2) · [Comparison](comparison.md#reading-level-2) · [Revision 12 at this level, Korean](../../../12차/docs/12차_설명.md#reading-level-2) · [한국어](../../docs/reading-levels.md#reading-level-2)
+[Project at this level](../README.md#user-content-reading-level-2) · [Details](details.md#user-content-reading-level-2) · [Comparison](comparison.md#user-content-reading-level-2) · [Revision 12 at this level, Korean](../../../12차/docs/12차_설명.md#user-content-reading-level-2) · [한국어](../../docs/reading-levels.md#user-content-reading-level-2)
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 - Practitioner
 
@@ -153,9 +153,9 @@ Initial resume, rollback, stop-persistence, leftover-lock, replacement and check
 
 Raw data, weights, ledger, tokens, private paths and actual PIDs are not public. No new paper, PDF, profit or accuracy guarantee is provided.
 
-[Project at this level](../README.md#reading-level-3) · [Details](details.md#reading-level-3) · [Comparison](comparison.md#reading-level-3) · [Revision 12 at this level, Korean](../../../12차/docs/12차_설명.md#reading-level-3) · [한국어](../../docs/reading-levels.md#reading-level-3)
+[Project at this level](../README.md#user-content-reading-level-3) · [Details](details.md#user-content-reading-level-3) · [Comparison](comparison.md#user-content-reading-level-3) · [Revision 12 at this level, Korean](../../../12차/docs/12차_설명.md#user-content-reading-level-3) · [한국어](../../docs/reading-levels.md#user-content-reading-level-3)
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 - Advanced
 
@@ -201,9 +201,9 @@ The staged utility is not integrated into revision 12, nor retroactively applied
 
 Recorded Python 30/30 and Node 14/14 checks and isolated dummy control/pause-persistence tests do not establish unlimited security approval or market performance. F1–F8 fixes for partial transitions, persistence, leftover locks, replacement identity, stage fingerprints and mutable input passed independent rechecks. Unknown paused time in F3 is retained as `None`. Research model and evaluation policy remain unchanged, with no profit guarantee. No raw data, weights, private paths or actual PIDs are published; no paper or PDF is added.
 
-[Project at this level](../README.md#reading-level-4) · [Details](details.md#reading-level-4) · [Comparison](comparison.md#reading-level-4) · [Revision 12 at this level, Korean](../../../12차/docs/12차_설명.md#reading-level-4) · [한국어](../../docs/reading-levels.md#reading-level-4)
+[Project at this level](../README.md#user-content-reading-level-4) · [Details](details.md#user-content-reading-level-4) · [Comparison](comparison.md#user-content-reading-level-4) · [Revision 12 at this level, Korean](../../../12차/docs/12차_설명.md#user-content-reading-level-4) · [한국어](../../docs/reading-levels.md#user-content-reading-level-4)
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 - Expert
 
@@ -256,4 +256,4 @@ Raw data, weights, accounts, logs, tokens, private paths and actual PIDs are exc
 
 There is no new paper or PDF.
 
-[Project at this level](../README.md#reading-level-5) · [Details](details.md#reading-level-5) · [Comparison](comparison.md#reading-level-5) · [Revision 12 at this level, Korean](../../../12차/docs/12차_설명.md#reading-level-5) · [한국어](../../docs/reading-levels.md#reading-level-5)
+[Project at this level](../README.md#user-content-reading-level-5) · [Details](details.md#user-content-reading-level-5) · [Comparison](comparison.md#user-content-reading-level-5) · [Revision 12 at this level, Korean](../../../12차/docs/12차_설명.md#user-content-reading-level-5) · [한국어](../../docs/reading-levels.md#user-content-reading-level-5)

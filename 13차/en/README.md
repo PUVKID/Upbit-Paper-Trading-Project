@@ -46,11 +46,11 @@ Reloading actual 8765 served the updated JS without a backend restart.
 
 | Level | Focus | Same-level comparison |
 | :---: | :--- | :---: |
-| <a id="reading-level-1"></a>[LEVEL 1 - Beginner](docs/reading-levels.md#reading-level-1) | What the display and pause mean | [Comparison](docs/comparison.md#reading-level-1) |
-| <a id="reading-level-2"></a>[LEVEL 2 - Explorer](docs/reading-levels.md#reading-level-2) | How data, display and controls connect | [Comparison](docs/comparison.md#reading-level-2) |
-| <a id="reading-level-3"></a>[LEVEL 3 - Practitioner](docs/reading-levels.md#reading-level-3) | Checking state and using controls | [Comparison](docs/comparison.md#reading-level-3) |
-| <a id="reading-level-4"></a>[LEVEL 4 - Advanced](docs/reading-levels.md#reading-level-4) | Modules, transitions and failures | [Comparison](docs/comparison.md#reading-level-4) |
-| <a id="reading-level-5"></a>[LEVEL 5 - Expert](docs/reading-levels.md#reading-level-5) | Tests, recovery conditions and evidence limits | [Comparison](docs/comparison.md#reading-level-5) |
+| <a id="reading-level-1"></a>[LEVEL 1 - Beginner](docs/reading-levels.md#user-content-reading-level-1) | What the display and pause mean | [Comparison](docs/comparison.md#user-content-reading-level-1) |
+| <a id="reading-level-2"></a>[LEVEL 2 - Explorer](docs/reading-levels.md#user-content-reading-level-2) | How data, display and controls connect | [Comparison](docs/comparison.md#user-content-reading-level-2) |
+| <a id="reading-level-3"></a>[LEVEL 3 - Practitioner](docs/reading-levels.md#user-content-reading-level-3) | Checking state and using controls | [Comparison](docs/comparison.md#user-content-reading-level-3) |
+| <a id="reading-level-4"></a>[LEVEL 4 - Advanced](docs/reading-levels.md#user-content-reading-level-4) | Modules, transitions and failures | [Comparison](docs/comparison.md#user-content-reading-level-4) |
+| <a id="reading-level-5"></a>[LEVEL 5 - Expert](docs/reading-levels.md#user-content-reading-level-5) | Tests, recovery conditions and evidence limits | [Comparison](docs/comparison.md#user-content-reading-level-5) |
 
 <details>
 <summary><strong>Collection, tests and remaining limits</strong></summary>

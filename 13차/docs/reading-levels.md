@@ -1,6 +1,6 @@
 <!-- ky-reader:start -->
 <p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="reading-levels.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=13%EC%B0%A8%2Fdocs%2Freading-levels.md">웹에서 보기 ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
+<p><a href="#user-content-reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 13차 읽기 수준
@@ -15,11 +15,11 @@
 
 | 수준 | 관점 |
 | :--- | :--- |
-| **[LEVEL 1 - Beginner](#reading-level-1)** | 화면 이해 |
-| **[LEVEL 2 - Explorer](#reading-level-2)** | 흐름 탐색 |
-| **[LEVEL 3 - Practitioner](#reading-level-3)** | 사용과 확인 |
-| **[LEVEL 4 - Advanced](#reading-level-4)** | 구조 검토 |
-| **[LEVEL 5 - Expert](#reading-level-5)** | 증거 평가 |
+| **[LEVEL 1 - Beginner](#user-content-reading-level-1)** | 화면 이해 |
+| **[LEVEL 2 - Explorer](#user-content-reading-level-2)** | 흐름 탐색 |
+| **[LEVEL 3 - Practitioner](#user-content-reading-level-3)** | 사용과 확인 |
+| **[LEVEL 4 - Advanced](#user-content-reading-level-4)** | 구조 검토 |
+| **[LEVEL 5 - Expert](#user-content-reading-level-5)** | 증거 평가 |
 
 같은 운영 변경을 서로 다른 출발점에서 설명합니다.
 
@@ -29,7 +29,7 @@
 
 백엔드 재시작 없이 실제 8765 화면 새로고침으로 갱신 JS 제공을 확인했습니다.
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 - Beginner
 
@@ -60,9 +60,9 @@
 
 원시 자료·가중치·계좌·개인 경로·실제 PID는 공개하지 않습니다. 새 논문·PDF도 없습니다.
 
-[같은 수준 첫 화면](../README.md#reading-level-1) · [상세](details.md#reading-level-1) · [비교](comparison.md#reading-level-1) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-1) · [English](../en/docs/reading-levels.md#reading-level-1)
+[같은 수준 첫 화면](../README.md#user-content-reading-level-1) · [상세](details.md#user-content-reading-level-1) · [비교](comparison.md#user-content-reading-level-1) · [같은 수준 12차](../../12차/docs/12차_설명.md#user-content-reading-level-1) · [English](../en/docs/reading-levels.md#user-content-reading-level-1)
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 - Explorer
 
@@ -90,9 +90,9 @@ Python 최종 30/30·Node 14/14 통과 기록, 별도 더미 프로세스 제어
 
 검증 범위를 한정하며 공개 문서에 원시 자료·가중치·개인 경로·실제 PID는 넣지 않습니다. 논문·PDF 추가도 없습니다.
 
-[같은 수준 첫 화면](../README.md#reading-level-2) · [상세](details.md#reading-level-2) · [비교](comparison.md#reading-level-2) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-2) · [English](../en/docs/reading-levels.md#reading-level-2)
+[같은 수준 첫 화면](../README.md#user-content-reading-level-2) · [상세](details.md#user-content-reading-level-2) · [비교](comparison.md#user-content-reading-level-2) · [같은 수준 12차](../../12차/docs/12차_설명.md#user-content-reading-level-2) · [English](../en/docs/reading-levels.md#user-content-reading-level-2)
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 - Practitioner
 
@@ -123,9 +123,9 @@ Python 최종 30/30·Node 14/14 통과 기록, 별도 더미 프로세스 제어
 
 실서비스 제어 시험과는 구분합니다. 원시 자료·가중치·장부·토큰·개인 경로·실제 PID는 공개하지 않습니다. 새 논문·PDF와 수익·정확도 보장은 없습니다.
 
-[같은 수준 첫 화면](../README.md#reading-level-3) · [상세](details.md#reading-level-3) · [비교](comparison.md#reading-level-3) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-3) · [English](../en/docs/reading-levels.md#reading-level-3)
+[같은 수준 첫 화면](../README.md#user-content-reading-level-3) · [상세](details.md#user-content-reading-level-3) · [비교](comparison.md#user-content-reading-level-3) · [같은 수준 12차](../../12차/docs/12차_설명.md#user-content-reading-level-3) · [English](../en/docs/reading-levels.md#user-content-reading-level-3)
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 - Advanced
 
@@ -157,9 +157,9 @@ Python 최종 30/30·Node 14/14 통과 기록, 별도 더미 프로세스 제어
 
 기록된 Python 30/30·Node 14/14와 별도 더미 제어·정지 보존 시험을 넘어 전체 보안 승인·시장 성능을 주장하지 않습니다. 부분 전이·저장 실패·잔류 잠금·교체 신원·단계 지문·가변 입력에 대한 F1~F8 수정은 독립 재검사를 통과했습니다. F3의 알 수 없는 정지 시간은 `None`으로 보존합니다. 연구 모델과 평가 정책은 그대로이며 수익 보장이 없습니다. 원시 자료·가중치·사적 경로·실제 PID를 공개하지 않고 논문·PDF도 추가하지 않습니다.
 
-[같은 수준 첫 화면](../README.md#reading-level-4) · [상세](details.md#reading-level-4) · [비교](comparison.md#reading-level-4) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-4) · [English](../en/docs/reading-levels.md#reading-level-4)
+[같은 수준 첫 화면](../README.md#user-content-reading-level-4) · [상세](details.md#user-content-reading-level-4) · [비교](comparison.md#user-content-reading-level-4) · [같은 수준 12차](../../12차/docs/12차_설명.md#user-content-reading-level-4) · [English](../en/docs/reading-levels.md#user-content-reading-level-4)
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 - Expert
 
@@ -196,4 +196,4 @@ GPU probe는 저장된 완료 모델을 다시 읽고 같은 입력의 예측을
 
 새 논문·PDF는 없습니다.
 
-[같은 수준 첫 화면](../README.md#reading-level-5) · [상세](details.md#reading-level-5) · [비교](comparison.md#reading-level-5) · [같은 수준 12차](../../12차/docs/12차_설명.md#reading-level-5) · [English](../en/docs/reading-levels.md#reading-level-5)
+[같은 수준 첫 화면](../README.md#user-content-reading-level-5) · [상세](details.md#user-content-reading-level-5) · [비교](comparison.md#user-content-reading-level-5) · [같은 수준 12차](../../12차/docs/12차_설명.md#user-content-reading-level-5) · [English](../en/docs/reading-levels.md#user-content-reading-level-5)

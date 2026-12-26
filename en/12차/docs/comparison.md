@@ -1,6 +1,6 @@
 <!-- ky-reader:start -->
 <p><a href="../../README.md">Overview</a> &nbsp;·&nbsp; <a href="../../../README.md">한국어 홈</a> &nbsp;·&nbsp; <a href="comparison.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=en%2F12%EC%B0%A8%2Fdocs%2Fcomparison.md">Open explorer ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
+<p><a href="#user-content-reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # Revision 11 vs 12
@@ -9,11 +9,11 @@
 
 Accuracy and return figures are not directly comparable rankings. Revision11 is preserved.
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 - Beginner · Purpose
 
-[Same-level guide](../../docs/읽기안내/레벨1.md) · [Same-level details](details.md#reading-level-1)
+[Same-level guide](../../docs/읽기안내/레벨1.md) · [Same-level details](details.md#user-content-reading-level-1)
 
 | Area | Revision11 | Revision12 |
 | :---: | :--- | :--- |
@@ -21,13 +21,13 @@ Accuracy and return figures are not directly comparable rankings. Revision11 is 
 | **UI** | Earlier status viewer | Assets, learning, data and trade views |
 | **Approval** | Previous model not adopted | First new candidate also rejected; held cash |
 
-[Same-level details](details.md#reading-level-1)
+[Same-level details](details.md#user-content-reading-level-1)
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 - Explorer · Data and state
 
-[Same-level guide](../../docs/읽기안내/레벨2.md) · [Same-level details](details.md#reading-level-2)
+[Same-level guide](../../docs/읽기안내/레벨2.md) · [Same-level details](details.md#user-content-reading-level-2)
 
 | Area | Preserved11 | New12 |
 | :---: | :--- | :--- |
@@ -36,13 +36,13 @@ Accuracy and return figures are not directly comparable rankings. Revision11 is 
 | **State** | Historical observations | Request time, service time, research and approval separated |
 | **Operation** | Earlier pause preserved | Continuous-launch and Docker failures disclosed |
 
-[Same-level details](details.md#reading-level-2)
+[Same-level details](details.md#user-content-reading-level-2)
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 - Practitioner · Boundaries
 
-[Same-level guide](../../docs/읽기안내/레벨3.md) · [Same-level details](details.md#reading-level-3)
+[Same-level guide](../../docs/읽기안내/레벨3.md) · [Same-level details](details.md#user-content-reading-level-3)
 
 | Area | Change | Limit |
 | :---: | :--- | :--- |
@@ -51,13 +51,13 @@ Accuracy and return figures are not directly comparable rankings. Revision11 is 
 | **Account** | Restore after lock, persistent decision keys | Verify owner before clearing a stale lock |
 | **HTTP** | Loopback Host/Origin checks | No order or worker-control API |
 
-[Same-level details](details.md#reading-level-3)
+[Same-level details](details.md#user-content-reading-level-3)
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 - Advanced · Validation
 
-[Same-level guide](../../docs/읽기안내/레벨4.md) · [Same-level details](details.md#reading-level-4)
+[Same-level guide](../../docs/읽기안내/레벨4.md) · [Same-level details](details.md#user-content-reading-level-4)
 
 | Area | Revision11 | Repaired12 |
 | :--- | :--- | :--- |
@@ -67,13 +67,13 @@ Accuracy and return figures are not directly comparable rankings. Revision11 is 
 | **Exits/costs** | Earlier evaluation/operation rules | Shared stop/take/horizon/risk decisions; exact double-rate costs |
 | **Approval** | No previous promotion | First candidate rejected; new strategy score unverified |
 
-[Same-level details](details.md#reading-level-4)
+[Same-level details](details.md#user-content-reading-level-4)
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 - Expert · Evidence
 
-[Same-level guide](../../docs/읽기안내/레벨5.md) · [Same-level details](details.md#reading-level-5)
+[Same-level guide](../../docs/읽기안내/레벨5.md) · [Same-level details](details.md#user-content-reading-level-5)
 
 | Evidence | Meaning | Limit |
 | :--- | :--- | :--- |
@@ -83,4 +83,4 @@ Accuracy and return figures are not directly comparable rankings. Revision11 is 
 | **Same-quote replay** | Matching paper/evaluation decision fills | Does not reconstruct ten-second paths from five-minute bars |
 | **Full source comparison** | Comments, whitespace and binary hashes | Separate from execution evidence |
 
-[Full comparison](../../../12차/전체비교.md) · [Same-level details](details.md#reading-level-5)
+[Full comparison](../../../12차/전체비교.md) · [Same-level details](details.md#user-content-reading-level-5)

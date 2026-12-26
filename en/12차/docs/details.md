@@ -1,13 +1,13 @@
 <!-- ky-reader:start -->
 <p><a href="../../README.md">Overview</a> &nbsp;·&nbsp; <a href="../../../README.md">한국어 홈</a> &nbsp;·&nbsp; <a href="details.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=en%2F12%EC%B0%A8%2Fdocs%2Fdetails.md">Open explorer ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
+<p><a href="#user-content-reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # Revision 12 Details
 
 Research completion, model approval, quote observation and continuous operation are different states.
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 - Beginner · Account and status
 
@@ -30,7 +30,7 @@ Stale observations are labelled rather than presented as live operation.
 
 [Same-level comparison](comparison.md#user-content-reading-level-1)
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 - Explorer · Independent flows
 
@@ -54,7 +54,7 @@ Each study trains new candidates from retained history; a single neural model is
 
 [Same-level comparison](comparison.md#user-content-reading-level-2)
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 - Practitioner · Run and stop
 
@@ -79,7 +79,7 @@ Windows-native CUDA execution is distinct from Docker; Docker engine connectivit
 
 [Same-level comparison](comparison.md#user-content-reading-level-3)
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 - Advanced · Model and risk
 
@@ -117,7 +117,7 @@ Liquidity, gaps and actual fill quality are not verified by this simulation.
 
 [Same-level comparison](comparison.md#user-content-reading-level-4)
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 - Expert · Evidence and limitations
 
