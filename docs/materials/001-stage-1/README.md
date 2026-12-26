@@ -27,7 +27,9 @@
 
 <div id="reading-level-1"></div>
 
-## LEVEL 1 - Beginner
+<div id="level-1---beginner"></div>
+
+## 레벨 1 · 입문
 
 ### LEVEL 1 · 이 자료가 하는 일과 달라진 점
 
@@ -98,7 +100,9 @@
 
 <div id="reading-level-2"></div>
 
-## LEVEL 2 - Explorer
+<div id="level-2---explorer"></div>
+
+## 레벨 2 · 초급
 
 ### LEVEL 2 · 목적과 구성의 연결
 
@@ -174,7 +178,9 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 <div id="reading-level-3"></div>
 
-## LEVEL 3 - Practitioner
+<div id="level-3---practitioner"></div>
+
+## 레벨 3 · 중급
 
 ### LEVEL 3 · 이 차수를 준비하는 범위
 
@@ -248,7 +254,9 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 <div id="reading-level-4"></div>
 
-## LEVEL 4 - Advanced
+<div id="level-4---advanced"></div>
+
+## 레벨 4 · 고급
 
 ### LEVEL 4 · 설계 의도와 검토 경계
 
@@ -326,7 +334,9 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 <div id="reading-level-5"></div>
 
-## LEVEL 5 - Expert
+<div id="level-5---expert"></div>
+
+## 레벨 5 · 전문가
 
 기존의 전체 설명·표·코드·함수 참조·파일별 비교는 아래에 그대로 이어집니다. [자료 폴더](.) · [직전 비교·자료 범위](../../versions/stage-1.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 <!-- reading-levels:end -->
