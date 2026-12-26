@@ -16,7 +16,7 @@ This revision tests cost-adjusted return candidates and separately inspects the 
 
 ## LEVEL 2 · Explorer
 
-The mean and two quantile models across five markets and two periods account for 30 model fits.
+The published aggregate records 30 model fits: one mean model and two quantile models for each of five markets in two chronological folds. Each fold has a policy-selection window and a later evaluation window. The folds share part of their training history.
 
 [Same level in Korean](../../../10%EC%B0%A8/README.md#user-content-reading-level-2) · [Previous: revision 9](revision-9.md#user-content-reading-level-2) · [Next: revision 11](revision-11.md#user-content-reading-level-2)
 
@@ -24,7 +24,7 @@ The mean and two quantile models across five markets and two periods account for
 
 ## LEVEL 3 · Practitioner
 
-Compare candidate evaluation and ledger diagnostics as separate records. The candidate placed zero trades in both follow-up periods under the reported cost settings.
+Compare candidate evaluation and ledger diagnostics as separate records. The policy selected for each follow-up period held cash. It made zero simulated trades at both base and double costs.
 
 [Same level in Korean](../../../10%EC%B0%A8/README.md#user-content-reading-level-3) · [Previous: revision 9](revision-9.md#user-content-reading-level-3) · [Next: revision 11](revision-11.md#user-content-reading-level-3)
 

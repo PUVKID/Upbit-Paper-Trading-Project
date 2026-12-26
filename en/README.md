@@ -106,7 +106,7 @@ Models, apps, and experiments were not rerun while organizing this guide.
 
 Completed 30 actual CUDA fits and save/reload verification, but new candidates were not adopted because they fell below trade-count and net-return criteria.
 
-Subsequent evaluation in two folds used the cash policy with 0 trades/0 return; comparison with the existing model is retrospective diagnosis with training exposure.
+Each fold selected a cash policy on its policy-selection window. In the later window of each fold, the policy opened no positions at either base or double costs, so it recorded zero simulated trades and 0% net return. The existing model had training exposure to these periods, so its figures are retrospective diagnostics.
 
 Research uses Upbit completed OHLCV across 9 candle intervals; it does not claim full training on the external 50GB, improved returns, or automatic promotion. [Revision 10 results (Korean source)](../10차/README.md) · [Experiment aggregate (Korean source)](../10차/실험결과.json) · [Change log (Korean source)](../10차/변경기록.md) · [Full comparison (Korean source)](../10차/전체비교.md).
 
@@ -154,7 +154,7 @@ Preparing a research checkpoint is not evidence of trading promotion or improved
 
 ## Revision 6 continuous-data research
 
-After initial 50GB research, automatically connects collection, GPU training, and validation in batches of 2GB of new unique data.
+Revision 6 defines a follow-on workflow that collects new unique data in 2 GB batches, trains on the GPU, and validates chronologically after the initial 50 GB research stage. It requires explicit activation of continuous mode, which is off by default.
 
 Collection remains finitely ahead during training while retaining Upbit spot paper trading with the existing model.
 
@@ -219,7 +219,7 @@ The automatic-retraining conditions below are historical records superseded by t
 
 [Revision 3 execution description (Korean source)](../3차/README.md) · [Per-file changes and full comparison (Korean source)](../3차/변경기록.md) · [Storage and preparation contract (Korean source)](../3차/docs/요구사항_및_데이터계약.md)
 
-Starts GPU training after downloading, SHA256-verifying, and stream-aggregating 50GB of unique external archives; subsequently accumulates completed Upbit candles in requests of 200 and retrains.
+Revision 3 sets a preparation gate for initial GPU training: download 50 GB of unique external archives, verify their SHA-256 hashes, and aggregate the data as a stream. The follow-on workflow accumulates completed Upbit candles in requests of 200 for later training.
 
 Spot paper trading with the existing validated model continues.
 
@@ -313,7 +313,7 @@ This stop is not an OS security feature blocking arbitrary Python programs.
 
 Revision 10 fits mean/q10/q90 return models across 2 time intervals and 5 markets, comparing them with cash, trend, and the existing model.
 
-Preserved aggregates record 30 CUDA fits and model reload verification, but new policies were not adopted because subsequent evaluation yielded 0 trades.
+The published aggregate records 30 CUDA model fits and verified reloads. In follow-up evaluation, the new policies held cash and recorded zero simulated trades. They were not adopted because they did not meet the trade-count and positive net-return criteria.
 
 External 50GB foundational training, an independent final test, and automatic promotion are not results of this run. [Function/settings/period/storage/observation details (Korean source)](../10차/README.md) and [aggregate JSON (Korean source)](../10차/실험결과.json) distinguish policy selection from subsequent evaluation.
 
