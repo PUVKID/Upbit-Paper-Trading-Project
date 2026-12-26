@@ -1458,7 +1458,7 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 
 ## 레벨 5 · 전문가
 
-[English · same level](../en/docs/revisions/revision-11.md#user-content-reading-level-5) · [다음: 12차](../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-5)
+[English · same level](../en/docs/revisions/revision-11.md#user-content-reading-level-5) · [다음: 12차](../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-5) · [이전 · 10차·비용 차감 수익 연구와 거래 장부 진단](../10%EC%B0%A8/README.md#user-content-reading-level-5)
 
 ### LEVEL 5 · 대시보드 통합 안내
 

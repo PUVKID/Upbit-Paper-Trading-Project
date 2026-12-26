@@ -1046,7 +1046,7 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 
 ## 레벨 5 · 전문가
 
-[English · same level](../en/docs/revisions/revision-10.md#user-content-reading-level-5) · [다음: 11차](../11%EC%B0%A8/README.md#user-content-reading-level-5)
+[English · same level](../en/docs/revisions/revision-10.md#user-content-reading-level-5) · [다음: 11차](../11%EC%B0%A8/README.md#user-content-reading-level-5) · [이전 · 학습 중지와 거래 모델 재정비](../9%EC%B0%A8/README.md#user-content-reading-level-5)
 
 기존의 전체 설명·표·코드·함수 참조·파일별 비교는 아래에 그대로 이어집니다. [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 <!-- reading-levels:end -->
