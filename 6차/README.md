@@ -534,7 +534,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 초기 50GB 연구 이후 매번 사용자의 요청을 기다리던 4차 정책을 연속 반복 방식으로 변경합니다.
 
-<a name="features"></a>
+<div id="features"></div>
 
 <a name="-핵심-기능과-보존-범위"></a>
 
@@ -580,7 +580,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 | **처리** | 새 자료 수집 → 준비 조건 확인 → GPU 연구 → 시간순 검증 → 다음 목표 |
 | **출력** | 연속 연구 상태·확률/신호/거래 진단·검증 후보 |
 
-<a name="usage"></a>
+<div id="usage"></div>
 
 <a name="️-화면과-사용-흐름"></a>
 
@@ -591,7 +591,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 3. 학습 중 수집은 다음 자료 최대 2GB를 선행 준비하고 이미 받은 자료를 다시 새 목표로 세지 않습니다.
 4. 확률 보정·정책 선정·후속 평가와 기존 모의매매를 분리해 확인합니다.
 
-<a name="structure"></a>
+<div id="structure"></div>
 
 <a name="-실제-자료-구성"></a>
 
@@ -603,7 +603,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 | **[변경기록.md](%EB%B3%80%EA%B2%BD%EA%B8%B0%EB%A1%9D.md)** | MD 파일 |
 | **[전체비교.md](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md)** | MD 파일 |
 
-<a name="setup"></a>
+<div id="setup"></div>
 
 <a name="-설치-환경과-실행사용법"></a>
 
@@ -657,7 +657,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 새 요청의 중복 생성은 별도 수집 할당 잠금으로 막고, 대용량 원본 검증은 연구 상태 잠금 밖에서 수행합니다. 자료를 검증하는 동안에도 학습 작업자는 준비 상태와 중단을 확인할 수 있습니다.
 
-<a name="results"></a>
+<div id="results"></div>
 
 <a name="-처리-결과와-출력-읽기"></a>
 
@@ -683,7 +683,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 **확인할 내용:** 루트 공통 엔진·설정·검사와 차수 연결 파일의 실제 import 경로를 확인합니다.
 
-<a name="changes"></a>
+<div id="changes"></div>
 
 <a name="-직전-자료와-전체-비교"></a>
 

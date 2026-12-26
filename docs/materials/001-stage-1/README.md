@@ -338,7 +338,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 시세 수집·연구 결과와 호가 기반 모의체결을 연결하는 코드 묶음입니다.
 
-<a name="features"></a>
+<div id="features"></div>
 
 <a name="-핵심-기능과-보존-범위"></a>
 
@@ -370,7 +370,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 | **처리** | 검증·저장 → 특징 준비·연구 → 정책 평가 → 모의체결·화면 |
 | **출력** | 자료 준비 상태·연구 지표·모의계좌 장부·대시보드 |
 
-<a name="usage"></a>
+<div id="usage"></div>
 
 <a name="️-화면과-사용-흐름"></a>
 
@@ -383,7 +383,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 3. 해당 요청의 수집·연구 조건이 충족될 때만 지정된 한 회차를 수행합니다.
 4. 대시보드와 저장 지표에서 완료·대기·오류를 구분하고 기존 장부·모델을 보존합니다.
 
-<a name="structure"></a>
+<div id="structure"></div>
 
 <a name="-실제-자료-구성"></a>
 
@@ -401,7 +401,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 | :---: | :--- |
 | **[engine.py](../../../engine.py)** | 공개 시세만 사용하는 GPU 학습 및 현물 모의투자 엔진. |
 
-<a name="setup"></a>
+<div id="setup"></div>
 
 <a name="-설치-환경과-실행사용법"></a>
 
@@ -425,7 +425,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 각 옵션의 기본 값·필수값·부작용은 해당 main과 인자 정의를 함께 확인합니다.
 
-<a name="results"></a>
+<div id="results"></div>
 
 <a name="-처리-결과와-출력-읽기"></a>
 
@@ -451,7 +451,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 **확인할 내용:** 루트 공통 엔진·설정·검사와 차수 연결 파일의 실제 import 경로를 확인합니다.
 
-<a name="changes"></a>
+<div id="changes"></div>
 
 <a name="-직전-자료와-전체-비교"></a>
 

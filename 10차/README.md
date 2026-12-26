@@ -1055,8 +1055,8 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 
 **빠른 목차:** [기능](#features) · [구조](#structure) · [준비](#setup) · [사용](#usage) · [관측 결과](#results) · [변경](#changes)
 
-<a name="features"></a>
-<a name="structure"></a>
+<div id="features"></div>
+<div id="structure"></div>
 
 <a name="-수익률-연구의-모듈과-처리-순서"></a>
 
@@ -1098,7 +1098,7 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 
 **맡은 처리와 경계:** 요청·진행·모델·구간 결과·최종 해시 목록을 저장합니다. 결과와 별개로 자동 승격을 수행하지 않습니다.
 
-<a name="setup"></a>
+<div id="setup"></div>
 
 ### 설정값과 입력 자료
 
@@ -1154,7 +1154,7 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 
 정책 점수가 현금과 같아도 현금을 유지합니다.
 
-<a name="usage"></a>
+<div id="usage"></div>
 
 ### 실행 조건·저장·중단
 
@@ -1182,7 +1182,7 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 
 적합 수가 동결 계획의 `folds × 15`와 다르면 완료로 저장하지 않습니다.
 
-<a name="results"></a>
+<div id="results"></div>
 
 <a name="-보존된-실험-집계와-미채택-결과"></a>
 
@@ -1284,7 +1284,7 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 
 </details>
 
-<a name="changes"></a>
+<div id="changes"></div>
 
 <a name="-9차-이후의-변경과-원문-자료"></a>
 

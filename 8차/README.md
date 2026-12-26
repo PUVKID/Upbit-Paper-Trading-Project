@@ -1462,7 +1462,7 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 각 호출은 full fine-tuning 50 step이며 context 192, batch 8, learning rate 0.000001입니다. 500-step 단일 fit, 10 epoch, 독립 평가 10회가 아닙니다.
 
-<a name="features"></a>
+<div id="features"></div>
 
 <a name="-핵심-기능과-보존-범위"></a>
 
@@ -1504,7 +1504,7 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 | **처리** | 50 스텝 full fine-tuning fit 10회 → 저 장/재로드·가중치 계보 확인 |
 | **출력** | 10개 완료 checkpoint와 학습/튜닝 손실, 미평가 상태 |
 
-<a name="usage"></a>
+<div id="usage"></div>
 
 <a name="️-화면과-사용-흐름"></a>
 
@@ -1515,7 +1515,7 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 3. 학습 손실과 고정 튜닝 손실을 나눠 확인합니다.
 4. candidate_ready/promote =false와 독립 평가 미실시를 확인하고 현재 학습 중지는 9차에서 읽습니다.
 
-<a name="structure"></a>
+<div id="structure"></div>
 
 <a name="-실제-자료-구성"></a>
 
@@ -1538,7 +1538,7 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 | :--- | :--- |
 | **[train_only_repeats.py](train_only_repeats.py)** | 고정 train/tune으로 50-step fit을 10회 이어 가는 미검증 연구 실행기입니다. |
 
-<a name="setup"></a>
+<div id="setup"></div>
 
 <a name="-설치-환경과-실행사용법"></a>
 
@@ -1827,7 +1827,7 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 </details>
 
-<a name="results"></a>
+<div id="results"></div>
 
 <a name="-처리-결과와-출력-읽기"></a>
 
@@ -1853,7 +1853,7 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 **확인할 내용:** 루트 공통 엔진·설정·검사와 차수 연결 파일의 실제 import 경로를 확인합니다.
 
-<a name="changes"></a>
+<div id="changes"></div>
 
 <a name="-직전-자료와-전체-비교"></a>
 
