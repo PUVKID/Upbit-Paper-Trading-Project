@@ -506,7 +506,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 **거부 조건:** [`config["trainer"]["interval_seconds"] != 0`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L169)
 
-**오류 메시지:** 성공한 학습 회차의 고정 대기는 0초 여야합니다.
+**오류 메시지:** 성공한 학습 회차의 고정 대기는 0초여야 합니다.
 
 **거부 조건:** [`not STOP.is_set()`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L128)
 
@@ -1028,7 +1028,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 **거부 조건:** [`config["trainer"]["interval_seconds"] != 0`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L169)
 
-**오류 메시지:** 성공한 학습 회차의 고정 대기는 0초 여야합니다.
+**오류 메시지:** 성공한 학습 회차의 고정 대기는 0초여야 합니다.
 
 **거부 조건:** [`not STOP.is_set()`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L128)
 
@@ -1512,7 +1512,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 **거부 조건:** [`config["trainer"]["interval_seconds"] != 0`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L169)
 
-**오류 메시지:** 성공한 학습 회차의 고정 대기는 0초 여야합니다.
+**오류 메시지:** 성공한 학습 회차의 고정 대기는 0초여야 합니다.
 
 **거부 조건:** [`not STOP.is_set()`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L128)
 
@@ -2063,7 +2063,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 **거부 조건:** [`config["trainer"]["interval_seconds"] != 0`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L169)
 
-**오류 메시지:** 성공한 학습 회차의 고정 대기는 0초 여야합니다.
+**오류 메시지:** 성공한 학습 회차의 고정 대기는 0초여야 합니다.
 
 **거부 조건:** [`not STOP.is_set()`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L128)
 
@@ -2671,7 +2671,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 **거부 조건:** [`config["trainer"]["interval_seconds"] != 0`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L169)
 
-**오류 메시지:** 성공한 학습 회차의 고정 대기는 0초 여야합니다.
+**오류 메시지:** 성공한 학습 회차의 고정 대기는 0초여야 합니다.
 
 **거부 조건:** [`not STOP.is_set()`](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/supervisor.py#L128)
 

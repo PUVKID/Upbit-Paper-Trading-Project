@@ -215,7 +215,7 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 **거부 조건:** [`not isinstance(value, dt.datetime) or value.utcoffset() != dt.timedelta(0)`](shadow_research.py#L56)
 
-**오류 메시지:** 시각은 시간대가 명시된 UTC 여야합니다
+**오류 메시지:** 시각은 시간대가 명시된 UTC여야 합니다
 
 **거부 조건:** [`not isinstance(value, dict) or set(value)-set(DEFAULTS)`](shadow_research.py#L66)
 
@@ -658,7 +658,7 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 **거부 조건:** [`not isinstance(value, dt.datetime) or value.utcoffset() != dt.timedelta(0)`](shadow_research.py#L56)
 
-**오류 메시지:** 시각은 시간대가 명시된 UTC 여야합니다
+**오류 메시지:** 시각은 시간대가 명시된 UTC여야 합니다
 
 **거부 조건:** [`not isinstance(value, dict) or set(value)-set(DEFAULTS)`](shadow_research.py#L66)
 
@@ -1061,7 +1061,7 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 **거부 조건:** [`not isinstance(value, dt.datetime) or value.utcoffset() != dt.timedelta(0)`](shadow_research.py#L56)
 
-**오류 메시지:** 시각은 시간대가 명시된 UTC 여야합니다
+**오류 메시지:** 시각은 시간대가 명시된 UTC여야 합니다
 
 **거부 조건:** [`not isinstance(value, dict) or set(value)-set(DEFAULTS)`](shadow_research.py#L66)
 
@@ -1529,7 +1529,7 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 **거부 조건:** [`not isinstance(value, dt.datetime) or value.utcoffset() != dt.timedelta(0)`](shadow_research.py#L56)
 
-**오류 메시지:** 시각은 시간대가 명시된 UTC 여야합니다
+**오류 메시지:** 시각은 시간대가 명시된 UTC여야 합니다
 
 **거부 조건:** [`not isinstance(value, dict) or set(value)-set(DEFAULTS)`](shadow_research.py#L66)
 
@@ -2038,7 +2038,7 @@ API는 같은 회차의 작은 완료 JSON 결합을 확인하며 전체 모델�
 
 **거부 조건:** [`not isinstance(value, dt.datetime) or value.utcoffset() != dt.timedelta(0)`](shadow_research.py#L56)
 
-**오류 메시지:** 시각은 시간대가 명시된 UTC 여야합니다
+**오류 메시지:** 시각은 시간대가 명시된 UTC여야 합니다
 
 **거부 조건:** [`not isinstance(value, dict) or set(value)-set(DEFAULTS)`](shadow_research.py#L66)
 

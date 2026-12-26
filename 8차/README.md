@@ -294,7 +294,7 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 **거부 조건:** [`not isinstance(run, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', run)`](train_only_repeats.py#L339)
 
-**오류 메시지:** batch는 영문·숫자·밑줄·하이픈 1~80 자여야합니다
+**오류 메시지:** batch는 영문·숫자·밑줄·하이픈 1~80자여야 합니다
 
 **거부 조건:** [`type(value['step']) is not int or not self.value['step'] &lt;= value['step'] &lt;= 50                 or (value['loss'] is not None and not math.isfinite(float(value['loss'])))`](train_only_repeats.py#L90)
 
@@ -650,7 +650,7 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 **거부 조건:** [`not isinstance(run, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', run)`](train_only_repeats.py#L339)
 
-**오류 메시지:** batch는 영문·숫자·밑줄·하이픈 1~80 자여야합니다
+**오류 메시지:** batch는 영문·숫자·밑줄·하이픈 1~80자여야 합니다
 
 **거부 조건:** [`type(value['step']) is not int or not self.value['step'] &lt;= value['step'] &lt;= 50                 or (value['loss'] is not None and not math.isfinite(float(value['loss'])))`](train_only_repeats.py#L90)
 
@@ -968,7 +968,7 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 **거부 조건:** [`not isinstance(run, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', run)`](train_only_repeats.py#L339)
 
-**오류 메시지:** batch는 영문·숫자·밑줄·하이픈 1~80 자여야합니다
+**오류 메시지:** batch는 영문·숫자·밑줄·하이픈 1~80자여야 합니다
 
 **거부 조건:** [`type(value['step']) is not int or not self.value['step'] &lt;= value['step'] &lt;= 50                 or (value['loss'] is not None and not math.isfinite(float(value['loss'])))`](train_only_repeats.py#L90)
 
@@ -1347,7 +1347,7 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 **거부 조건:** [`not isinstance(run, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', run)`](train_only_repeats.py#L339)
 
-**오류 메시지:** batch는 영문·숫자·밑줄·하이픈 1~80 자여야합니다
+**오류 메시지:** batch는 영문·숫자·밑줄·하이픈 1~80자여야 합니다
 
 **거부 조건:** [`type(value['step']) is not int or not self.value['step'] &lt;= value['step'] &lt;= 50                 or (value['loss'] is not None and not math.isfinite(float(value['loss'])))`](train_only_repeats.py#L90)
 
@@ -1763,7 +1763,7 @@ API focused 45개·순수 상태 회귀 12개·브라우저 통제 검사 36 항
 
 **거부 조건:** [`not isinstance(run, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', run)`](train_only_repeats.py#L339)
 
-**오류 메시지:** batch는 영문·숫자·밑줄·하이픈 1~80 자여야합니다
+**오류 메시지:** batch는 영문·숫자·밑줄·하이픈 1~80자여야 합니다
 
 **거부 조건:** [`type(value['step']) is not int or not self.value['step'] &lt;= value['step'] &lt;= 50                 or (value['loss'] is not None and not math.isfinite(float(value['loss'])))`](train_only_repeats.py#L90)
 
