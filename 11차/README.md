@@ -13,7 +13,7 @@
 화면 통합은 [11차 대시보드 안내](UI통합_안내.md)와 [UI 전용 비교](UI_전체비교.md)에서 구분해 읽을 수 있습니다. 이 연구의 기존 결과·조건·원래 전체 비교는 그대로 보존합니다.
 
 <!-- reading-levels:start -->
-[LEVEL 1 - Beginner](#user-content-reading-level-1) · [LEVEL 2 - Explorer](#user-content-reading-level-2) · [LEVEL 3 - Practitioner](#user-content-reading-level-3) · [LEVEL 4 - Advanced](#user-content-reading-level-4) · [LEVEL 5 - Expert](#user-content-reading-level-5)
+[레벨 1 · 입문](#user-content-reading-level-1) · [레벨 2 · 초급](#user-content-reading-level-2) · [레벨 3 · 중급](#user-content-reading-level-3) · [레벨 4 · 고급](#user-content-reading-level-4) · [레벨 5 · 전문가](#user-content-reading-level-5)
 
 프로젝트 전체의 설명은 [LEVEL 1 - Beginner](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)부터 [LEVEL 5 - Expert](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)까지 같은 범위로 연결됩니다.
 
