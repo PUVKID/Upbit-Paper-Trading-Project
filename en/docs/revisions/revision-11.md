@@ -32,7 +32,15 @@ Use the number of subsequent observations for direction measurements. The report
 
 ## LEVEL 4 · Advanced
 
-All ten runs had higher price error than the last-close baseline. Under the reported base-cost case, all three runs that traded lost money.
+All ten runs had higher price error than the last-close baseline. Under base costs, the three historical windows that traded all recorded net losses. The table shows the same windows under both cost assumptions.
+
+| Window anchor | Base-cost net return (trades) | Double-cost net return (trades) |
+| --- | ---: | ---: |
+| 2024-12-20 | −3.940096% (63) | −3.202752% (45) |
+| 2024-11-08 (replacement window) | −0.391070% (18) | −0.569593% (5) |
+| 2025-01-17 | −0.114668% (1) | 0% (0) |
+
+Each row is the result for a separate simulated account window.
 
 [Same level in Korean](../../../11%EC%B0%A8/README.md#user-content-reading-level-4) · [Previous: revision 10](revision-10.md#user-content-reading-level-4) · [Next: revision 12](../../12%EC%B0%A8/docs/details.md#user-content-reading-level-4)
 

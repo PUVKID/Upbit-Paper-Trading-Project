@@ -32,7 +32,7 @@ Read the operational stop state separately from the prior checkpoint and evaluat
 
 ## LEVEL 4 · Advanced
 
-The earlier fixed-data runs lowered training loss while increasing tuning loss. The prior 20-window test also had higher error than the last-close baseline.
+The earlier fixed-data runs lowered training loss while increasing tuning loss. In the separate, earlier 20-window evaluation, relative MAE was about 0.210743% for the model and 0.204550% for the last-close baseline. Direction agreement of 20% was a prediction metric on those windows.
 
 [Same level in Korean](../../../9%EC%B0%A8/README.md#user-content-reading-level-4) · [Previous: revision 8](revision-8.md#user-content-reading-level-4) · [Next: revision 10](revision-10.md#user-content-reading-level-4)
 

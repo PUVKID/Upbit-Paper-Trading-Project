@@ -32,7 +32,14 @@ Compare candidate evaluation and ledger diagnostics as separate records. The can
 
 ## LEVEL 4 · Advanced
 
-Remaining in cash produced zero return and zero drawdown. Zero drawdown with no trades did not qualify the candidate for promotion.
+The candidate policies stayed in cash with 0 trades, 0% net return and 0% observed drawdown in both follow-up periods under both cost settings. They fell short of the trade-count and positive-return promotion criteria.
+
+| Historical trend baseline | Base cost net return | Double-cost net return |
+| --- | ---: | ---: |
+| First follow-up period | −3.75632% | −3.81247% |
+| Second follow-up period | −3.38267% | −3.98338% |
+
+The previously fitted classifier had training exposure to those evaluation periods. Its retrospective returns cannot establish independent out-of-sample performance.
 
 [Same level in Korean](../../../10%EC%B0%A8/README.md#user-content-reading-level-4) · [Previous: revision 9](revision-9.md#user-content-reading-level-4) · [Next: revision 11](revision-11.md#user-content-reading-level-4)
 

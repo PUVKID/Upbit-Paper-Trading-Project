@@ -128,7 +128,8 @@ Liquidity, gaps and actual fill quality are not verified by this simulation.
 | Evidence | Observed | Boundary |
 | :--- | :--- | :--- |
 | **GPU run** | `20261202T110749Z-455afd53`, cuda:0, four candidates,14,333training rows | Before independent-review repairs |
-| **Retrospective evaluation** | 7,149 overlapping samples, 21 closes, +0.227861% return, 0.434988% drawdown | Not win rate, live profit or repaired-strategy validation |
+| **Retrospective evaluation before repairs** | 7,149 overlapping samples, 21 closes, +0.227861% return, 0.434988% drawdown | Simulated return and drawdown for this evaluation window |
+| **Retrospective direction accuracy** | 49.895090% on the 7,149 overlapping samples | Prediction direction on that sample, distinct from trade win rate |
 | **Old stress** | -0.192174%, accepted=false | Added price-cost approximation, not the repaired exact-rate stress |
 | **Repaired tests** | 24backend and19UI logic; five reported defects checked after repair | Not long-run operational or profitability approval |
 | **Rendering** | Bundled CSS/font, measured Three.js chart, two actual Rust theme-compiler calls | Not a Rust GPU engine; earlier27browser fixtures are not current live screenshots |
