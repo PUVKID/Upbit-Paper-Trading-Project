@@ -2120,7 +2120,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 기존 공개 자료의 차수 표기는 `기본`이며 번호를 임의로 소급 부여하지 않습니다. 이번 추가 기록은 날짜로 구분합니다. 활성 실행 폴더를 복제하지 않고 기존 서비스에 적용하며 이전 코드는 Git 이력과 로컬 소스 전용 압축본으로 보존합니다.
 
-<a name="features"></a>
+<div id="features"></div>
 
 <a name="-핵심-기능과-보존-범위"></a>
 
@@ -2164,7 +2164,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 | **처리** | 검증·저장 → 특징 준비·연구 → 정책 평가 → 모의체결·화면 |
 | **출력** | 자료 준비 상태·연구 지표·모의계좌 장부·대시보드 |
 
-<a name="usage"></a>
+<div id="usage"></div>
 
 <a name="️-화면과-사용-흐름"></a>
 
@@ -2177,7 +2177,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 3. 해당 요청의 수집·연구 조건이 충족될 때만 지정된 한 회차를 수행합니다.
 4. 대시보드와 저장 지표에서 완료·대기·오류를 구분하고 기존 장부·모델을 보존합니다.
 
-<a name="structure"></a>
+<div id="structure"></div>
 
 <a name="-실제-자료-구성"></a>
 
@@ -2220,7 +2220,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 | **[tests/test_capital_contract.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests/test_capital_contract.py)** | 3차 원금·기존 장부 경계와 실제 대시보드 필드를 검사합니다. |
 | **[tests/test_collection_recovery.py](../../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89/tests/test_collection_recovery.py)** | 손상된 원본 행을 보존하면서 과거 수집을 계속하는지 검사합니다. |
 
-<a name="setup"></a>
+<div id="setup"></div>
 
 <a name="-설치-환경과-실행사용법"></a>
 
@@ -2679,7 +2679,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 </details>
 
-<a name="results"></a>
+<div id="results"></div>
 
 <a name="-처리-결과와-출력-읽기"></a>
 
@@ -2705,7 +2705,7 @@ AND end&gt;?", (iso(end), iso(start))).fetchone()`](../../%ED%9B%84%EC%86%8D%EB%
 
 **확인할 내용:** 루트 공통 엔진·설정·검사와 차수 연결 파일의 실제 import 경로를 확인합니다.
 
-<a name="changes"></a>
+<div id="changes"></div>
 
 <a name="-직전-자료와-전체-비교"></a>
 
