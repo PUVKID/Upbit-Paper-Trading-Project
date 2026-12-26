@@ -127,7 +127,9 @@ PID 보호를 포함한 F1~F8 지정 검토는 수정 후 독립 재검사를 �
 
 <div id="reading-level-1"></div>
 
-### LEVEL 1 - Beginner
+<div id="level-1---beginner"></div>
+
+### 레벨 1 · 입문
 
 **화면의 수집량과 남은 시간은 서로 다른 뜻입니다.**
 
@@ -137,7 +139,9 @@ PID 보호를 포함한 F1~F8 지정 검토는 수정 후 독립 재검사를 �
 
 <div id="reading-level-2"></div>
 
-### LEVEL 2 - Explorer
+<div id="level-2---explorer"></div>
+
+### 레벨 2 · 초급
 
 **12차 상태를 게이트웨이가 읽고 운영 줄이 표시합니다.**
 
@@ -147,7 +151,9 @@ PID 보호를 포함한 F1~F8 지정 검토는 수정 후 독립 재검사를 �
 
 <div id="reading-level-3"></div>
 
-### LEVEL 3 - Practitioner
+<div id="level-3---practitioner"></div>
+
+### 레벨 3 · 중급
 
 **관측 시각과 제어 대상을 확인한 뒤 사용합니다.**
 
@@ -157,7 +163,9 @@ PID 보호를 포함한 F1~F8 지정 검토는 수정 후 독립 재검사를 �
 
 <div id="reading-level-4"></div>
 
-### LEVEL 4 - Advanced
+<div id="level-4---advanced"></div>
+
+### 레벨 4 · 고급
 
 **표시와 명령의 상태 경쟁, 인스턴스 변경, 오래된 응답은 별도로 다룹니다.**
 
@@ -167,7 +175,9 @@ PID 보호를 포함한 F1~F8 지정 검토는 수정 후 독립 재검사를 �
 
 <div id="reading-level-5"></div>
 
-### LEVEL 5 - Expert
+<div id="level-5---expert"></div>
+
+### 레벨 5 · 전문가
 
 단위검사·별도 실제 프로세스·합성 GPU 직렬화·배포를 다른 증거로 평가해야 합니다.
 

@@ -23,7 +23,9 @@
 
 <div id="reading-level-1"></div>
 
-## LEVEL 1 - Beginner
+<div id="level-1---beginner"></div>
+
+## 레벨 1 · 입문
 
 | 항목 | 12차 원본 | 13차 추가 |
 | :---: | :--- | :--- |
@@ -37,7 +39,9 @@
 
 <div id="reading-level-2"></div>
 
-## LEVEL 2 - Explorer
+<div id="level-2---explorer"></div>
+
+## 레벨 2 · 초급
 
 | 흐름 | 12차 소유 | 13차 연결 |
 | :---: | :--- | :--- |
@@ -52,7 +56,9 @@
 
 <div id="reading-level-3"></div>
 
-## LEVEL 3 - Practitioner
+<div id="level-3---practitioner"></div>
+
+## 레벨 3 · 중급
 
 | 운영 | 12차 기반 | 13차 사용 계약 |
 | :---: | :--- | :--- |
@@ -67,7 +73,9 @@
 
 <div id="reading-level-4"></div>
 
-## LEVEL 4 - Advanced
+<div id="level-4---advanced"></div>
+
+## 레벨 4 · 고급
 
 | 설계 | 보존 경계 | 새 처리 |
 | :---: | :--- | :--- |
@@ -82,7 +90,9 @@
 
 <div id="reading-level-5"></div>
 
-## LEVEL 5 - Expert
+<div id="level-5---expert"></div>
+
+## 레벨 5 · 전문가
 
 | 증거 | 12차 연구와의 관계 | 13차 결론 |
 | :--- | :--- | :--- |

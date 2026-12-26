@@ -31,7 +31,9 @@
 
 <div id="reading-level-1"></div>
 
-## LEVEL 1 - Beginner
+<div id="level-1---beginner"></div>
+
+## 레벨 1 · 입문
 
 [English · same level](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-1)
 
@@ -64,7 +66,9 @@
 
 <div id="reading-level-2"></div>
 
-## LEVEL 2 - Explorer
+<div id="level-2---explorer"></div>
+
+## 레벨 2 · 초급
 
 [English · same level](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-2)
 
@@ -94,7 +98,9 @@ Python 최종 30/30·Node 14/14 통과 기록, 별도 더미 프로세스 제어
 
 <div id="reading-level-3"></div>
 
-## LEVEL 3 - Practitioner
+<div id="level-3---practitioner"></div>
+
+## 레벨 3 · 중급
 
 [English · same level](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-3)
 
@@ -127,7 +133,9 @@ Python 최종 30/30·Node 14/14 통과 기록, 별도 더미 프로세스 제어
 
 <div id="reading-level-4"></div>
 
-## LEVEL 4 - Advanced
+<div id="level-4---advanced"></div>
+
+## 레벨 4 · 고급
 
 [English · same level](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-4)
 
@@ -161,7 +169,9 @@ Python 최종 30/30·Node 14/14 통과 기록, 별도 더미 프로세스 제어
 
 <div id="reading-level-5"></div>
 
-## LEVEL 5 - Expert
+<div id="level-5---expert"></div>
+
+## 레벨 5 · 전문가
 
 [English · same level](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-5)
 
