@@ -99,7 +99,7 @@ Final verification and remote publication are managed through separate receipts,
 Profit, 100% accuracy, and drawdown within 10% are not guaranteed; the existing automatic-training stop and paper account are preserved.
 
 <a id="9차-학습-중지와-거래-모델-재정비"></a>
-<a id="9차-학습-중지와-거래-모델-재정비"></a>
+
 
 ## Revision 9 training stop and trading-model reorganization
 
@@ -445,7 +445,7 @@ The collector permits only GET requests for public candles/order books. Incomple
 Features include returns, volatility, moving averages, volume, candle bodies, and ranges. Multiple candle intervals are joined with backward-looking `merge_asof`. Labels enter at the next candle's open and use the close at the specified future time; missing candles are not replaced by shifting rows to a different time.
 
 <a id="시간-구간과-모델-승격"></a>
-<a id="시간-구간과-모델-승격"></a>
+
 
 ### Time intervals and model promotion
 
