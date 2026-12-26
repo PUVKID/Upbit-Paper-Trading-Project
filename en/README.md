@@ -47,6 +47,20 @@ See [Windows atomic-save improvements (Korean source)](../11차/Windows_원자�
 All guides cover the same project and all revisions. The existing detailed body remains below.
 <!-- project-levels:end -->
 
+## Revision 11 dashboard integration
+
+Revision 11 integrated the read-only UI into the dashboard files. The [Revision 13 guide](../13차/en/README.md) covers the current operations UI.
+
+The integration added Astryx controls and theming while retaining the five-coin display, 3D, light and dark themes, and Nanum Gothic 700. The separate zero-shot results, approval decision, and STOP state stayed unchanged.
+
+| Area | Implementation | Verification scope |
+| :--- | :--- | :--- |
+| **UI** | 27 files under the [Revision 11 dashboard](../11차/대시보드/) | The read-only server took over port 8881 at the time. The older UI did not run alongside it by default. |
+| **Status** | Read-only queries to the existing relay on drive D | The page returned HTTP 200 and the status API returned HTTP 503. A working market-data connection was unconfirmed. |
+| **Reproduction** | Preserved Rust-generated CSS and shared dependencies | The relay on drive D and the shared Rust environment were still required. Migration to drive E and standalone reproduction were incomplete. |
+
+[Five-level UI guide (Korean source)](../11차/UI통합_안내.md) · [UI comparison (Korean source)](../11차/UI_전체비교.md) · [Public change record (Korean source)](../docs/changes/2026-11-26_11차_UI통합.md)
+
 <a name="-11차-timesfm-사전학습-모델의-zero-shot-비교"></a>
 <a id="11차-timesfm-사전-학습-모델의-zero-shot-비교"></a>
 
