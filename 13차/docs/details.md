@@ -3,7 +3,9 @@
 <p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
-# 13차 상세
+# 13차 · 모의 투자 운영 화면과 복구 검사 기록
+
+<div id="13차-상세"></div>
 
 [English · revision 13](../en/docs/details.md)
 
@@ -11,7 +13,7 @@
 
 **실행 환경과 공개 코드의 범위**
 
-13차 공개 변경에는 12차 소스의 `runtime/service.py` 오류 보고·학습 하위 프로세스 종료 처리, `runtime/storage.py` 권한 오류 재시도, `tests/test_recovery.py` 추가이 포함됩니다. 화면을 교체할 때 관측한 연구 작업자의 프로세스와 실행 소스 해시는 그대로였습니다. 이 복구 수정은 관측 중인 작업자에 적용하지 않았습니다.
+13차 공개 변경에는 12차 소스의 `runtime/service.py` 오류 보고·학습 하위 프로세스 종료 처리, `runtime/storage.py` 권한 오류 재시도, `tests/test_recovery.py` 추가가 포함됩니다. 화면을 교체할 때 관측한 연구 작업자의 프로세스와 실행 소스 해시는 그대로였습니다. 이 복구 수정은 관측 중인 작업자에 적용하지 않았습니다.
 
 | 구성 | 실제 역할 | 하지 않는 일 |
 | :--- | :--- | :--- |
