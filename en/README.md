@@ -349,7 +349,7 @@ Public-code paper accounts are distinguished from real orders.
 **Material guides:** [Base (Korean source)](../docs/versions/stage-1.md) · [Complete history (Korean source)](../docs/VERSIONS.md)
 
 <a name="preview"></a>
-<a name="input-processing-output"></a>
+<div id="input-processing-output"></div>
 <a name="-입력처리출력"></a>
 <a id="입력처리출력"></a>
 
@@ -395,7 +395,7 @@ flowchart LR
     G[Separate execution diagnostics] --> F
 ```
 
-<a name="repository-structure"></a>
+<div id="repository-structure"></div>
 <a name="-저장소-구성"></a>
 <a id="저장소-구성"></a>
 
@@ -512,7 +512,7 @@ Pausing screen motion does not stop collection, training, or simulated-execution
 
 Explains paper-trading flows from stored records and code defaults.
 
-<a name="quick-start"></a>
+<div id="quick-start"></div>
 <a name="-빠른-시작"></a>
 <a id="빠른-시작"></a>
 
@@ -530,7 +530,7 @@ Actual operation requires suitable `engine-config.json`, `service.json`, executi
 
 Existing `운영.ps1` and Docker control tools check original project paths, containers, and mounts. Do not treat them as installers ready to run unchanged on another computer; first read the settings/path contract. Keep execution in a consistent environment so active SQLite is not opened simultaneously from Windows and Linux.
 
-<a name="data-settings"></a>
+<div id="data-settings"></div>
 <a name="-데이터-구성과-실험-설정"></a>
 <a id="데이터-구성과-실험-설정"></a>
 
