@@ -639,7 +639,7 @@ Missing comparison targets and partial sources are marked in the relevant descri
 | **Shared engine at revision 3 integration** | [Root execution inputs (Korean source)](../.) | [Revision 3 change log (Korean source)](../3차/변경기록.md) | [Remote GPU baseline → full revision 3 differences (Korean source)](../docs/revision-audit/3차-원격변경.md) |
 | **GPU throughput** | [44 files (Korean source)](../%ED%9B%84%EC%86%8D%EB%B3%B4%EC%A1%B4/2026-10-30_GPU%EC%B2%98%EB%A6%AC%EB%9F%89) | [Material scope (Korean source)](../docs/revision-audit/GPU%EC%B2%98%EB%A6%AC%EB%9F%89.md) | [Files, comments, whitespace, and hashes (Korean source)](../docs/revision-audit/GPU%EC%B2%98%EB%A6%AC%EB%9F%89.md) |
 
-The revision 2 document records training conditions; GPU improvements are archived as dated code snapshots.
+Revision 2 records the historical training and paper-trading settings. The October 21, 2026 settings used a simulated starting balance of KRW 25,000,000 and a planned start of 18:00 KST. The October 26 revision set the balance to KRW 10,000,000 and configured training and paper trading to run concurrently from 15:28:27 KST, with no end date, no forced trades, and no fixed wait after successful training. See the [dated design requirements (Korean source)](../docs/%EC%84%A4%EA%B3%84_%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD.md). GPU changes are archived as dated code snapshots.
 
 Compare the root executable source with each snapshot.
 
