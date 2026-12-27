@@ -43,8 +43,6 @@ See [Windows atomic-save improvements (Korean source)](../11차/Windows_원자�
 | **[LEVEL 3 - Practitioner](docs/읽기안내/레벨3.md)** | Prerequisites, usage steps, settings, results, and checking failures. |
 | **[LEVEL 4 - Advanced](docs/읽기안내/레벨4.md)** | Module design, state transitions, verification boundaries, and implementation choices. |
 | **[LEVEL 5 - Expert](docs/읽기안내/레벨5.md)** | Actual code, protocols, settings, full comparisons, and measurement evidence. |
-
-All guides cover the same project and all revisions. The existing detailed body remains below.
 <!-- project-levels:end -->
 
 ## Revision 11 dashboard integration
