@@ -44,7 +44,7 @@ Revision 12 introduced an independent research runtime and a simulated spot acco
 
 | Revision | Source | Details | Comparison |
 | :---: | :---: | :--- | :--- |
-| **12** | [Source](../../12차/) | [English details](../../en/12차/docs/details.md) | [English comparison](../../en/12차/docs/comparison.md) · [Byte comparison](../../12차/전체비교.md) |
+| **12** | [Source](../../12차/) | [English details](../../en/12차/docs/details.md) · [Korean details](../../12차/docs/12차_설명.md) | [English comparison](../../en/12차/docs/comparison.md) · [Byte comparison](../../12차/전체비교.md) |
 
 Collected 30,000 completed five-minute candles and trained four CUDA candidates. The first retrospective candidate failed cost stress and was not adopted.
 
