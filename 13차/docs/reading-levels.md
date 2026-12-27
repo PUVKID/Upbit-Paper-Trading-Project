@@ -35,7 +35,7 @@
 
 ## 레벨 1 · 입문
 
-[English · same level](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-1)
+[같은 수준 영어로 읽기](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-1)
 
 | 대상 | 화면에서 알 수 있는 것 | 주의 |
 | :---: | :--- | :--- |
@@ -70,7 +70,7 @@
 
 ## 레벨 2 · 초급
 
-[English · same level](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-2)
+[같은 수준 영어로 읽기](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-2)
 
 | 흐름 | 입력 → 처리 → 출력 | 경계 |
 | :---: | :--- | :--- |
@@ -102,7 +102,7 @@ Python 최종 30/30·Node 14/14 통과 기록, 별도 더미 프로세스 제어
 
 ## 레벨 3 · 중급
 
-[English · same level](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-3)
+[같은 수준 영어로 읽기](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-3)
 
 | 순서 | 확인할 항목 | 판단 |
 | ---: | :--- | :--- |
@@ -137,7 +137,7 @@ Python 최종 30/30·Node 14/14 통과 기록, 별도 더미 프로세스 제어
 
 ## 레벨 4 · 고급
 
-[English · same level](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-4)
+[같은 수준 영어로 읽기](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-4)
 
 | 경계 | 설계 | 실패 처리·절충 |
 | :---: | :--- | :--- |
@@ -173,7 +173,7 @@ Python 최종 30/30·Node 14/14 통과 기록, 별도 더미 프로세스 제어
 
 ## 레벨 5 · 전문가
 
-[English · same level](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-5)
+[같은 수준 영어로 읽기](../../13%EC%B0%A8/en/docs/reading-levels.md#user-content-reading-level-5)
 
 | 증거 종류 | 프로토콜·값 | 유효한 결론 |
 | :---: | :--- | :--- |

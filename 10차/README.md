@@ -26,7 +26,7 @@
 
 ## 레벨 1 · 입문
 
-[English · same level](../en/docs/revisions/revision-10.md#user-content-reading-level-1) · [다음: 11차](../11%EC%B0%A8/README.md#user-content-reading-level-1)
+[같은 수준 영어로 읽기](../en/docs/revisions/revision-10.md#user-content-reading-level-1) · [다음: 11차](../11%EC%B0%A8/README.md#user-content-reading-level-1)
 
 ### LEVEL 1 · 처음 읽는 분을 위한 동작과 결과
 
@@ -283,7 +283,7 @@
 
 ## 레벨 2 · 초급
 
-[English · same level](../en/docs/revisions/revision-10.md#user-content-reading-level-2) · [다음: 11차](../11%EC%B0%A8/README.md#user-content-reading-level-2)
+[같은 수준 영어로 읽기](../en/docs/revisions/revision-10.md#user-content-reading-level-2) · [다음: 11차](../11%EC%B0%A8/README.md#user-content-reading-level-2)
 
 ### LEVEL 2 · 구성과 조건의 관계
 
@@ -536,7 +536,7 @@
 
 ## 레벨 3 · 중급
 
-[English · same level](../en/docs/revisions/revision-10.md#user-content-reading-level-3) · [다음: 11차](../11%EC%B0%A8/README.md#user-content-reading-level-3)
+[같은 수준 영어로 읽기](../en/docs/revisions/revision-10.md#user-content-reading-level-3) · [다음: 11차](../11%EC%B0%A8/README.md#user-content-reading-level-3)
 
 ### LEVEL 3 · 사용·실험 조건을 대조하는 순서
 
@@ -791,7 +791,7 @@ Linux와 명시 allow_training, 고유 run 및 runner.lock, 기존 DB/모델·�
 
 ## 레벨 4 · 고급
 
-[English · same level](../en/docs/revisions/revision-10.md#user-content-reading-level-4) · [다음: 11차](../11%EC%B0%A8/README.md#user-content-reading-level-4)
+[같은 수준 영어로 읽기](../en/docs/revisions/revision-10.md#user-content-reading-level-4) · [다음: 11차](../11%EC%B0%A8/README.md#user-content-reading-level-4)
 
 ### LEVEL 4 · 설계·평가·실패 경계
 
@@ -1046,7 +1046,7 @@ Status는 completed_fits ≤fit_calls ≤max_fits ≤30 과 folds×15 완료를 
 
 ## 레벨 5 · 전문가
 
-[English · same level](../en/docs/revisions/revision-10.md#user-content-reading-level-5) · [다음: 11차](../11%EC%B0%A8/README.md#user-content-reading-level-5) · [이전 · 학습 중지와 거래 모델 재정비](../9%EC%B0%A8/README.md#user-content-reading-level-5)
+[같은 수준 영어로 읽기](../en/docs/revisions/revision-10.md#user-content-reading-level-5) · [다음: 11차](../11%EC%B0%A8/README.md#user-content-reading-level-5) · [이전 · 학습 중지와 거래 모델 재정비](../9%EC%B0%A8/README.md#user-content-reading-level-5)
 
 기존의 전체 설명·표·코드·함수 참조·파일별 비교는 아래에 그대로 이어집니다. [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 <!-- reading-levels:end -->

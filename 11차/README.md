@@ -26,7 +26,7 @@
 
 ## 레벨 1 · 입문
 
-[English · same level](../en/docs/revisions/revision-11.md#user-content-reading-level-1) · [다음: 12차](../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-1)
+[같은 수준 영어로 읽기](../en/docs/revisions/revision-11.md#user-content-reading-level-1) · [다음: 12차](../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-1)
 
 ### LEVEL 1 · 대시보드 통합 안내
 
@@ -384,7 +384,7 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 
 ## 레벨 2 · 초급
 
-[English · same level](../en/docs/revisions/revision-11.md#user-content-reading-level-2) · [다음: 12차](../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-2)
+[같은 수준 영어로 읽기](../en/docs/revisions/revision-11.md#user-content-reading-level-2) · [다음: 12차](../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-2)
 
 ### LEVEL 2 · 대시보드 통합 안내
 
@@ -740,7 +740,7 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 
 ## 레벨 3 · 중급
 
-[English · same level](../en/docs/revisions/revision-11.md#user-content-reading-level-3) · [다음: 12차](../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-3)
+[같은 수준 영어로 읽기](../en/docs/revisions/revision-11.md#user-content-reading-level-3) · [다음: 12차](../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-3)
 
 ### LEVEL 3 · 대시보드 통합 안내
 
@@ -1096,7 +1096,7 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 
 ## 레벨 4 · 고급
 
-[English · same level](../en/docs/revisions/revision-11.md#user-content-reading-level-4) · [다음: 12차](../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-4)
+[같은 수준 영어로 읽기](../en/docs/revisions/revision-11.md#user-content-reading-level-4) · [다음: 12차](../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-4)
 
 ### LEVEL 4 · 대시보드 통합 안내
 
@@ -1450,7 +1450,7 @@ STOP·SIGINT·SIGTERM은 해당 실행이 소유한 프로세스 그룹을 대�
 
 ## 레벨 5 · 전문가
 
-[English · same level](../en/docs/revisions/revision-11.md#user-content-reading-level-5) · [다음: 12차](../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-5) · [이전 · 10차·비용 차감 수익 연구와 거래 장부 진단](../10%EC%B0%A8/README.md#user-content-reading-level-5)
+[같은 수준 영어로 읽기](../en/docs/revisions/revision-11.md#user-content-reading-level-5) · [다음: 12차](../12%EC%B0%A8/docs/12%EC%B0%A8_%EC%84%A4%EB%AA%85.md#user-content-reading-level-5) · [이전 · 10차·비용 차감 수익 연구와 거래 장부 진단](../10%EC%B0%A8/README.md#user-content-reading-level-5)
 
 ### LEVEL 5 · 대시보드 통합 안내
 

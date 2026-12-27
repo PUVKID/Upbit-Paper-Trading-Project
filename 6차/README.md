@@ -38,7 +38,7 @@
 
 ## 레벨 1 · 입문
 
-[English · same level](../en/docs/revisions/revision-6.md#user-content-reading-level-1) · [다음: 7차](../7%EC%B0%A8/README.md#user-content-reading-level-1) · [이전 · 5차·월 경계 자료 복구](../docs/versions/5%EC%B0%A8.md#user-content-reading-level-1)
+[같은 수준 영어로 읽기](../en/docs/revisions/revision-6.md#user-content-reading-level-1) · [다음: 7차](../7%EC%B0%A8/README.md#user-content-reading-level-1) · [이전 · 5차·월 경계 자료 복구](../docs/versions/5%EC%B0%A8.md#user-content-reading-level-1)
 
 ### LEVEL 1 · 이 자료가 하는 일과 달라진 점
 
@@ -152,7 +152,7 @@
 
 ## 레벨 2 · 초급
 
-[English · same level](../en/docs/revisions/revision-6.md#user-content-reading-level-2) · [다음: 7차](../7%EC%B0%A8/README.md#user-content-reading-level-2) · [이전 · 5차·월 경계 자료 복구](../docs/versions/5%EC%B0%A8.md#user-content-reading-level-2)
+[같은 수준 영어로 읽기](../en/docs/revisions/revision-6.md#user-content-reading-level-2) · [다음: 7차](../7%EC%B0%A8/README.md#user-content-reading-level-2) · [이전 · 5차·월 경계 자료 복구](../docs/versions/5%EC%B0%A8.md#user-content-reading-level-2)
 
 ### LEVEL 2 · 목적과 구성의 연결
 
@@ -272,7 +272,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 ## 레벨 3 · 중급
 
-[English · same level](../en/docs/revisions/revision-6.md#user-content-reading-level-3) · [다음: 7차](../7%EC%B0%A8/README.md#user-content-reading-level-3) · [이전 · 5차·월 경계 자료 복구](../docs/versions/5%EC%B0%A8.md#user-content-reading-level-3)
+[같은 수준 영어로 읽기](../en/docs/revisions/revision-6.md#user-content-reading-level-3) · [다음: 7차](../7%EC%B0%A8/README.md#user-content-reading-level-3) · [이전 · 5차·월 경계 자료 복구](../docs/versions/5%EC%B0%A8.md#user-content-reading-level-3)
 
 ### LEVEL 3 · 이 차수를 준비하는 범위
 
@@ -392,7 +392,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 ## 레벨 4 · 고급
 
-[English · same level](../en/docs/revisions/revision-6.md#user-content-reading-level-4) · [다음: 7차](../7%EC%B0%A8/README.md#user-content-reading-level-4) · [이전 · 5차·월 경계 자료 복구](../docs/versions/5%EC%B0%A8.md#user-content-reading-level-4)
+[같은 수준 영어로 읽기](../en/docs/revisions/revision-6.md#user-content-reading-level-4) · [다음: 7차](../7%EC%B0%A8/README.md#user-content-reading-level-4) · [이전 · 5차·월 경계 자료 복구](../docs/versions/5%EC%B0%A8.md#user-content-reading-level-4)
 
 ### LEVEL 4 · 설계 의도와 검토 경계
 
@@ -514,7 +514,7 @@ requirements와 engine-config.json, CUDA·GPU·DB 및 자료 저장 경로를 �
 
 ## 레벨 5 · 전문가
 
-[English · same level](../en/docs/revisions/revision-6.md#user-content-reading-level-5) · [다음: 7차](../7%EC%B0%A8/README.md#user-content-reading-level-5) · [이전 · 5차·월 경계 자료 복구](../docs/versions/5%EC%B0%A8.md#user-content-reading-level-5)
+[같은 수준 영어로 읽기](../en/docs/revisions/revision-6.md#user-content-reading-level-5) · [다음: 7차](../7%EC%B0%A8/README.md#user-content-reading-level-5) · [이전 · 5차·월 경계 자료 복구](../docs/versions/5%EC%B0%A8.md#user-content-reading-level-5)
 
 기존의 전체 설명·표·코드·함수 참조·파일별 비교는 아래에 그대로 이어집니다. [자료 폴더](.) · [직전 비교·자료 범위](%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) · [이 차수의 원래 전체 상세](#user-content-reading-level-5)
 <!-- reading-levels:end -->
