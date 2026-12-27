@@ -28,9 +28,7 @@ The original 14 history entries remain in the [canonical index](../../docs/REVIS
 
 ## Revision 12 · GPU research and paper account
 
-The original text below/above remains historical.
-
-Revision 12 is a new, independent paper-only research runtime. This English addition covers revision 12 only, not a translation of the complete historical guides.
+Revision 12 introduced an independent research runtime and a simulated spot account. This section records the revision 12 checks. The revision 13 dashboard is documented separately below.
 
 | Revision | Source | Details | Comparison |
 | :---: | :---: | :--- | :--- |
@@ -50,12 +48,14 @@ Single actual-quote paper checks held cash because no model was approved.
 | **LEVEL 4 - Advanced** | [Details](../../en/12차/docs/details.md#user-content-reading-level-4) | [Korean](../../12차/docs/12차_설명.md#user-content-reading-level-4) |
 | **LEVEL 5 - Expert** | [Details](../../en/12차/docs/details.md#user-content-reading-level-5) | [Korean](../../12차/docs/12차_설명.md#user-content-reading-level-5) |
 
-No real orders. Docker connectivity and continuous launch remain blocked; research completion is not proof of operation or profit.
+The checks placed no real orders. Docker connectivity and continuous launch were blocked in the recorded environment. Profitability and continuous operation were unverified.
 
 Revision 11 and its STOP are preserved.
 <!-- revision12-pending:end -->
 
 ## Revision 13 Operations
+
+Revision 13 adds a dashboard for progress, timing and control status while retaining the revision 12 research workflow. Pause, resume and stop were verified with a separate test process. The research worker received neither a pause nor a stop command. This section records the behavior observed during verification.
 
 | Revision | Source | Details | Full comparison |
 | :---: | :---: | :--- | :--- |

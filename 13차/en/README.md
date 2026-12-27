@@ -16,7 +16,7 @@
 
 The revision 13 publication includes patches to the revision 12 source: error reporting and training subprocess exit handling in `runtime/service.py`, permission-error retries in `runtime/storage.py`, and the addition of `tests/test_recovery.py`. The research process and its source digests remained unchanged during the observed dashboard replacement. The running worker did not receive these recovery patches.
 
-| Area | Change | Current boundary |
+| Area | Change | Verification scope |
 | :--- | :--- | :--- |
 | **Operations UI** | Progress, timing and controls at the existing `http://127.0.0.1:8765/` address | Applied at existing 8765; actual PC rendering verified |
 | **Research** | Keep revision 12 collection, GPU research and spot-paper decisions | No model, input, evaluation-policy or performance change |
