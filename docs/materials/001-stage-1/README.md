@@ -9,6 +9,8 @@
 
 # 기본
 
+[English · this record](../../../en/docs/revisions/public-baseline.md)
+
 시세 수집·연구 결과와 호가 기반 모의체결을 연결하는 코드 묶음입니다.
 
 **기술 분류:** Python · 시세 수집 · GPU 연구 · 호가 기반 모의체결

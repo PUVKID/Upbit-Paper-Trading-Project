@@ -12,6 +12,8 @@
 
 # 로컬 1·2차 보존 범위 안내
 
+[English · this record](../../en/docs/revisions/local-history.md)
+
 <!-- reading-levels:start -->
 [레벨 1 · 입문](#user-content-reading-level-1) · [레벨 2 · 초급](#user-content-reading-level-2) · [레벨 3 · 중급](#user-content-reading-level-3) · [레벨 4 · 고급](#user-content-reading-level-4) · [레벨 5 · 전문가](#user-content-reading-level-5)
 

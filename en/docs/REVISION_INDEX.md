@@ -12,6 +12,18 @@ The original 14 history entries remain in the [canonical index](../../docs/REVIS
 
 <!-- revision12-pending:start -->
 
+## Early public records
+
+The early entries cover a preservation guide, the public baseline, dated research conditions and an early partial snapshot.
+
+| Record | English reading guide | Korean record |
+| --- | --- | --- |
+| Local revisions 1 and 2 | [Local preservation scope for revisions 1 and 2](revisions/local-history.md) | [한국어](../../docs/versions/local-history.md) |
+| Public baseline | [The original public baseline](revisions/public-baseline.md) | [한국어](../../docs/materials/001-stage-1/README.md) |
+| Revision 2 conditions | [Revision 2 · neutral predictions and continuous-training assumptions](revisions/revision-2-conditions.md) | [한국어](../../docs/2%EC%B0%A8_%EC%A4%91%EB%A6%BD%EC%9B%90%EC%9D%B8_%EC%97%B0%EC%86%8D%ED%95%99%EC%8A%B5.md) |
+| GPU throughput update | [October 30, 2026 · GPU throughput change](revisions/gpu-throughput-20261030.md) | [한국어](../../docs/versions/gpu-throughput-20261030.md) |
+| Early partial revision 3 | [Revision 3 · early partial snapshot](revisions/revision-3-early-snapshot.md) | [한국어](../../docs/versions/3%EC%B0%A8-%EC%B4%88%EA%B8%B0%EB%B6%80%EB%B6%84.md) |
+
 ## Revisions 3–11
 
 | Revision | English reading guide | Korean detailed record |
