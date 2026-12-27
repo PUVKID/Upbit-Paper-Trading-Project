@@ -22,7 +22,7 @@ Research completion, model approval, quote observation and continuous operation 
 | **Market/data** | Five quotes, accumulated rows and initial goal | A successful page request does not prove a running service |
 | **Trades** | Buy, sell or hold reasons | Holds are neither fills nor an outage |
 
-On December2,2026, completed candles and single actual-quote paper decisions were checked.
+On December 2, 2026, completed candles and single actual-quote paper decisions were checked.
 
 No model was approved, so the account held cash and had no fills. Continuous launch was blocked.
 
