@@ -396,6 +396,11 @@ Research code for collection, GPU training, time-based evaluation, and simulated
 | **Operational supervision** | Project processes and task states |
 | **Diagnostics** | Data integrity, account conditions, and separate execution paths |
 
+![Flow diagram · Public candles and order books → SQLite storage → Features and training → Candidate evaluation and model selection → Paper account → Dashboard → Separate execution diagnostics](../docs/images/portfolio-flow/3aa543163246f15d.png)
+
+<details>
+<summary>Mermaid source</summary>
+
 ```mermaid
 flowchart LR
     A[Public candles and order books] --> B[SQLite storage]
@@ -408,6 +413,8 @@ flowchart LR
     E --> F
     G[Separate execution diagnostics] --> F
 ```
+
+</details>
 
 <div id="repository-structure"></div>
 <a name="-저장소-구성"></a>
