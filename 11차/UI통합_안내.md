@@ -1,6 +1,6 @@
 <!-- ky-reader:start -->
 <p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="UI%ED%86%B5%ED%95%A9_%EC%95%88%EB%82%B4.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Upbit-Paper-Trading-Project&amp;view=doc&amp;file=11%EC%B0%A8%2FUI%ED%86%B5%ED%95%A9_%EC%95%88%EB%82%B4.md">웹에서 보기 ↗</a></p>
-<p><a href="#user-content-reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-5">LEVEL 5</a></p>
+<p><a href="#user-content-reading-level-1">레벨 1 · 입문</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-2">레벨 2 · 초급</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-3">레벨 3 · 중급</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-4">레벨 4 · 고급</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-5">레벨 5 · 전문가</a></p>
 <!-- ky-reader:end -->
 
 # 11차 대시보드 통합
