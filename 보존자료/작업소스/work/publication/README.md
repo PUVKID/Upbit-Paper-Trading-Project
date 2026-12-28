@@ -75,6 +75,11 @@ BTC·SOL·ETH·XRP·DOGE의 공개 시세를 사용해 데이터 수집, GPU 학
 | 운영 감독 | 프로젝트 프로세스와 작업 상태 관리 |
 | 진단 | 데이터 무결성, 계좌 조건, 별도 체결 경로 확인 |
 
+![흐름도 구성 요소: 공개 캔들과 호가, SQLite 저장, 특성 계산과 학습, 후보 평가와 모델 선택, 모의계좌, 대시보드, 별도 체결 진단](../../../../docs/images/portfolio-flow/e494998b4f9dc670.png)
+
+<details>
+<summary>Mermaid 원문</summary>
+
 ```mermaid
 flowchart LR
     A[공개 캔들과 호가] --> B[SQLite 저장]
@@ -87,6 +92,8 @@ flowchart LR
     E --> F
     G[별도 체결 진단] --> F
 ```
+
+</details>
 
 <a name="repository-structure"></a>
 
